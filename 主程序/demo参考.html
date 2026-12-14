@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>模型管理 - 武汉阳逻模块化厂房一期</title>
+<style>
+  /* ==========================================================================
+     设计令牌（Design Tokens）—— 全站唯一取值来源，跨视图/跨页面复用请引用变量
+     分组：品牌色 / 语义色 / 中性色 / 表面 / 描边 / 圆角 / 阴影 / 交互态 / 字体
+     ========================================================================== */
+  :root {
+    /* 品牌色 */
+    --brand: #ee6402;
+    --brand-hover: #ff7a1a;
+    --brand-active: #cf5400;
+    --brand-soft: #fff4ea;
+    --brand-border: #ffd7b8;
+    /* 语义色 */
+    --success: #52c41a;
+    --success-soft: #f0f9eb;
+    --info: #1677ff;
+    --info-soft: #e8f3ff;
+    --danger: #ff4d4f;
+    --danger-soft: #fff1f0;
+    /* 中性文字 */
+    --text: #1f1f1f;
+    --text-2: #595959;
+    --text-3: #8c8c8c;
+    --text-4: #bfbfbf;
+    /* 表面与描边 */
+    --bg: #f5f5f5;
+    --card: #ffffff;
+    --hover: #fafafa;
+    --surface-alt: #fcfcfd;
+    --surface-sub: #f7f8fa;
+    --border: #e8e8e8;
+    --border-hover: #c9cdd4;
+    --border-soft: #f0f0f0;
+    --scrollbar: #dfe2e7;
+    /* 圆角 */
+    --radius-sm: 6px;
+    --radius: 8px;
+    --radius-lg: 12px;
+    /* 阴影 */
+    --shadow-1: 0 1px 2px rgba(31, 35, 41, .04), 0 1px 8px rgba(31, 35, 41, .03);
+    --shadow-2: 0 6px 24px rgba(31, 35, 41, .10);
+    /* 交互态 */
+    --focus-ring: 0 0 0 3px var(--brand-soft);
+    --mark-bg: #ffe0bd;
+    --legend-muted: #aeb9c7;
+    /* 字体 */
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font-family: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  svg { display: block; }
+
+  .app { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .app-body { flex: 1; display: flex; min-height: 0; }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    height: 56px;
+    flex: 0 0 56px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 20px;
+    z-index: 50;
+  }
+  .brand {
+    width: 208px; flex: 0 0 208px;
+    display: flex; align-items: center; gap: 10px;
+    min-width: 0; color: var(--text);
+    transition: width .2s, flex-basis .2s;
+  }
+  .brand-mark {
+    width: 28px; height: 28px; flex: none;
+    border-radius: 8px; background: var(--brand);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 6px rgba(238,100,2,.24);
+  }
+  .brand-text {
+    font-size: 12px; font-weight: 600; letter-spacing: -.2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .menu-toggle {
+    display: none; width: 32px; height: 32px; flex: none;
+    border: 0; border-radius: 6px; background: transparent; color: var(--text-2);
+    align-items: center; justify-content: center;
+  }
+  .menu-toggle:hover { background: var(--hover); color: var(--brand); }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 12px;
+    color: var(--text-3);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .breadcrumb a { transition: color .2s; }
+  .breadcrumb a:hover { color: var(--brand); }
+  .breadcrumb .sep { color: var(--text-4); flex: none; }
+  .breadcrumb .current { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .top-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    justify-content: flex-end;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .top-icon-btn {
+    width: 30px; height: 30px; flex: none;
+    border: 0; border-radius: 6px; background: transparent; color: var(--text-2);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background .2s, color .2s;
+  }
+  .top-icon-btn:hover { background: var(--hover); color: var(--brand); }
+  .user-badge { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; }
+  .avatar {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand), #ff9d4d);
+    color: #fff; font-size: 10px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    letter-spacing: .3px;
+  }
+  .meta-divider { width: 1px; height: 14px; background: var(--border); }
+  .plan-date { white-space: nowrap; }
+  .plan-date b { color: var(--text); font-weight: 600; margin-left: 4px; }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    width: 208px; flex: 0 0 208px;
+    background: var(--card); border-right: 1px solid var(--border-soft);
+    display: flex; flex-direction: column;
+    overflow-y: auto; overflow-x: hidden;
+    transition: width .2s, flex-basis .2s, transform .2s;
+    z-index: 60;
+  }
+  .sidebar::-webkit-scrollbar { width: 5px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 4px; }
+  .nav { flex: 1; padding: 8px; }
+  .nav-group { margin-bottom: 2px; }
+  .nav-item {
+    position: relative;
+    height: 36px; padding: 0 12px;
+    display: flex; align-items: center; gap: 9px;
+    border-radius: 6px; color: var(--text-2); font-size: 14px;
+    line-height: 1;
+    cursor: pointer; user-select: none;
+    transition: background .16s, color .16s;
+  }
+  .nav-item.root-active { cursor: default; }
+  .nav-item:hover { background: var(--hover); color: var(--text); }
+  .nav-item.active, .nav-item.parent-active {
+    background: var(--brand-soft); color: var(--brand); font-weight: 600;
+  }
+  .nav-item.active::before, .nav-item.parent-active::before {
+    content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; z-index: 2;
+    width: 3px; border-radius: 0 3px 3px 0; background: var(--brand);
+  }
+  .nav-icon { width: 16px; height: 16px; flex: none; color: currentColor; }
+  .nav-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1; }
+  .nav-caret {
+    width: 14px; height: 14px; flex: none; color: var(--text-4);
+    transition: transform .2s;
+  }
+  .nav-item.open .nav-caret { transform: rotate(90deg); }
+  .nav-sub { display: none; padding: 2px 0 4px; position: relative; }
+  .nav-sub.open { display: block; }
+  .nav-sub::before {
+    content: ""; position: absolute; left: 21px; top: 2px; bottom: 10px; z-index: 0;
+    border-left: 1px solid var(--border); pointer-events: none;
+  }
+  .nav-sub .nav-item { height: 36px; padding-left: 37px; font-size: 14px; }
+  .nav-sub .nav-sub .nav-item { padding-left: 53px; font-size: 14px; }
+  .nav-sub .nav-item::after {
+    content: ""; position: absolute; left: 21px; top: 50%; z-index: 0;
+    width: 14px; border-top: 1px solid var(--border); pointer-events: none;
+  }
+  .nav-sub .nav-item.active {
+    position: relative; z-index: 1;
+    background: transparent; color: var(--brand); font-weight: 600;
+  }
+  .nav-sub .nav-item.active::before { content: none; }
+  .nav-footer { border-top: 1px solid var(--border-soft); padding: 8px; }
+  .collapse-nav {
+    width: 100%; height: 34px;
+    border: 0; border-radius: 6px; background: transparent;
+    color: var(--text-3); font-size: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    transition: background .2s, color .2s;
+  }
+  .collapse-nav:hover { background: var(--hover); color: var(--brand); }
+  .sidebar-overlay { display: none; }
+
+  body.nav-collapsed .brand { width: 64px; flex-basis: 64px; }
+  body.nav-collapsed .brand-text,
+  body.nav-collapsed .nav-label,
+  body.nav-collapsed .nav-caret,
+  body.nav-collapsed .nav-sub { display: none; }
+  body.nav-collapsed .sidebar { width: 64px; flex-basis: 64px; }
+  body.nav-collapsed .nav-item { justify-content: center; padding: 0; }
+  body.nav-collapsed .collapse-nav span { display: none; }
+  body.nav-collapsed .collapse-nav svg { transform: rotate(180deg); }
+
+  /* ---------- Page ---------- */
+  .page { flex: 1; min-width: 0; overflow: auto; padding: 20px 28px 28px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+    min-height: calc(100vh - 104px);
+    overflow: hidden;
+  }
+  .tabs {
+    height: 52px;
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border-soft);
+    background: var(--surface-alt);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    position: relative;
+    border: 0;
+    background: transparent;
+    padding: 0 16px;
+    color: var(--text-2);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color .2s;
+  }
+  .tab:hover { color: var(--brand); }
+  .tab.active { color: var(--brand); font-weight: 600; }
+  .tab.active::after {
+    content: "";
+    position: absolute;
+    left: 14px; right: 14px; bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--brand);
+  }
+  .hidden { display: none !important; }
+  .tab-panel { padding: 20px 24px 24px; animation: fadeIn .24s ease; }
+  .tab-panel.hidden { display: none; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Toolbar ---------- */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .btn {
+    position: relative;
+    height: 34px;
+    padding: 0 15px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    overflow: hidden;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--border-hover); color: var(--text); background: var(--hover); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .btn-primary {
+    background: var(--brand); border-color: var(--brand); color: #fff;
+    box-shadow: 0 2px 6px rgba(238, 100, 2, .18);
+  }
+  .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: #fff; }
+  .btn-primary:active { background: var(--brand-active); border-color: var(--brand-active); }
+  .btn-text { border-color: transparent; background: transparent; color: var(--text-2); }
+  .btn-text:hover { background: var(--hover); border-color: transparent; }
+  .btn-sm { height: 30px; padding: 0 12px; font-size: 12px; }
+  .btn[disabled] { opacity: .6; cursor: not-allowed; transform: none; }
+  .btn .icon { width: 15px; height: 15px; flex: none; }
+  .spinner {
+    width: 13px; height: 13px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.45); border-top-color: #fff;
+    animation: spin .7s linear infinite;
+  }
+  .btn-default .spinner { border-color: rgba(78,89,105,.3); border-top-color: var(--text-2); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ripple {
+    position: absolute; border-radius: 50%; transform: scale(0);
+    background: rgba(255,255,255,.35); pointer-events: none;
+    animation: ripple .55s ease-out;
+  }
+  @keyframes ripple { to { transform: scale(3.2); opacity: 0; } }
+
+  .search-wrap {
+    position: relative;
+    width: 220px;
+    flex: 0 1 220px;
+  }
+  .search-wrap .search-icon {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    color: var(--text-3); pointer-events: none;
+  }
+  .search-wrap input {
+    width: 100%; height: 34px;
+    padding: 0 32px 0 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .search-wrap input::placeholder { color: var(--text-4); }
+  .search-wrap input:hover { border-color: var(--border-hover); }
+  .search-wrap input:focus { border-color: var(--brand); box-shadow: var(--focus-ring); }
+  .input-clear {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; border: 0; border-radius: 50%;
+    background: transparent; color: var(--text-4);
+    display: none; align-items: center; justify-content: center;
+    line-height: 1; font-size: 16px;
+  }
+  .input-clear:hover { background: var(--hover); color: var(--text-2); }
+  .search-wrap.has-value .input-clear { display: inline-flex; }
+  .toolbar-spacer { flex: 1; }
+  .result-hint { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+  .result-hint b { color: var(--brand); font-weight: 600; }
+
+  /* ---------- Workspace ---------- */
+  .workspace {
+    display: grid;
+    grid-template-columns: 318px minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  .tree-card, .detail-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    min-width: 0;
+  }
+  .tree-card { display: flex; flex-direction: column; overflow: hidden; align-self: start; }
+  /* 卡片头：主页面 .card-header 与导入视图 .imp-card-head 共用 */
+  .card-header, .imp-card-head {
+    height: 46px; flex: 0 0 46px;
+    padding: 0 14px 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 1px solid var(--border-soft);
+    background: var(--surface-alt);
+  }
+  .card-title { font-size: 13px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  /* 计数徽标：主页面 .count 与导入视图 .imp-count 共用 */
+  .count, .imp-count {
+    min-width: 22px; height: 18px; padding: 0 6px;
+    border-radius: 9px; background: var(--brand-soft); color: var(--brand);
+    font-size: 11px; font-weight: 600; line-height: 18px; text-align: center;
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+  }
+  .icon-btn {
+    width: 28px; height: 28px; border: 0; border-radius: var(--radius-sm);
+    background: transparent; color: var(--text-3);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background .2s, color .2s;
+  }
+  .icon-btn:hover { background: var(--hover); color: var(--brand); }
+  .icon-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+
+  /* 一键展开/折叠按钮：icon + 文字，文案随树状态切换（复用自生产建模页） */
+  .tree-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 9px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .tree-action-btn svg { width: 13px; height: 13px; flex: none; }
+  .tree-action-btn:hover { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-border); }
+  .tree-action-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+
+  .tree {
+    flex: 0 0 460px;
+    height: 460px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 8px 12px;
+  }
+  .tree::-webkit-scrollbar, .detail-card::-webkit-scrollbar { width: 6px; height: 6px; }
+  .tree::-webkit-scrollbar-thumb, .detail-card::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 4px; }
+  .tree-node {
+    position: relative;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-right: 8px;
+    color: var(--text-2);
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .16s, color .16s;
+    white-space: nowrap;
+  }
+  .tree-node:hover { background: var(--hover); color: var(--text); }
+  .tree-node.selected {
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 600;
+  }
+  .tree-node.selected::before {
+    content: ""; position: absolute; left: 0; top: 7px; bottom: 7px;
+    width: 3px; border-radius: 0 3px 3px 0; background: var(--brand);
+  }
+  .tree-node:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+  .tree-node.level-0 { padding-left: 8px; }
+  .tree-node.level-1 { padding-left: 30px; }
+  .tree-node.level-1::after {
+    content: ""; position: absolute; left: 16px; top: 0; bottom: 0;
+    border-left: 1px dashed #e5e6eb;
+  }
+  .tree-node.level-1 .node-label::before {
+    content: ""; position: absolute; left: -14px; top: 15px;
+    width: 10px; border-top: 1px dashed #e5e6eb;
+  }
+  .chevron {
+    width: 16px; height: 16px; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--text-3); border: 0; background: transparent; padding: 0;
+    transition: transform .18s;
+  }
+  .chevron.collapsed { transform: rotate(-90deg); }
+  .chevron:hover { color: var(--brand); }
+  .node-icon { width: 16px; height: 16px; flex: none; }
+  .node-label { position: relative; overflow: hidden; text-overflow: ellipsis; }
+  .node-badge {
+    margin-left: auto; flex: none;
+    font-size: 11px; color: var(--text-4); font-weight: 400;
+  }
+  .tree-empty {
+    padding: 48px 16px; text-align: center; color: var(--text-3); font-size: 13px;
+  }
+  .tree-empty svg { margin: 0 auto 10px; color: var(--text-4); }
+  .tree-footer {
+    height: 34px; flex: 0 0 34px;
+    border-top: 1px solid var(--border-soft);
+    padding: 0 14px;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-3);
+    background: var(--surface-alt);
+  }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px var(--success-soft); }
+
+  /* ---------- Detail ---------- */
+  .detail-card { padding: 18px 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+  .detail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .model-path {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    min-height: 26px; font-size: 13px; line-height: 1.4; color: var(--text-3);
+  }
+  .model-path .path-item { color: var(--text-2); }
+  .model-path .path-item.current { color: var(--text); font-weight: 500; }
+  .model-path .path-sep { color: var(--text-4); display: inline-flex; }
+  .head-actions { display: flex; align-items: center; gap: 8px; }
+  .view-switch {
+    display: inline-flex; padding: 2px; border-radius: var(--radius-sm);
+    background: var(--hover); border: 1px solid var(--border-soft);
+  }
+  .view-switch button {
+    height: 26px; min-width: 28px; padding: 0 7px;
+    border: 0; border-radius: 4px; background: transparent; color: var(--text-3);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .view-switch button.active { background: var(--card); color: var(--brand); box-shadow: 0 1px 3px rgba(31,35,41,.08); }
+
+  .bound-tags {
+    position: absolute; z-index: 4; top: 12px; right: 14px;
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+    max-width: calc(100% - 28px);
+  }
+  .bound-tag {
+    height: 28px; padding: 0 10px 0 9px;
+    border: 1px solid var(--brand-border); border-radius: 6px;
+    background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(238,100,2,.12);
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--text-2); line-height: 1; white-space: nowrap;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .bound-tag::before {
+    content: ""; width: 6px; height: 6px; flex: none;
+    border-radius: 50%; background: var(--brand);
+    box-shadow: var(--focus-ring);
+  }
+  .bound-tag:hover {
+    border-color: var(--brand); background: #fff;
+    box-shadow: 0 4px 12px rgba(238,100,2,.18); transform: translateY(-1px);
+  }
+  .bound-tag:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .bound-tag span { color: var(--text-3); font-size: 10px; }
+  .bound-tag b { color: var(--text); font-size: 12px; font-weight: 600; }
+
+  .viewer {
+    position: relative;
+    flex: 1;
+    min-height: 370px;
+    border: 1px solid #e6edf5;
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, #fbfdff 0%, #f2f7fc 100%);
+    overflow: hidden;
+  }
+  .viewer-toolbar {
+    position: absolute; z-index: 3; left: 14px; right: 14px; top: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    pointer-events: none;
+  }
+  .viewer-title {
+    font-size: 12px; font-weight: 600; color: var(--text-2);
+    background: rgba(255,255,255,.82); backdrop-filter: blur(6px);
+    padding: 5px 10px; border-radius: 20px; border: 1px solid rgba(229,233,238,.9);
+  }
+  #scene { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+  #scene.dragging { cursor: grabbing; }
+  #sceneGroup { transform-origin: 400px 220px; transition: transform .12s ease-out; }
+  #scene.dragging #sceneGroup { transition: none; }
+  .grid-line { stroke: #dfe8f2; stroke-width: 1; }
+  .iso-object { cursor: pointer; }
+  .iso-object polygon { stroke: rgba(91,104,120,.28); stroke-width: .7; transition: filter .18s, stroke .18s; }
+  .iso-object:hover polygon { filter: brightness(1.07); stroke: var(--brand); stroke-width: 1.4; }
+  .iso-object.active polygon { stroke: var(--brand); stroke-width: 1.6; }
+  .viewer-tip {
+    position: absolute; z-index: 3; left: 14px; bottom: 12px;
+    font-size: 11px; color: var(--text-3);
+    background: rgba(255,255,255,.78); padding: 4px 8px; border-radius: 12px;
+    pointer-events: none;
+  }
+  .legend {
+    position: absolute; z-index: 3; right: 14px; bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px; color: var(--text-3);
+    background: rgba(255,255,255,.78); padding: 5px 9px; border-radius: 12px;
+    pointer-events: none;
+  }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .legend i.swatch-muted { background: var(--legend-muted); }
+  .legend i.swatch-active { background: var(--brand); }
+  /* 搜索命中高亮（复用令牌，避免内联硬编码） */
+  mark.hl { background: var(--mark-bg); color: inherit; border-radius: 2px; }
+
+  /* ---------- Nesting task list ---------- */
+  .nest-toolbar {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .nest-toolbar .search-wrap { width: 260px; flex: 0 1 260px; }
+  .table-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    overflow: hidden;
+  }
+  .table-hint { font-size: 12px; color: var(--text-3); }
+  .table-scroll { overflow-x: auto; }
+  .table-scroll::-webkit-scrollbar { height: 6px; }
+  .table-scroll::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 4px; }
+  .data-table {
+    width: 100%; min-width: 860px;
+    border-collapse: separate; border-spacing: 0;
+    font-size: 13px;
+  }
+  .data-table th, .data-table td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-soft);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .data-table th {
+    background: var(--surface-sub);
+    color: var(--text-2);
+    font-weight: 600;
+    font-size: 12px;
+    position: sticky; top: 0; z-index: 1;
+  }
+  .data-table tbody tr { transition: background .16s; }
+  .data-table tbody tr:hover { background: var(--surface-alt); }
+  .data-table tbody tr.selected { background: var(--brand-soft); }
+  .data-table tbody tr:last-child td { border-bottom: 0; }
+  .data-table td.check-cell, .data-table th.check-cell { width: 44px; padding-right: 0; }
+  .data-table td.task-name { font-weight: 600; color: var(--text); }
+  .data-table td.products { color: var(--text-2); }
+  .data-table td.created { color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .data-table td.parts { font-variant-numeric: tabular-nums; color: var(--text-2); }
+  .data-table td.actions { white-space: nowrap; }
+  .table-checkbox {
+    width: 15px; height: 15px; margin: 0;
+    accent-color: var(--brand); cursor: pointer;
+  }
+  .status-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 22px; padding: 0 8px;
+    border-radius: 11px; font-size: 12px; font-weight: 500;
+  }
+  .status-tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .status-tag.pending { background: var(--brand-soft); color: var(--brand); }
+  .status-tag.done { background: var(--success-soft); color: var(--success); }
+  .link-btn {
+    border: 0; background: transparent; padding: 2px 5px;
+    border-radius: 3px; color: var(--brand);
+    font-size: 12px; font-weight: 500;
+    text-decoration: underline; text-underline-offset: 3px;
+    transition: color .2s, background .2s;
+  }
+  .link-btn:hover { color: var(--brand-active); background: var(--brand-soft); }
+  .link-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .table-empty {
+    padding: 56px 16px; text-align: center;
+    color: var(--text-3); font-size: 13px;
+  }
+  .table-empty svg { margin: 0 auto 10px; color: var(--text-4); }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(31,35,41,.45);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(2px);
+  }
+  .modal-overlay.show { display: flex; animation: fadeIn .18s ease; }
+  .modal {
+    width: 100%; max-width: 480px;
+    background: var(--card); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+    animation: modalIn .22s ease;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+  .modal-head {
+    height: 54px; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .modal-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  .modal-body { padding: 20px; display: grid; gap: 16px; }
+  .field label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--text-2); font-weight: 500; }
+  .field label .required { color: var(--danger); margin-right: 3px; }
+  .field input[type="text"], .field select, .field textarea {
+    width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 7px 10px; font-size: 13px; color: var(--text); background: #fff; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .field textarea { resize: vertical; min-height: 62px; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--brand); box-shadow: var(--focus-ring); }
+  .field .error { display: none; margin-top: 4px; font-size: 12px; color: var(--danger); }
+  .field.invalid input, .field.invalid select { border-color: var(--danger); }
+  .field.invalid .error { display: block; }
+  .dropzone {
+    border: 1px dashed var(--border-hover); border-radius: var(--radius);
+    min-height: 86px; padding: 14px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    text-align: left; color: var(--text-3); font-size: 12px;
+    background: var(--surface-alt); cursor: pointer; transition: all .2s;
+  }
+  .dropzone:hover, .dropzone.dragover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+  .dropzone svg { flex: none; color: var(--brand); }
+  .dropzone b { display: block; color: var(--text-2); font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+  .dropzone.dragover b { color: var(--brand); }
+  .dropzone input { display: none; }
+  .modal-foot {
+    height: 62px; padding: 0 20px;
+    border-top: 1px solid var(--border-soft);
+    display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+    background: var(--surface-alt);
+  }
+
+  /* ---------- IFC Import View ---------- */
+  .import-panel { padding: 0; }
+  .import-panel.hidden { display: none; }
+
+  /* 页头：与主页面标题层级统一（标题 18 / 副标题 12） */
+  .imp-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 24px; border-bottom: 1px solid var(--border-soft);
+    background: var(--card);
+  }
+  .imp-head h1 {
+    margin: 0; font-size: 18px; line-height: 1.4; font-weight: 600;
+    color: var(--text); letter-spacing: -.2px;
+  }
+  .imp-sub { margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-3); }
+
+  /* 文件卡：文件名 / 元信息上下分层，图标与文案同轴 */
+  .imp-filebar {
+    min-height: 56px; margin: 16px 24px 0; padding: 10px 14px;
+    display: flex; align-items: center; gap: 12px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--card); box-shadow: var(--shadow-1);
+  }
+  .imp-filebar .file-ico {
+    width: 36px; height: 36px; flex: none; border-radius: var(--radius-sm);
+    background: var(--brand-soft); color: var(--brand);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .imp-filebar .file-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .imp-filebar .fname {
+    font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .imp-filebar .fmeta { font-size: 12px; line-height: 1.5; color: var(--text-3); }
+  .imp-filebar .spacer { flex: 1; }
+  .imp-filebar .icon-btn { flex: none; }
+
+  /* 三栏栅格：8px 基准间距，中栏自适应 */
+  .imp-workspace {
+    display: grid; grid-template-columns: 300px minmax(0, 1fr) 320px;
+    gap: 16px; padding: 16px 24px 24px; align-items: stretch;
+  }
+  .imp-card {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--card); display: flex; flex-direction: column;
+    min-width: 0; overflow: hidden;
+  }
+
+  .imp-card-head .t {
+    font-size: 14px; font-weight: 600; line-height: 1; color: var(--text);
+    display: inline-flex; align-items: center;
+  }
+  .imp-card-foot {
+    height: 40px; flex: 0 0 40px; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-top: 1px solid var(--border-soft); background: var(--surface-alt);
+    font-size: 12px; color: var(--text-3);
+  }
+  .imp-card-foot b { color: var(--text-2); font-weight: 600; }
+  .imp-card-foot span {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right;
+  }
+
+  /* 左侧工具条：搜索 + 类型筛选，控件高度统一 34px */
+  .imp-tools {
+    display: flex; gap: 8px; align-items: center;
+    padding: 12px 14px; border-bottom: 1px solid var(--border-soft);
+  }
+  .imp-tools .search-wrap { flex: 1; min-width: 0; width: auto; }
+  .imp-select {
+    flex: none; height: 34px; min-width: 84px; padding: 0 26px 0 10px;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--card); color: var(--text-2); font-size: 13px; outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%238c8c8c' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 8px center;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .imp-select:hover { border-color: var(--border-hover); }
+  .imp-select:focus { border-color: var(--brand); box-shadow: var(--focus-ring); }
+
+  /* 结构树：节点行高/缩进/选中态统一 */
+  .imp-tree { flex: 1; min-height: 300px; overflow: auto; padding: 8px 8px 12px; }
+  .imp-tree::-webkit-scrollbar, .imp-config-body::-webkit-scrollbar { width: 6px; height: 6px; }
+  .imp-tree::-webkit-scrollbar-thumb, .imp-config-body::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 3px; }
+  .imp-node {
+    display: flex; align-items: center; gap: 6px; height: 30px;
+    padding: 0 8px; border-radius: var(--radius-sm);
+    font-size: 13px; line-height: 1; color: var(--text-2);
+    cursor: pointer; white-space: nowrap; transition: background .16s, color .16s;
+  }
+  .imp-node:hover { background: var(--hover); color: var(--text); }
+  .imp-node.active { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+  .imp-node > span { overflow: hidden; text-overflow: ellipsis; }
+  .imp-caret {
+    width: 12px; height: 12px; flex: none; color: var(--text-4);
+    transition: transform .18s;
+  }
+  .imp-node.open .imp-caret { transform: rotate(90deg); }
+  .imp-caret.leaf { visibility: hidden; }
+  .imp-node .ntype { color: var(--text-3); font-size: 11px; font-weight: 400; }
+  .imp-node.active .ntype { color: var(--brand); }
+  .imp-children {
+    margin-left: 14px; padding-left: 8px;
+    border-left: 1px solid var(--border-soft);
+  }
+  .imp-children.hidden { display: none; }
+
+  /* 三维预览 */
+  .imp-viewer {
+    flex: 1; min-height: 320px;
+    background: linear-gradient(180deg, #fbfcfe 0%, #f3f6fa 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .imp-viewer svg { width: 100%; height: 100%; }
+  .imp-viewer-status {
+    height: 40px; flex: 0 0 40px; padding: 0 16px;
+    display: flex; align-items: center;
+    border-top: 1px solid var(--border-soft); background: var(--surface-alt);
+    font-size: 12px; color: var(--text-3);
+  }
+  .imp-viewer-status b { color: var(--brand); font-weight: 600; padding: 0 2px; }
+
+  /* 右侧配置区 */
+  .imp-config-body {
+    flex: 1; min-height: 0; overflow: auto;
+    padding: 16px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .imp-label {
+    display: block; margin-bottom: 6px; font-size: 13px;
+    line-height: 1.4; color: var(--text-2); font-weight: 500;
+  }
+  .imp-label .required { color: var(--danger); margin-right: 2px; }
+  .imp-input {
+    width: 100%; height: 34px; padding: 0 10px;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--card); color: var(--text); font-size: 13px; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .imp-input::placeholder { color: var(--text-4); }
+  .imp-input:hover { border-color: var(--border-hover); }
+  .imp-input:focus { border-color: var(--brand); box-shadow: var(--focus-ring); }
+  .imp-subhead {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 8px; min-height: 20px;
+  }
+  .imp-subhead .t {
+    font-size: 13px; font-weight: 600; line-height: 1; color: var(--text);
+    display: inline-flex; align-items: center;
+  }
+  .imp-subhead .hint { font-size: 12px; line-height: 1; color: var(--text-3); }
+  .imp-link {
+    border: 0; background: transparent; color: var(--brand);
+    font-size: 13px; font-weight: 500; line-height: 1; padding: 4px 2px; cursor: pointer;
+    border-radius: var(--radius-sm); transition: color .2s, background .2s;
+  }
+  .imp-link:hover { color: var(--brand-hover); background: var(--brand-soft); }
+  .imp-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .imp-chip {
+    display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 10px;
+    border: 1px solid var(--brand-border); border-radius: var(--radius-sm);
+    background: var(--brand-soft); font-size: 13px; color: var(--brand); font-weight: 600;
+  }
+  .imp-chip + .imp-chip { margin-top: 8px; }
+  .imp-chip .rename {
+    margin-left: auto; border: 0; background: transparent;
+    font-size: 12px; font-weight: 400; color: var(--text-2);
+    text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+    padding: 2px; border-radius: var(--radius-sm); transition: color .2s;
+  }
+  .imp-chip .rename:hover { color: var(--brand); }
+  .imp-chip .del {
+    border: 0; background: transparent; color: var(--text-3);
+    font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 4px;
+    border-radius: var(--radius-sm); transition: color .2s, background .2s;
+  }
+  .imp-chip .del:hover { color: var(--danger); background: #fff1f0; }
+
+  /* 产品构件列表 */
+  .imp-table { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+  .imp-row {
+    display: flex; align-items: center; height: 36px; padding: 0 12px;
+    border-bottom: 1px solid var(--border-soft); font-size: 13px; line-height: 1;
+    color: var(--text-2); cursor: pointer; transition: background .16s, color .16s;
+  }
+  .imp-row:last-child { border-bottom: 0; }
+  .imp-row:hover { background: var(--hover); }
+  .imp-row.active { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+  .imp-row .name { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .imp-row .name > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+  .imp-row .dot { width: 14px; height: 14px; border-radius: 3px; background: var(--brand); flex: none; position: relative; }
+  .imp-row .dot::after {
+    content: ""; position: absolute; inset: 3px; border-radius: 1px;
+    background: rgba(255,255,255,.75);
+  }
+  .imp-row .qty {
+    min-width: 24px; height: 20px; padding: 0 5px; text-align: center;
+    border-radius: 10px; background: var(--hover); color: var(--text-3);
+    font-size: 12px; font-weight: 500; line-height: 20px; flex: none;
+  }
+  .imp-row.active .qty { background: #fff; color: var(--brand); }
+
+  /* 操作按钮组：竖排全宽，主按钮强化层级 */
+  .imp-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .imp-actions .btn { width: 100%; }
+  .imp-actions .btn-primary { letter-spacing: 2px; }
+
+  /* 底部操作栏 */
+  .imp-foot {
+    display: flex; justify-content: flex-end; gap: 8px;
+    padding: 14px 16px; border-top: 1px solid var(--border-soft); background: var(--surface-alt);
+  }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed; z-index: 80; left: 50%; bottom: 32px;
+    transform: translate(-50%, 16px);
+    min-width: 180px; max-width: min(420px, calc(100vw - 32px));
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #23272e; color: #fff; font-size: 13px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.2);
+    display: flex; align-items: center; gap: 8px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .22s, transform .22s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast svg { color: var(--success); flex: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1180px) {
+    .topbar { padding: 0 16px; }
+    .page { padding: 18px 16px 24px; }
+    .brand { width: 200px; flex-basis: 200px; }
+    .sidebar { width: 200px; flex-basis: 200px; }
+    .workspace { grid-template-columns: 280px minmax(0, 1fr); }
+    .viewer { min-height: 340px; }
+    .imp-workspace { grid-template-columns: 260px minmax(0, 1fr) 280px; gap: 12px; padding: 14px 16px 20px; }
+    .imp-head { padding: 16px; }
+    .imp-filebar { margin: 14px 16px 0; }
+  }
+  @media (max-width: 900px) {
+    .topbar { padding: 0 12px; gap: 8px; }
+    .brand, body.nav-collapsed .brand { width: auto; flex: 0 0 auto; }
+    .brand-text { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .breadcrumb { display: none; }
+    .plan-date, .meta-divider { display: none; }
+    .sidebar, body.nav-collapsed .sidebar {
+      position: fixed; top: 56px; left: 0; bottom: 0;
+      width: 240px; flex-basis: 240px;
+      transform: translateX(-100%); box-shadow: var(--shadow-2);
+    }
+    .sidebar.open, body.nav-collapsed .sidebar.open { transform: none; }
+    .sidebar-overlay {
+      display: none; position: fixed; inset: 56px 0 0;
+      background: rgba(31,35,41,.35); z-index: 55;
+    }
+    .sidebar-overlay.show { display: block; }
+    .page { padding: 14px 16px 20px; }
+    .panel { min-height: auto; }
+    .workspace { grid-template-columns: 1fr; }
+    .tree-card { height: 320px; align-self: stretch; }
+    .tree { flex: 0 0 240px; height: 240px; }
+    .viewer { min-height: 330px; }
+    /* 导入视图：单列堆叠，树/预览限高，配置区自然展开 */
+    .imp-workspace { grid-template-columns: 1fr; gap: 12px; padding: 12px 16px 20px; }
+    .imp-card { min-height: 0; }
+    .imp-tree-card .imp-tree { flex: 0 0 300px; height: 300px; }
+    .imp-viewer-card .imp-viewer { min-height: 320px; }
+    .imp-config-body { max-height: none; }
+  }
+  @media (max-width: 620px) {
+    .breadcrumb { font-size: 12px; gap: 5px; }
+    .breadcrumb a:first-child, .breadcrumb a:first-child + .sep { display: none; }
+    .meta-divider, .plan-date { display: none; }
+    .tabs { padding: 0 12px; height: 48px; }
+    .tab { padding: 0 12px; }
+    .tab-panel { padding: 14px 12px 18px; }
+    .toolbar { gap: 8px; }
+    .search-wrap { width: 100%; flex: 1 1 100%; order: 3; }
+    .toolbar-spacer { display: none; }
+    .result-hint { order: 4; width: 100%; text-align: right; }
+    .detail-card { padding: 14px 12px; }
+    .detail-head { flex-direction: column; }
+    .head-actions { width: 100%; justify-content: space-between; }
+    .bound-tags { top: 10px; right: 10px; gap: 4px; }
+    .bound-tag { height: 24px; padding: 0 7px; }
+    .bound-tag span { font-size: 9px; }
+    .bound-tag b { font-size: 10px; }
+    .viewer { min-height: 280px; }
+    .viewer-title { font-size: 11px; }
+    .viewer-tip { display: none; }
+    .legend { right: 10px; bottom: 10px; font-size: 10px; gap: 6px; }
+    .nest-toolbar .search-wrap { width: 100%; flex: 1 1 100%; order: 1; }
+    .nest-toolbar .result-hint { order: 2; }
+    .nest-toolbar .toolbar-spacer { display: none; }
+    .table-hint { display: none; }
+    .data-table { min-width: 0; }
+    .data-table thead { display: none; }
+    .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+    .data-table tr {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 10px; padding: 8px 10px;
+    }
+    .data-table td {
+      border: 0; padding: 6px 0; white-space: normal;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .data-table td::before {
+      content: attr(data-label); flex: none;
+      color: var(--text-3); font-size: 12px;
+    }
+    .data-table td.check-cell { padding: 4px 0 8px; justify-content: flex-start; }
+    .data-table td.check-cell::before { display: none; }
+    .data-table td.actions { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .modal-overlay { padding: 12px; align-items: flex-end; }
+    .modal { max-width: none; border-radius: 14px 14px 0 0; }
+    .imp-head { padding: 14px; }
+    .imp-head h1 { font-size: 17px; }
+    .imp-filebar { margin: 12px 14px 0; padding: 8px 12px; }
+    .imp-workspace { padding: 12px 14px 18px; }
+    .imp-card-head, .imp-card-foot { padding-left: 12px; padding-right: 12px; }
+    .imp-tools { padding: 10px 12px; }
+    .imp-tree-card .imp-tree { flex: 0 0 280px; height: 280px; }
+    .imp-viewer-card .imp-viewer { min-height: 260px; }
+    .imp-config-body { padding: 14px; }
+    .imp-foot { padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="打开导航菜单">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="brand" title="MIC钢结构模块化生产线MES系统">
+      <span class="brand-mark">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.8l5.4 3.1v6.2L8 14.2 2.6 11.1V4.9L8 1.8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.8 5.1L8 8l5.2-2.9M8 8v6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">MIC钢结构模块化生产线MES系统</span>
+    </div>
+    <div class="top-meta">
+      <button class="top-icon-btn" aria-label="搜索">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.4 10.4L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <button class="top-icon-btn" aria-label="通知">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6.5a4 4 0 118 0c0 3 1 3.5 1 4H3c0-.5 1-1 1-4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 13a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <span class="user-badge"><span class="avatar">HY</span> HY2026</span>
+      <span class="meta-divider"></span>
+      <span class="plan-date">计划完成日期 <b>2026-11-12</b></span>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar" aria-label="系统导航">
+      <nav class="nav">
+        <div class="nav-group">
+          <div class="nav-item root-active active" title="项目管理">
+            <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/></svg>
+            <span class="nav-label">项目管理</span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-item has-sub open" data-type="toggle" title="工单管理">
+            <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M5 3.5h6a1 1 0 011 1v8a1 1 0 01-1 1H5a1 1 0 01-1-1v-8a1 1 0 011-1z" stroke="currentColor" stroke-width="1.3"/><path d="M6 6h4M6 8.5h4M6 11h2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <span class="nav-label">工单管理</span>
+            <svg class="nav-caret" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="nav-sub open">
+            <div class="nav-item leaf" data-type="leaf" data-label="工单列表" title="工单列表"><span class="nav-label">工单列表</span></div>
+            <div class="nav-item leaf" data-type="leaf" data-label="工单排期" title="工单排期"><span class="nav-label">工单排期</span></div>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-item has-sub open" data-type="toggle" title="生产管理">
+            <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2M3.8 3.8l1.4 1.4M10.8 10.8l1.4 1.4M12.2 3.8l-1.4 1.4M5.2 10.8l-1.4 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <span class="nav-label">生产管理</span>
+            <svg class="nav-caret" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="nav-sub open">
+            <div class="nav-item leaf" data-type="leaf" data-label="生产建模" title="生产建模"><span class="nav-label">生产建模</span></div>
+            <div class="nav-item leaf" data-type="leaf" data-label="工序管理" title="工序管理"><span class="nav-label">工序管理</span></div>
+            <div class="nav-item leaf" data-type="leaf" data-label="工艺路线" title="工艺路线"><span class="nav-label">工艺路线</span></div>
+            <div class="nav-item leaf" data-type="leaf" data-label="产品建模" title="产品建模"><span class="nav-label">产品建模</span></div>
+            <div class="nav-item leaf" data-type="leaf" data-label="批次管理" title="批次管理"><span class="nav-label">批次管理</span></div>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-item has-sub" data-type="toggle" title="生产可视化">
+            <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M3 13V8M8 13V3M13 13v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2 13h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <span class="nav-label">生产可视化</span>
+            <svg class="nav-caret" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="nav-sub">
+            <div class="nav-item leaf" data-type="leaf" data-label="生产监控" title="生产监控"><span class="nav-label">生产监控</span></div>
+            <div class="nav-item leaf" data-type="leaf" data-label="生产统计" title="生产统计"><span class="nav-label">生产统计</span></div>
+            <div class="nav-item leaf" data-type="leaf" data-label="视频监控" title="视频监控"><span class="nav-label">视频监控</span></div>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-item has-sub" data-type="toggle" title="系统管理">
+            <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M3 4.5h10M3 8h10M3 11.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="6" cy="4.5" r="1.4" fill="#fff" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="8" r="1.4" fill="#fff" stroke="currentColor" stroke-width="1.3"/><circle cx="5.5" cy="11.5" r="1.4" fill="#fff" stroke="currentColor" stroke-width="1.3"/></svg>
+            <span class="nav-label">系统管理</span>
+            <svg class="nav-caret" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="nav-sub"></div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-item has-sub" data-type="toggle" title="日志管理">
+            <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M4 2.5h5l3 3v8a1 1 0 01-1 1H4a1 1 0 01-1-1v-10a1 1 0 011-1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 2.5v3h3M5.5 8h5M5.5 10.5h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="nav-label">日志管理</span>
+            <svg class="nav-caret" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="nav-sub"></div>
+        </div>
+      </nav>
+      <div class="nav-footer">
+        <button class="collapse-nav" id="collapseNavBtn" title="收起导航">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 5L6.5 8 10 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3.5v9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span>收起导航</span>
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="page">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="#">项目管理</a>
+      <svg class="sep" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <a href="#">项目列表</a>
+      <svg class="sep" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="current">武汉阳逻模块化厂房一期</span>
+    </nav>
+    <section class="panel">
+      <div class="tabs" role="tablist" aria-label="项目资料分类">
+        <button class="tab active" id="tabModel" role="tab" aria-selected="true" aria-controls="modelView">模型管理</button>
+        <button class="tab" id="tabMaterial" role="tab" aria-selected="false" aria-controls="materialView">管材套料</button>
+      </div>
+
+      <div class="tab-panel" id="modelView" role="tabpanel" aria-labelledby="tabModel">
+        <div class="toolbar">
+          <button class="btn btn-primary" id="importBtn">
+            <svg class="icon" viewBox="0 0 16 16" fill="none"><path d="M8 2.5v7M4.8 6.3L8 9.5l3.2-3.2M3 11.5v1a1 1 0 001 1h8a1 1 0 001-1v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            导入模型
+          </button>
+          <div class="search-wrap" id="searchWrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.4 10.4L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input id="searchInput" type="search" placeholder="搜索节点" aria-label="搜索构件节点" autocomplete="off" />
+            <button class="input-clear" id="clearInput" aria-label="清空搜索">×</button>
+          </div>
+          <button class="btn btn-default" id="queryBtn">
+            <svg class="icon" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.4 10.4L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            查 询
+          </button>
+          <button class="btn btn-text" id="resetBtn">
+            <svg class="icon" viewBox="0 0 16 16" fill="none"><path d="M13 7.2A5 5 0 103 8.8M13 3.6v3.6H9.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            重 置
+          </button>
+          <span class="toolbar-spacer"></span>
+          <span class="result-hint" id="resultHint">共 <b>15</b> 个构件</span>
+        </div>
+
+        <div class="workspace">
+          <aside class="tree-card">
+            <div class="card-header">
+              <div class="card-title">产品构件列表 <span class="count" id="treeCount">15</span></div>
+              <button class="tree-action-btn" id="collapseBtn" title="一键折叠" aria-label="一键折叠全部节点">
+                <svg id="collapseIcon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l4-4 4 4M4 13l4-4 4 4"/></svg>
+                <span id="collapseBtnText">一键折叠</span>
+              </button>
+            </div>
+            <div class="tree" id="tree" role="tree" aria-label="产品构件树"></div>
+            <div class="tree-footer"><span class="status-dot"></span> 节点列表已同步</div>
+          </aside>
+
+          <section class="detail-card">
+            <div class="detail-head">
+              <nav class="model-path" id="modelPath" aria-label="当前构件路径"></nav>
+              <div class="head-actions">
+                <button class="btn btn-default btn-sm" id="locateBtn">定位构件</button>
+                <div class="view-switch" role="group" aria-label="视图切换">
+                  <button class="active" id="viewIso" title="三维视图" aria-label="三维视图">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2l5.2 3v6L8 14l-5.2-3V5L8 2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M2.8 5L8 8l5.2-3M8 8v6" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button id="viewTop" title="俯视图" aria-label="俯视图">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="3" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M3 6.3h10M6.3 3v10" stroke="currentColor" stroke-width="1.1"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="viewer" id="viewer">
+              <div class="viewer-toolbar">
+                <span class="viewer-title">三维模型预览</span>
+              </div>
+              <div class="bound-tags" id="boundTags" aria-label="当前构件已绑定内容">
+                <button class="bound-tag" data-card="MIC通用模块" title="当前构件已绑定内容"><span>产品名称</span><b>MIC通用模块</b></button>
+                <button class="bound-tag" data-card="MIC通用工艺" title="当前构件已绑定内容"><span>工艺路线</span><b>MIC通用工艺</b></button>
+              </div>
+              <svg id="scene" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid meet" aria-label="构件三维预览">
+                <defs>
+                  <linearGradient id="topGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#aeb9c7"/><stop offset="1" stop-color="#93a1b2"/>
+                  </linearGradient>
+                </defs>
+                <g id="sceneGroup">
+                  <g id="grid"></g>
+                  <g id="objects"></g>
+                </g>
+              </svg>
+              <div class="viewer-tip">拖拽平移 · 滚轮缩放 · 点击构件查看</div>
+              <div class="legend">
+                <span><i class="swatch-muted"></i>标准构件</span>
+                <span><i class="swatch-active"></i>当前选中</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="tab-panel hidden" id="materialView" role="tabpanel" aria-labelledby="tabMaterial">
+        <div class="nest-toolbar">
+          <div class="search-wrap" id="nestSearchWrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.4 10.4L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input id="nestSearchInput" type="search" placeholder="搜索编号、名称或关键字" aria-label="搜索套料任务" autocomplete="off" />
+            <button class="input-clear" id="nestClearInput" aria-label="清空搜索">×</button>
+          </div>
+          <button class="btn btn-default" id="nestQueryBtn">
+            <svg class="icon" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.4 10.4L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            查 询
+          </button>
+          <button class="btn btn-text" id="nestResetBtn">
+            <svg class="icon" viewBox="0 0 16 16" fill="none"><path d="M13 7.2A5 5 0 103 8.8M13 3.6v3.6H9.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            重 置
+          </button>
+          <span class="toolbar-spacer"></span>
+          <span class="result-hint" id="nestResultHint">共 <b>1</b> 项 · 已选 <b>0</b> 项</span>
+          <button class="btn btn-default btn-sm" id="batchDownloadBtn">
+            <svg class="icon" viewBox="0 0 16 16" fill="none"><path d="M8 2.5v7M5.2 6.7L8 9.5l2.8-2.8M3 11.5v1a1 1 0 001 1h8a1 1 0 001-1v-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            批量下载套料文件
+          </button>
+          <button class="btn btn-default btn-sm" id="batchDeleteBtn">
+            <svg class="icon" viewBox="0 0 16 16" fill="none"><path d="M3.5 5h9M6 5V3.7h4V5M5 5l.5 8h5L11 5M6.8 7.3v3.4M9.2 7.3v3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            批量删除
+          </button>
+        </div>
+
+        <div class="table-card">
+          <div class="card-header">
+            <div class="card-title">套料任务列表 <span class="count" id="nestCount">1</span></div>
+            <span class="table-hint">套料文件随任务同步生成</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="check-cell"><input class="table-checkbox" type="checkbox" id="nestCheckAll" aria-label="全选套料任务" /></th>
+                  <th>任务名称</th>
+                  <th>产品名称</th>
+                  <th>创建时间</th>
+                  <th>零件数量</th>
+                  <th>套料文件</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="nestTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <input type="file" id="nestUploadInput" accept=".zip,.rar,.7z,.dxf,.csv" hidden />
+      </div>
+    </section>
+
+    <section class="panel import-panel hidden" id="importView">
+      <div class="imp-head">
+        <div>
+          <h1>导入 IFC 模型</h1>
+          <p class="imp-sub">选择文件、解析构件并确认导入</p>
+        </div>
+        <button class="btn" id="importBack">
+          <svg class="icon" viewBox="0 0 16 16" fill="none"><path d="M13 8H3m0 0l4-4M3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          返回项目
+        </button>
+      </div>
+
+      <div class="imp-filebar">
+        <span class="file-ico">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2.2h5l3 3v8.6H4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 2.2v3h3M6 9h4M6 11h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="file-info">
+          <span class="fname" id="impFileName">out.ifc</span>
+          <span class="fmeta">IFC2X3 · 25 个构件</span>
+        </span>
+        <span class="spacer"></span>
+        <button class="icon-btn" id="impDownload" title="下载原文件" aria-label="下载原文件">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2.5v7M5.2 6.7L8 9.5l2.8-2.8M3 12.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="imp-workspace">
+        <section class="imp-card imp-tree-card">
+          <div class="imp-card-head">
+            <span class="t">模型结构</span>
+            <span class="imp-count">25 项</span>
+          </div>
+          <div class="imp-tools">
+            <div class="search-wrap" id="impSearchWrap">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.4 10.4L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <input id="impSearch" type="search" placeholder="搜索名称或 IFC 类型" aria-label="搜索模型构件" autocomplete="off" />
+              <button class="input-clear" id="impClear" aria-label="清空搜索">×</button>
+            </div>
+            <select class="imp-select" id="impTypeFilter" aria-label="按类型筛选">
+              <option>全部</option>
+              <option>项目</option>
+              <option>场地</option>
+              <option>建筑</option>
+              <option>构件</option>
+            </select>
+          </div>
+          <div class="imp-tree" id="impTree">
+            <div class="imp-node open" data-type="项目">
+              <svg class="imp-caret" viewBox="0 0 12 12" fill="none"><path d="M4 2.5l3.5 3.5L4 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>项目 - Undefined <span class="ntype">: IFC2X3</span></span>
+            </div>
+            <div class="imp-children">
+              <div class="imp-node open" data-type="场地">
+                <svg class="imp-caret" viewBox="0 0 12 12" fill="none"><path d="M4 2.5l3.5 3.5L4 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>场地 - Undefined</span>
+              </div>
+              <div class="imp-children">
+                <div class="imp-node open" data-type="建筑">
+                  <svg class="imp-caret" viewBox="0 0 12 12" fill="none"><path d="M4 2.5l3.5 3.5L4 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>建筑 - Undefined</span>
+                </div>
+                <div class="imp-children">
+                  <div class="imp-node open" data-type="建筑">
+                    <svg class="imp-caret" viewBox="0 0 12 12" fill="none"><path d="M4 2.5l3.5 3.5L4 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>建筑楼层 - Undefined</span>
+                  </div>
+                  <div class="imp-children">
+                    <div class="imp-node open" data-type="构件">
+                      <svg class="imp-caret" viewBox="0 0 12 12" fill="none"><path d="M4 2.5l3.5 3.5L4 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <span>构件装配 (1)</span>
+                    </div>
+                    <div class="imp-children">
+                      <div class="imp-node open" data-type="构件">
+                        <svg class="imp-caret" viewBox="0 0 12 12" fill="none"><path d="M4 2.5l3.5 3.5L4 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>B01B - Beam - 构件装配</span>
+                      </div>
+                      <div class="imp-children">
+                        <div class="imp-node open" data-type="构件">
+                          <svg class="imp-caret" viewBox="0 0 12 12" fill="none"><path d="M4 2.5l3.5 3.5L4 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          <span>梁 (8)</span>
+                        </div>
+                        <div class="imp-children">
+                          <div class="imp-node" data-type="构件"><svg class="imp-caret leaf" viewBox="0 0 12 12"></svg><span>B01B-Beam - 梁</span></div>
+                          <div class="imp-node" data-type="构件"><svg class="imp-caret leaf" viewBox="0 0 12 12"></svg><span>B01B-Beam - 梁</span></div>
+                          <div class="imp-node" data-type="构件"><svg class="imp-caret leaf" viewBox="0 0 12 12"></svg><span>B01B-Beam - 梁</span></div>
+                          <div class="imp-node" data-type="构件"><svg class="imp-caret leaf" viewBox="0 0 12 12"></svg><span>B01B-Beam - 梁</span></div>
+                          <div class="imp-node" data-type="构件"><svg class="imp-caret leaf" viewBox="0 0 12 12"></svg><span>B01B-Beam - 梁</span></div>
+                          <div class="imp-node" data-type="构件"><svg class="imp-caret leaf" viewBox="0 0 12 12"></svg><span>B01B-Beam - 梁</span></div>
+                          <div class="imp-node" data-type="构件"><svg class="imp-caret leaf" viewBox="0 0 12 12"></svg><span>B01B-Beam - 梁</span></div>
+                          <div class="imp-node" data-type="构件"><svg class="imp-caret leaf" viewBox="0 0 12 12"></svg><span>B01B-Beam - 梁</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="imp-card-foot">
+            <b>属性详情</b>
+            <span id="impProp">未选择构件</span>
+          </div>
+        </section>
+
+        <section class="imp-card imp-viewer-card">
+          <div class="imp-viewer">
+            <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="IFC 模型三维预览">
+              <defs>
+                <linearGradient id="impBarT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6c65c"/><stop offset="1" stop-color="#7ea63d"/></linearGradient>
+                <linearGradient id="impPost" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2aa7a4"/><stop offset="1" stop-color="#1c8b8c"/></linearGradient>
+              </defs>
+              <g stroke="#dce4ee" stroke-width="1" fill="none">
+                <path d="M0 300h800M0 340h800M0 380h800M0 420h800M0 460h800M0 500h800"/>
+                <path d="M120 260L20 520M240 260L170 520M360 260L320 520M480 260L470 520M600 260L620 520M720 260L770 520"/>
+              </g>
+              <g class="iso-object" data-name="栏杆">
+                <polygon points="250,300 600,300 660,336 310,336" fill="rgba(27,139,140,.08)"/>
+                <polygon points="250,160 600,160 600,176 250,176" fill="url(#impBarT)" stroke="#6f9634" stroke-width="1"/>
+                <polygon points="600,160 660,196 660,212 600,176" fill="#6f9634"/>
+                <polygon points="250,300 600,300 600,316 250,316" fill="url(#impBarT)" stroke="#6f9634" stroke-width="1"/>
+                <polygon points="600,300 660,336 660,352 600,316" fill="#6f9634"/>
+                <polygon points="280,176 296,176 296,300 280,300" fill="url(#impPost)"/>
+                <polygon points="360,176 376,176 376,300 360,300" fill="url(#impPost)"/>
+                <polygon points="440,176 456,176 456,300 440,300" fill="url(#impPost)"/>
+                <polygon points="520,176 536,176 536,300 520,300" fill="url(#impPost)"/>
+                <polygon points="600,176 616,176 616,300 600,300" fill="url(#impPost)"/>
+              </g>
+            </svg>
+          </div>
+          <div class="imp-viewer-status" id="impViewerStatus">已选 <b>0</b> 个构件 · 当前模块已匹配 <b>0</b> · 共 <b>1</b> 个模块</div>
+        </section>
+
+        <section class="imp-card imp-config-card">
+          <div class="imp-config-body">
+            <div>
+              <label class="imp-label" for="impProduct"><span class="required">*</span>产品名称</label>
+              <select class="imp-input" id="impProduct">
+                <option>MIC通用模块</option>
+                <option>MIC标准模块</option>
+                <option>自定义模块</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="imp-subhead">
+                <span class="t">模型列表</span>
+                <button class="imp-link" id="impAddModel" type="button">＋ 添加模型</button>
+              </div>
+              <div class="imp-chip">
+                <span id="impChipName">MIC模块03</span>
+                <button class="rename" id="impRename" type="button">修改名称</button>
+                <button class="del" id="impRemoveModel" aria-label="移除模型" type="button">×</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="imp-subhead">
+                <span class="t">产品构件列表</span>
+                <span class="hint">点击选择目标构件</span>
+              </div>
+              <div class="imp-table" id="impCompTable">
+                <div class="imp-row active" data-comp="管材"><span class="name"><span class="dot"></span>管材</span><span class="qty">0</span></div>
+                <div class="imp-row" data-comp="顶架"><span class="name"><span class="dot"></span>顶架</span><span class="qty">0</span></div>
+                <div class="imp-row" data-comp="立柱"><span class="name"><span class="dot"></span>立柱</span><span class="qty">0</span></div>
+                <div class="imp-row" data-comp="横梁"><span class="name"><span class="dot"></span>横梁</span><span class="qty">0</span></div>
+                <div class="imp-row" data-comp="连接板"><span class="name"><span class="dot"></span>连接板</span><span class="qty">0</span></div>
+              </div>
+              <div class="imp-actions">
+                <button class="btn btn-primary btn-sm" id="impAddComp" type="button">添加</button>
+                <button class="btn btn-sm" id="impSplit" type="button">拆分添加</button>
+                <button class="btn btn-sm" id="impMerge" type="button">合并添加</button>
+              </div>
+            </div>
+          </div>
+          <div class="imp-foot">
+            <button class="btn" id="impReselect" type="button">重新选择</button>
+            <button class="btn btn-primary" id="impConfirm" type="button">确认导入</button>
+          </div>
+        </section>
+      </div>
+    </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">导入模型</h2>
+      <button class="icon-btn" id="closeModal" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <form id="importForm" novalidate>
+      <div class="modal-body">
+        <div class="field" id="nameField">
+          <label for="modelName"><span class="required">*</span>模型名称</label>
+          <input type="text" id="modelName" placeholder="请输入模型或构件名称" />
+          <div class="error">请输入模型名称</div>
+        </div>
+        <div class="field">
+          <label for="modelType">模型类型</label>
+          <select id="modelType">
+            <option>MIC模块</option>
+            <option>管材构件</option>
+            <option>工艺路线</option>
+          </select>
+        </div>
+        <div class="field" id="fileField">
+          <label><span class="required">*</span>模型文件</label>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="选择模型文件">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 18V7m0 0L9.5 11.5M14 7l4.5 4.5M5 18.5v2a2 2 0 002 2h14a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><b id="fileName">点击或拖拽文件到此处</b>支持 .step / .stp / .ifc / .glb，单个文件不超过 200MB</span>
+            <input type="file" id="fileInput" accept=".step,.stp,.ifc,.glb" />
+          </div>
+          <div class="error">请选择模型文件</div>
+        </div>
+        <div class="field">
+          <label for="remark">备注</label>
+          <textarea id="remark" placeholder="可选，补充模型说明"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="cancelImport">取消</button>
+        <button type="submit" class="btn btn-primary" id="submitImport">确认导入</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" fill="#52c41a"/><path d="M5 8.2l2 2 4-4.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span id="toastText">操作成功</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============ Data ============ */
+  const rootNode = {
+    id: 'root', name: 'MIC模块01', type: 'root',
+    children: [
+      '管材', '顶架', '底架',
+      '连接盒-左1', '连接盒-左2', '连接盒-左3', '连接盒-左4',
+      '立柱-左1', '立柱-左2', '立柱-右1', '立柱-右2',
+      '侧横梁-左', '侧横梁-右', '蒙皮板-顶', '蒙皮板-底'
+    ].map((name, i) => ({ id: 'n' + (i + 1), name, type: 'part', parentId: 'root' }))
+  };
+
+  let expanded = true;
+  let selectedId = 'root';
+  let currentNodeName = rootNode.name;
+  let filterText = '';
+  let toastTimer = null;
+
+  const $ = (sel) => document.querySelector(sel);
+  const treeEl = $('#tree');
+  const searchInput = $('#searchInput');
+  const searchWrap = $('#searchWrap');
+
+  const iconRoot = '<svg class="node-icon" viewBox="0 0 16 16" fill="none"><path d="M2 4.5a1 1 0 011-1h3l1.2 1.4H13a1 1 0 011 1v6.1a1 1 0 01-1 1H3a1 1 0 01-1-1V4.5z" fill="#ffeddc" stroke="#ee6402" stroke-width="1.2"/></svg>';
+  const iconPart = '<svg class="node-icon" viewBox="0 0 16 16" fill="none"><rect x="3" y="3" width="10" height="10" rx="1.5" stroke="#8a94a3" stroke-width="1.2"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3" stroke="#b5bdc7" stroke-width="1.1" stroke-linecap="round"/></svg>';
+  const chevronSvg = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 6.2L8 9.8l4-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const emptySearchSvg = '<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="16" cy="16" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M22.5 22.5L29 29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
+  /* ============ Toast ============ */
+  function showToast(message) {
+    $('#toastText').textContent = message;
+    const toast = $('#toast');
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  /* ============ Tree ============ */
+  function currentChildren() {
+    const q = filterText.trim().toLowerCase();
+    if (!q) return rootNode.children;
+    return rootNode.children.filter(n => n.name.toLowerCase().includes(q));
+  }
+
+  function renderTree() {
+    const q = filterText.trim().toLowerCase();
+    const children = currentChildren();
+    const rootMatch = !q || rootNode.name.toLowerCase().includes(q);
+    const showRoot = rootMatch || children.length > 0;
+    let html = '';
+
+    if (showRoot) {
+      const forceOpen = !!q;
+      const isOpen = forceOpen || expanded;
+      html += '<div class="tree-node level-0' + (selectedId === rootNode.id ? ' selected' : '') + '" role="treeitem" tabindex="0" aria-selected="' + (selectedId === rootNode.id) + '" data-id="root">' +
+        '<button class="chevron' + (isOpen ? '' : ' collapsed') + '" data-toggle="root" aria-label="' + (isOpen ? '折叠' : '展开') + '">' + chevronSvg + '</button>' +
+        iconRoot + '<span class="node-label">' + rootNode.name + '</span>' +
+        '<span class="node-badge">' + rootNode.children.length + '</span></div>';
+
+      if (isOpen) {
+        if (!children.length) {
+          html += '<div class="tree-empty">' + emptySearchSvg + '未找到匹配节点</div>';
+        } else {
+          children.forEach(node => {
+            html += '<div class="tree-node level-1' + (selectedId === node.id ? ' selected' : '') + '" role="treeitem" tabindex="0" aria-selected="' + (selectedId === node.id) + '" data-id="' + node.id + '" data-name="' + node.name + '">' +
+              iconPart + '<span class="node-label">' + highlight(node.name, q) + '</span></div>';
+          });
+        }
+      }
+    } else {
+      html = '<div class="tree-empty">' + emptySearchSvg + '未找到匹配节点</div>';
+    }
+
+    treeEl.innerHTML = html;
+    updateCount();
+    syncCollapseBtn();
+  }
+
+  /* 一键展开/折叠按钮：文案与图标随树状态切换 */
+  function syncCollapseBtn() {
+    const anyOpen = expanded;
+    const btn = $('#collapseBtn'), text = $('#collapseBtnText'), ico = $('#collapseIcon');
+    if (!btn || !text || !ico) return;
+    text.textContent = anyOpen ? '一键折叠' : '一键展开';
+    btn.title = anyOpen ? '一键折叠' : '一键展开';
+    btn.setAttribute('aria-label', anyOpen ? '一键折叠全部节点' : '一键展开全部节点');
+    ico.innerHTML = anyOpen
+      ? '<path d="M4 7l4-4 4 4M4 13l4-4 4 4"/>'
+      : '<path d="M4 5l4 4 4-4M4 11l4 4 4-4"/>';
+  }
+
+  function highlight(text, q) {
+    if (!q) return text;
+    const i = text.toLowerCase().indexOf(q);
+    if (i < 0) return text;
+    return text.slice(0, i) + '<mark class="hl">' + text.slice(i, i + q.length) + '</mark>' + text.slice(i + q.length);
+  }
+
+  function updateCount() {
+    const count = rootNode.children.length;
+    $('#treeCount').textContent = count;
+    if (!filterText.trim()) {
+      $('#resultHint').innerHTML = '共 <b>' + count + '</b> 个构件';
+    } else {
+      $('#resultHint').innerHTML = '匹配 <b>' + currentChildren().length + '</b> / ' + count + ' 个构件';
+    }
+  }
+
+  function findNodeById(node, id) {
+    if (node.id === id) return node;
+    if (node.children) {
+      for (const child of node.children) {
+        const found = findNodeById(child, id);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+
+  function getNodePath(id) {
+    const node = findNodeById(rootNode, id);
+    if (!node) return [rootNode.name];
+    const path = [];
+    let current = node;
+    while (current && current.id !== 'root') {
+      path.unshift(current.name);
+      current = current.parentId ? findNodeById(rootNode, current.parentId) : null;
+    }
+    path.unshift(rootNode.name);
+    return path;
+  }
+
+  function renderModelPath(id) {
+    const path = getNodePath(id);
+    const sep = '<svg class="path-sep" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    $('#modelPath').innerHTML = path.map((name, i) =>
+      (i ? sep : '') + '<span class="path-item' + (i === path.length - 1 ? ' current' : '') + '">' + name + '</span>'
+    ).join('');
+  }
+
+  function selectNode(id, name) {
+    selectedId = id;
+    currentNodeName = name || rootNode.name;
+    renderModelPath(id);
+    document.querySelectorAll('.iso-object').forEach(g => {
+      g.classList.toggle('active', g.dataset.name === currentNodeName);
+    });
+    renderTree();
+  }
+
+  treeEl.addEventListener('click', (e) => {
+    const toggle = e.target.closest('[data-toggle]');
+    if (toggle) {
+      e.stopPropagation();
+      expanded = !expanded;
+      renderTree();
+      return;
+    }
+    const node = e.target.closest('.tree-node');
+    if (!node) return;
+    selectNode(node.dataset.id, node.dataset.name);
+  });
+
+  treeEl.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const node = e.target.closest('.tree-node');
+    if (!node) return;
+    e.preventDefault();
+    if (e.target.classList.contains('chevron')) {
+      expanded = !expanded; renderTree();
+    } else {
+      selectNode(node.dataset.id, node.dataset.name);
+    }
+  });
+
+  $('#collapseBtn').addEventListener('click', () => {
+    if (expanded) {
+      expanded = false;
+      showToast('已折叠全部节点');
+    } else {
+      expanded = true;
+      filterText = ''; searchInput.value = ''; searchWrap.classList.remove('has-value');
+      showToast('已展开全部节点');
+    }
+    renderTree();
+  });
+
+  /* ============ Search ============ */
+  searchInput.addEventListener('input', () => {
+    searchWrap.classList.toggle('has-value', !!searchInput.value);
+  });
+  $('#clearInput').addEventListener('click', () => {
+    searchInput.value = ''; searchWrap.classList.remove('has-value');
+    filterText = ''; expanded = true; renderTree(); searchInput.focus();
+  });
+
+  function runQuery() {
+    const btn = $('#queryBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> 查询中';
+    setTimeout(() => {
+      filterText = searchInput.value;
+      expanded = true;
+      renderTree();
+      btn.disabled = false;
+      btn.innerHTML = '<svg class="icon" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.4 10.4L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 查 询';
+      showToast(filterText.trim() ? '查询完成，找到 ' + currentChildren().length + ' 个匹配节点' : '已显示全部节点');
+    }, 420);
+  }
+  $('#queryBtn').addEventListener('click', runQuery);
+  searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runQuery(); });
+
+  $('#resetBtn').addEventListener('click', () => {
+    searchInput.value = ''; searchWrap.classList.remove('has-value');
+    filterText = ''; expanded = true; selectNode('root', rootNode.name);
+    showToast('已重置筛选条件');
+  });
+
+  /* ============ Tabs ============ */
+  function switchTab(name) {
+    const isModel = name === 'model';
+    $('#tabModel').classList.toggle('active', isModel);
+    $('#tabMaterial').classList.toggle('active', !isModel);
+    $('#tabModel').setAttribute('aria-selected', isModel);
+    $('#tabMaterial').setAttribute('aria-selected', !isModel);
+    $('#modelView').classList.toggle('hidden', !isModel);
+    $('#materialView').classList.toggle('hidden', isModel);
+  }
+  $('#tabModel').addEventListener('click', () => switchTab('model'));
+  $('#tabMaterial').addEventListener('click', () => switchTab('material'));
+
+  /* ============ IFC Import View ============ */
+  const importPanel = $('#importView');
+  const mainPanel = document.querySelector('.panel:not(.import-panel)');
+  function openImportView() {
+    mainPanel.classList.add('hidden');
+    importPanel.classList.remove('hidden');
+    $('.page').scrollTop = 0;
+  }
+  function closeImportView() {
+    importPanel.classList.add('hidden');
+    mainPanel.classList.remove('hidden');
+  }
+  $('#importBack').addEventListener('click', closeImportView);
+
+  /* --- 系统文件选择：点击导入模型 → 选文件确认 → 进入页面 --- */
+  const impFilePicker = document.createElement('input');
+  impFilePicker.type = 'file';
+  impFilePicker.accept = '.ifc,.ifcxml,.ifczip';
+  impFilePicker.style.display = 'none';
+  document.body.appendChild(impFilePicker);
+  impFilePicker.addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    $('#impFileName').textContent = f.name;
+    openImportView();
+    showToast('已加载文件：' + f.name);
+    e.target.value = '';
+  });
+
+  $('#impDownload').addEventListener('click', () => showToast('已下载：' + $('#impFileName').textContent));
+
+  $('#impTree').addEventListener('click', (e) => {
+    const node = e.target.closest('.imp-node');
+    if (!node) return;
+    document.querySelectorAll('#impTree .imp-node').forEach(n => n.classList.remove('active'));
+    node.classList.add('active');
+    const name = node.textContent.replace(/\s+/g, ' ').trim();
+    $('#impProp').textContent = name;
+    const caret = node.querySelector('.imp-caret');
+    if (caret && !caret.classList.contains('leaf')) {
+      node.classList.toggle('open');
+      const sub = node.nextElementSibling;
+      if (sub && sub.classList.contains('imp-children')) sub.classList.toggle('hidden');
+    }
+  });
+
+  const impSearch = $('#impSearch');
+  function filterImpTree() {
+    const q = impSearch.value.trim().toLowerCase();
+    const type = $('#impTypeFilter').value;
+    let any = false;
+    document.querySelectorAll('#impTree .imp-node').forEach(n => {
+      const matchText = !q || n.textContent.toLowerCase().includes(q);
+      const matchType = type === '全部' || n.dataset.type === type;
+      const show = matchText && matchType;
+      n.style.display = show ? '' : 'none';
+      if (show) any = true;
+    });
+    $('#impTree').querySelectorAll('.imp-children').forEach(c => {
+      const hasVisible = Array.from(c.children).some(ch => ch.style.display !== 'none');
+      c.classList.toggle('hidden', !!q && !hasVisible);
+    });
+  }
+  impSearch.addEventListener('input', () => {
+    $('#impSearchWrap').classList.toggle('has-value', !!impSearch.value);
+    filterImpTree();
+  });
+  $('#impClear').addEventListener('click', () => {
+    impSearch.value = ''; $('#impSearchWrap').classList.remove('has-value'); filterImpTree();
+  });
+  $('#impTypeFilter').addEventListener('change', filterImpTree);
+
+  document.querySelectorAll('#impCompTable .imp-row').forEach(row => {
+    row.addEventListener('click', () => {
+      document.querySelectorAll('#impCompTable .imp-row').forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+    });
+  });
+  function bumpQty(delta) {
+    const row = $('#impCompTable .imp-row.active');
+    if (!row) return;
+    const qty = row.querySelector('.qty');
+    qty.textContent = Math.max(0, (parseInt(qty.textContent, 10) || 0) + delta);
+    updateImpStatus();
+  }
+  function updateImpStatus() {
+    let total = 0;
+    document.querySelectorAll('#impCompTable .qty').forEach(q => total += parseInt(q.textContent, 10) || 0);
+    const bar = $('#impViewerStatus');
+    if (bar) bar.innerHTML = '已选 <b>' + total + '</b> 个构件 · 当前模块已匹配 <b>' + total + '</b> · 共 <b>1</b> 个模块';
+  }
+  $('#impAddComp').addEventListener('click', () => {
+    bumpQty(1);
+    const row = $('#impCompTable .imp-row.active');
+    showToast('已添加：' + (row ? row.dataset.comp : '构件'));
+  });
+  $('#impSplit').addEventListener('click', () => { bumpQty(1); showToast('已拆分添加'); });
+  $('#impMerge').addEventListener('click', () => { bumpQty(1); showToast('已合并添加'); });
+  $('#impAddModel').addEventListener('click', () => {
+    const n = document.querySelectorAll('#importView .imp-chip').length + 1;
+    const chip = document.createElement('div');
+    chip.className = 'imp-chip';
+    chip.innerHTML = '<span>MIC模块0' + n + '</span><button class="rename" type="button">修改名称</button><button class="del" aria-label="移除模型" type="button">×</button>';
+    chip.querySelector('.rename').addEventListener('click', () => {
+      const name = prompt('修改模型名称', chip.querySelector('span').textContent);
+      if (name && name.trim()) chip.querySelector('span').textContent = name.trim();
+    });
+    chip.querySelector('.del').addEventListener('click', () => { chip.remove(); showToast('已移除模型'); });
+    $('#impAddModel').closest('div').parentElement.appendChild(chip);
+    showToast('已添加模型 MIC模块0' + n);
+  });
+  $('#impRename').addEventListener('click', () => {
+    const name = prompt('修改模型名称', $('#impChipName').textContent);
+    if (name && name.trim()) { $('#impChipName').textContent = name.trim(); showToast('名称已更新'); }
+  });
+  $('#impRemoveModel').addEventListener('click', () => {
+    const chip = $('#impRemoveModel').closest('.imp-chip');
+    chip.remove(); showToast('已移除模型');
+  });
+  $('#impReselect').addEventListener('click', () => impFilePicker.click());
+  $('#impConfirm').addEventListener('click', () => {
+    const btn = $('#impConfirm');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> 导入中';
+    setTimeout(() => {
+      const name = $('#impChipName').textContent;
+      const exists = rootNode.children.find(n => n.name === name);
+      if (!exists) rootNode.children.push({ id: 'n' + Date.now(), name, type: 'part', parentId: 'root' });
+      filterText = ''; searchInput.value = ''; searchWrap.classList.remove('has-value');
+      selectNode(exists ? exists.id : rootNode.children[rootNode.children.length - 1].id, name);
+      btn.disabled = false; btn.textContent = '确认导入';
+      closeImportView();
+      switchTab('model');
+      showToast('模型「' + name + '」导入成功');
+    }, 800);
+  });
+  /* ============ Sidebar ============ */
+  const sidebar = $('#sidebar');
+  const sidebarOverlay = $('#sidebarOverlay');
+  function openSidebar() {
+    sidebar.classList.add('open');
+    sidebarOverlay.classList.add('show');
+  }
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    sidebarOverlay.classList.remove('show');
+  }
+  $('#menuToggle').addEventListener('click', () => {
+    if (sidebar.classList.contains('open')) closeSidebar(); else openSidebar();
+  });
+  sidebarOverlay.addEventListener('click', closeSidebar);
+
+  document.querySelectorAll('.nav-item[data-type="toggle"]').forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      item.classList.toggle('open');
+      const sub = item.nextElementSibling;
+      if (sub && sub.classList.contains('nav-sub')) sub.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-item[data-type="leaf"]').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item[data-type="leaf"]').forEach(n => n.classList.remove('active'));
+      document.querySelectorAll('.nav-group > .nav-item').forEach(n => n.classList.remove('active', 'parent-active'));
+      item.classList.add('active');
+      const group = item.closest('.nav-group');
+      const parent = group && group.querySelector('.nav-item');
+      if (parent) parent.classList.add('parent-active');
+      closeSidebar();
+      showToast('已切换至 ' + item.dataset.label);
+    });
+  });
+
+  $('#collapseNavBtn').addEventListener('click', () => {
+    if (window.innerWidth <= 900) { closeSidebar(); return; }
+    const collapsed = document.body.classList.toggle('nav-collapsed');
+    $('#collapseNavBtn').title = collapsed ? '展开导航' : '收起导航';
+  });
+
+  /* ============ Nesting tasks ============ */
+  const nestTasks = [{
+    id: 'NM-HY2026-001',
+    products: ['MIC模块01', 'MIC模块02'],
+    created: '2026-11-27 21:03',
+    parts: 34,
+    file: '未上传',
+    uploaded: false
+  }];
+  const selectedNestIds = new Set();
+  let nestFilter = '';
+  let pendingUploadId = null;
+
+  const nestSearchInput = $('#nestSearchInput');
+  const nestSearchWrap = $('#nestSearchWrap');
+
+  function visibleNestTasks() {
+    const q = nestFilter.trim().toLowerCase();
+    if (!q) return nestTasks;
+    return nestTasks.filter(t =>
+      (t.id + ' ' + t.products.join(' ') + ' ' + t.file).toLowerCase().includes(q)
+    );
+  }
+
+  function updateNestSummary() {
+    $('#nestResultHint').innerHTML = '共 <b>' + nestTasks.length + '</b> 项 · 已选 <b>' + selectedNestIds.size + '</b> 项';
+    $('#nestCount').textContent = nestTasks.length;
+    const visible = visibleNestTasks();
+    $('#nestCheckAll').checked = visible.length > 0 && visible.every(t => selectedNestIds.has(t.id));
+  }
+
+  function renderNestTable() {
+    const list = visibleNestTasks();
+    const body = $('#nestTableBody');
+    if (!list.length) {
+      body.innerHTML = '<tr><td colspan="7"><div class="table-empty">' +
+        '<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="16" cy="16" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M22.5 22.5L29 29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
+        '未找到匹配的套料任务</div></td></tr>';
+    } else {
+      body.innerHTML = list.map(t => {
+        const checked = selectedNestIds.has(t.id);
+        return '<tr class="' + (checked ? 'selected' : '') + '" data-id="' + t.id + '">' +
+          '<td class="check-cell" data-label="选择"><input class="table-checkbox row-check" type="checkbox" ' + (checked ? 'checked' : '') + ' aria-label="选择 ' + t.id + '" /></td>' +
+          '<td class="task-name" data-label="任务名称">' + t.id + '</td>' +
+          '<td class="products" data-label="产品名称">' + t.products.join('、') + '</td>' +
+          '<td class="created" data-label="创建时间">' + t.created + '</td>' +
+          '<td class="parts" data-label="零件数量">' + t.parts + '</td>' +
+          '<td data-label="套料文件"><span class="status-tag ' + (t.uploaded ? 'done' : 'pending') + '">' + t.file + '</span></td>' +
+          '<td class="actions" data-label="操作">' +
+            '<button class="link-btn" data-action="download">下载</button>' +
+            '<button class="link-btn" data-action="detail">详情</button>' +
+            '<button class="link-btn" data-action="upload">上传</button>' +
+            '<button class="link-btn" data-action="delete">删除</button>' +
+          '</td></tr>';
+      }).join('');
+    }
+    updateNestSummary();
+  }
+
+  $('#nestCheckAll').addEventListener('change', (e) => {
+    visibleNestTasks().forEach(t => {
+      if (e.target.checked) selectedNestIds.add(t.id); else selectedNestIds.delete(t.id);
+    });
+    renderNestTable();
+  });
+
+  $('#nestTableBody').addEventListener('change', (e) => {
+    if (!e.target.classList.contains('row-check')) return;
+    const tr = e.target.closest('tr');
+    const id = tr.dataset.id;
+    if (e.target.checked) selectedNestIds.add(id); else selectedNestIds.delete(id);
+    tr.classList.toggle('selected', e.target.checked);
+    updateNestSummary();
+  });
+
+  $('#nestTableBody').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const id = btn.closest('tr').dataset.id;
+    const task = nestTasks.find(t => t.id === id);
+    if (!task) return;
+    switch (btn.dataset.action) {
+      case 'download':
+        showToast(task.uploaded ? '已开始下载 ' + task.file : '套料文件未上传，请先上传');
+        break;
+      case 'detail':
+        showToast('任务详情：' + task.id + ' · ' + task.parts + ' 个零件');
+        break;
+      case 'upload':
+        pendingUploadId = id;
+        $('#nestUploadInput').click();
+        break;
+      case 'delete':
+        nestTasks.splice(nestTasks.indexOf(task), 1);
+        selectedNestIds.delete(id);
+        renderNestTable();
+        showToast('已删除任务 ' + id);
+        break;
+    }
+  });
+
+  $('#nestUploadInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file || !pendingUploadId) return;
+    const task = nestTasks.find(t => t.id === pendingUploadId);
+    if (task) {
+      task.file = file.name.length > 20 ? file.name.slice(0, 14) + '…' + file.name.slice(-5) : file.name;
+      task.uploaded = true;
+      showToast('套料文件已上传：' + file.name);
+    }
+    pendingUploadId = null;
+    e.target.value = '';
+    renderNestTable();
+  });
+
+  nestSearchInput.addEventListener('input', () => {
+    nestSearchWrap.classList.toggle('has-value', !!nestSearchInput.value);
+  });
+  $('#nestClearInput').addEventListener('click', () => {
+    nestSearchInput.value = '';
+    nestSearchWrap.classList.remove('has-value');
+    nestFilter = '';
+    renderNestTable();
+    nestSearchInput.focus();
+  });
+
+  const nestQueryIcon = '<svg class="icon" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.4 10.4L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  function runNestQuery() {
+    const btn = $('#nestQueryBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> 查询中';
+    setTimeout(() => {
+      nestFilter = nestSearchInput.value;
+      renderNestTable();
+      btn.disabled = false;
+      btn.innerHTML = nestQueryIcon + ' 查 询';
+      showToast(nestFilter.trim() ? '查询完成，找到 ' + visibleNestTasks().length + ' 个任务' : '已显示全部任务');
+    }, 420);
+  }
+  $('#nestQueryBtn').addEventListener('click', runNestQuery);
+  nestSearchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runNestQuery(); });
+
+  $('#nestResetBtn').addEventListener('click', () => {
+    nestSearchInput.value = '';
+    nestSearchWrap.classList.remove('has-value');
+    nestFilter = '';
+    selectedNestIds.clear();
+    renderNestTable();
+    showToast('已重置筛选条件');
+  });
+
+  $('#batchDownloadBtn').addEventListener('click', () => {
+    if (!selectedNestIds.size) return showToast('请先选择套料任务');
+    const ready = nestTasks.filter(t => selectedNestIds.has(t.id) && t.uploaded);
+    showToast(ready.length ? '已下载 ' + ready.length + ' 个套料文件' : '所选任务的套料文件尚未上传');
+  });
+
+  $('#batchDeleteBtn').addEventListener('click', () => {
+    if (!selectedNestIds.size) return showToast('请先选择套料任务');
+    const count = selectedNestIds.size;
+    for (let i = nestTasks.length - 1; i >= 0; i--) {
+      if (selectedNestIds.has(nestTasks[i].id)) nestTasks.splice(i, 1);
+    }
+    selectedNestIds.clear();
+    renderNestTable();
+    showToast('已删除 ' + count + ' 个套料任务');
+  });
+
+  /* ============ Modal ============ */
+  const overlay = $('#modalOverlay');
+  function openModal() {
+    overlay.classList.add('show');
+    $('#modelName').value = ''; $('#remark').value = '';
+    $('#fileInput').value = ''; $('#fileName').textContent = '点击或拖拽文件到此处';
+    $('#nameField').classList.remove('invalid'); $('#fileField').classList.remove('invalid');
+    setTimeout(() => $('#modelName').focus(), 60);
+  }
+  function closeModal() { overlay.classList.remove('show'); }
+  $('#importBtn').addEventListener('click', () => impFilePicker.click());
+  $('#closeModal').addEventListener('click', closeModal);
+  $('#cancelImport').addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('show')) closeModal(); });
+
+  const dropzone = $('#dropzone');
+  dropzone.addEventListener('click', () => $('#fileInput').click());
+  dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#fileInput').click(); } });
+  $('#fileInput').addEventListener('change', (e) => {
+    if (e.target.files.length) {
+      $('#fileName').textContent = e.target.files[0].name;
+      $('#fileField').classList.remove('invalid');
+    }
+  });
+  ['dragenter', 'dragover'].forEach(evt => dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add('dragover'); }));
+  ['dragleave', 'drop'].forEach(evt => dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); }));
+  dropzone.addEventListener('drop', (e) => {
+    const file = e.dataTransfer.files[0];
+    if (file) { $('#fileName').textContent = file.name; $('#fileField').classList.remove('invalid'); }
+  });
+
+  $('#importForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('#modelName').value.trim();
+    const hasFile = !!$('#fileInput').files.length || $('#fileName').textContent !== '点击或拖拽文件到此处';
+    $('#nameField').classList.toggle('invalid', !name);
+    $('#fileField').classList.toggle('invalid', !hasFile);
+    if (!name || !hasFile) return;
+
+    const btn = $('#submitImport');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> 导入中';
+    setTimeout(() => {
+      const exists = rootNode.children.find(n => n.name === name);
+      if (!exists) {
+        const node = { id: 'n' + Date.now(), name, type: 'part', parentId: 'root' };
+        rootNode.children.push(node);
+        filterText = ''; searchInput.value = ''; searchWrap.classList.remove('has-value');
+        selectNode(node.id, node.name);
+      } else {
+        selectNode(exists.id, exists.name);
+      }
+      btn.disabled = false; btn.textContent = '确认导入';
+      closeModal();
+      showToast('模型「' + name + '」导入成功');
+    }, 800);
+  });
+
+  /* ============ Bound tags / locate ============ */
+  document.querySelectorAll('.bound-tag').forEach(tag => {
+    tag.addEventListener('click', () => showToast('已查看：' + tag.dataset.card));
+  });
+  $('#locateBtn').addEventListener('click', () => {
+    const name = currentNodeName;
+    const target = rootNode.children.find(n => n.name === name);
+    if (target) selectNode(target.id, target.name); else selectNode('root', rootNode.name);
+    resetView();
+    showToast('已定位到「' + name + '」');
+  });
+
+  /* ============ SVG Scene ============ */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const gridEl = $('#grid');
+  const objectsEl = $('#objects');
+  const scene = $('#scene');
+  const sceneGroup = $('#sceneGroup');
+  let scale = 1, tx = 0, ty = 0;
+
+  function iso(u, v, z) {
+    return { x: 400 + (u - v) * 42, y: 238 + (u + v) * 21 - (z || 0) * 19 };
+  }
+  function pointsStr(arr) { return arr.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' '); }
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs || {}).forEach(k => el.setAttribute(k, attrs[k]));
+    return el;
+  }
+
+  function drawGrid() {
+    let html = '';
+    for (let i = -9; i <= 13; i++) {
+      const a = iso(i, -9, 0), b = iso(i, 13, 0);
+      html += '<line class="grid-line" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"/>';
+    }
+    for (let j = -9; j <= 13; j++) {
+      const a = iso(-9, j, 0), b = iso(13, j, 0);
+      html += '<line class="grid-line" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"/>';
+    }
+    gridEl.innerHTML = html;
+  }
+
+  function addBox(group, u, v, w, d, h, z0, palette) {
+    const c = palette || { top: 'url(#topGrad)', left: '#7d8a9b', right: '#667385' };
+    const T = [iso(u, v, z0 + h), iso(u + w, v, z0 + h), iso(u + w, v + d, z0 + h), iso(u, v + d, z0 + h)];
+    const B = [iso(u, v, z0), iso(u + w, v, z0), iso(u + w, v + d, z0), iso(u, v + d, z0)];
+    group.appendChild(svgEl('polygon', { points: pointsStr([B[3], B[2], T[2], T[3]]), fill: c.left }));
+    group.appendChild(svgEl('polygon', { points: pointsStr([B[1], B[2], T[2], T[1]]), fill: c.right }));
+    group.appendChild(svgEl('polygon', { points: pointsStr(T), fill: c.top }));
+  }
+
+  const paletteDark = { top: '#9aa7b7', left: '#687589', right: '#556275' };
+  const paletteMid = { top: '#aab5c3', left: '#78869a', right: '#626f83' };
+  const paletteLight = { top: '#b8c2ce', left: '#8895a6', right: '#738094' };
+
+  function makeObject(name, depth, builder) {
+    const g = svgEl('g', { class: 'iso-object', 'data-name': name });
+    const title = svgEl('title'); title.textContent = name; g.appendChild(title);
+    builder(g);
+    g.addEventListener('click', () => {
+      if (dragMoved) return;
+      const node = rootNode.children.find(n => n.name === name);
+      if (node) selectNode(node.id, node.name);
+      else showToast('已选中构件：' + name);
+    });
+    return { depth, el: g };
+  }
+
+  function rail(g, u, v, len, dir) {
+    if (dir === 'u') {
+      addBox(g, u, v, len, .10, .10, .92, paletteDark);
+      for (let i = 0; i <= 4; i++) addBox(g, u + (len * i / 4) - .06, v, .12, .12, .92, 0, paletteMid);
+    } else {
+      addBox(g, u, v, .10, len, .10, .92, paletteDark);
+      for (let i = 0; i <= 4; i++) addBox(g, u, v + (len * i / 4) - .06, .12, .12, .92, 0, paletteMid);
+    }
+  }
+
+  function drawScene() {
+    drawGrid();
+    const items = [];
+
+    items.push(makeObject('底架', 1.0, g => {
+      addBox(g, 0.4, 0.8, 4.4, .55, .42, 0, paletteDark);
+      addBox(g, 0.4, 4.7, 4.4, .55, .42, 0, paletteDark);
+      addBox(g, 0.4, 0.8, .55, 4.45, .42, 0, paletteMid);
+    }));
+    items.push(makeObject('侧横梁-左', 2.0, g => addBox(g, 4.8, 0.8, .55, 4.45, .38, 0, paletteMid)));
+    items.push(makeObject('连接盒-左1', 2.4, g => addBox(g, 1.0, 1.8, 1.35, .75, .62, 0, paletteLight)));
+    items.push(makeObject('连接盒-左2', 3.0, g => addBox(g, 2.9, 1.8, 1.35, .75, .62, 0, paletteLight)));
+    items.push(makeObject('连接盒-左3', 4.0, g => addBox(g, 1.0, 3.3, 1.35, .75, .62, 0, paletteLight)));
+    items.push(makeObject('连接盒-左4', 4.6, g => addBox(g, 2.9, 3.3, 1.35, .75, .62, 0, paletteLight)));
+    items.push(makeObject('立柱-左1', 5.0, g => addBox(g, 5.8, 1.5, .32, .32, 2.1, 0, paletteDark)));
+    items.push(makeObject('立柱-左2', 5.4, g => addBox(g, 5.8, 4.6, .32, .32, 2.1, 0, paletteDark)));
+    items.push(makeObject('立柱-右1', 6.0, g => addBox(g, 7.6, 1.5, .32, .32, 2.1, 0, paletteDark)));
+    items.push(makeObject('立柱-右2', 6.4, g => addBox(g, 7.6, 4.6, .32, .32, 2.1, 0, paletteDark)));
+    items.push(makeObject('蒙皮板-顶', 7.0, g => {
+      addBox(g, 5.6, 1.3, 2.6, 4.0, .14, 2.1, { top: '#c6d0da', left: '#95a1b0', right: '#7f8c9d' });
+    }));
+    items.push(makeObject('管材', 7.4, g => {
+      addBox(g, 6.0, 1.8, .18, 3.0, .18, 2.28, paletteMid);
+      addBox(g, 7.7, 1.8, .18, 3.0, .18, 2.28, paletteMid);
+    }));
+    items.push(makeObject('顶架', 8.0, g => {
+      rail(g, 1.0, 5.7, 3.6, 'u');
+      rail(g, 5.6, 5.9, 2.2, 'u');
+    }));
+
+    items.sort((a, b) => a.depth - b.depth).forEach(item => objectsEl.appendChild(item.el));
+  }
+
+  let topView = false;
+  function applyView() {
+    const s = topView ? +(scale * .82).toFixed(3) : scale;
+    const y = topView ? ty + 130 : ty;
+    sceneGroup.style.transform = 'translate(' + tx + 'px,' + y + 'px) scale(' + s + ')';
+  }
+  function resetView() { scale = 1; tx = 0; ty = 0; applyView(); }
+  scene.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    scale = Math.max(.7, Math.min(1.8, +(scale + (e.deltaY < 0 ? .08 : -.08)).toFixed(2)));
+    applyView();
+  }, { passive: false });
+
+  let dragging = false, dragMoved = false, startX = 0, startY = 0, baseTx = 0, baseTy = 0;
+  scene.addEventListener('pointerdown', (e) => {
+    dragging = true; dragMoved = false; startX = e.clientX; startY = e.clientY;
+    baseTx = tx; baseTy = ty;
+    scene.classList.add('dragging');
+    scene.setPointerCapture(e.pointerId);
+  });
+  scene.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+    tx = baseTx + dx; ty = baseTy + dy; applyView();
+  });
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false; scene.classList.remove('dragging');
+    try { scene.releasePointerCapture(e.pointerId); } catch (_) {}
+    setTimeout(() => { dragMoved = false; }, 0);
+  }
+  scene.addEventListener('pointerup', endDrag);
+  scene.addEventListener('pointercancel', endDrag);
+
+  function toggleView() {
+    topView = !topView;
+    $('#viewIso').classList.toggle('active', !topView);
+    $('#viewTop').classList.toggle('active', topView);
+    applyView();
+    showToast(topView ? '已切换至俯视图' : '已切换至三维视图');
+  }
+  $('#viewTop').addEventListener('click', toggleView);
+  $('#viewIso').addEventListener('click', () => { if (topView) toggleView(); });
+
+  /* ============ Button ripple ============ */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn');
+    if (!btn) return;
+    const rect = btn.getBoundingClientRect();
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    r.style.width = r.style.height = Math.max(rect.width, rect.height) + 'px';
+    r.style.left = (e.clientX - rect.left - r.offsetWidth / 2) + 'px';
+    r.style.top = (e.clientY - rect.top - r.offsetHeight / 2) + 'px';
+    btn.appendChild(r);
+    setTimeout(() => r.remove(), 560);
+  });
+
+  /* ============ Init ============ */
+  renderTree();
+  renderModelPath('root');
+  renderNestTable();
+  drawScene();
+})();
+</script>
+</body>
+</html>

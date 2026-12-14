@@ -1,0 +1,10 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');
+FILE_NAME('out.ifc','2026-01-01T00:00:00',('Author'),('Org'),'PreProc','Sys','Auth');
+FILE_SCHEMA(('IFC2X3'));
+ENDSEC;
+DATA;
+#1=IFCPERSON('Test','User',$,$,$,$,$,$);
+ENDSEC;
+END-ISO-10303-21;
