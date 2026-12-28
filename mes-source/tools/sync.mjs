@@ -1,98 +1,36 @@
 #!/usr/bin/env node
-/**
- * sync.mjs — 把 patches/ 与 styles/ 的改动同步回主 HTML。
- *
- * 定位策略：不依赖行号（行号会随改动漂移），而是按 <script id="xxx"> 精确匹配整块替换。
- * 安全保证：
- *   - 写回前自动备份 HTML 到 assets/备份/backup-sync-<时间戳>.html
- *   - 只替换已识别的块，块数不符立即中止（防止误替换）
- *   - 每个 id 必须唯一匹配，否则中止
- *
- * 用法：node tools/sync.mjs [htmlPath]
- */
+/** Lossless sync: exact source order, manifest checks, no-op without backups. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
-// 默认只写「工作副本」，主 HTML 永远不作为写目标
-const HTML = process.argv[2] || path.resolve(ROOT, '..', '主程序', 'MES_v2-生产建模.html');
-
-let html = fs.readFileSync(HTML, 'utf8');
-const original = html;
-const patchDir = path.join(ROOT, 'patches');
-
-// ---- 备份 ----
-const ts = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
-const backupDir = path.join(ROOT, '..', 'assets', '备份');
-if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });
-const backup = path.join(backupDir, `backup-sync-${ts}.html`);
-fs.writeFileSync(backup, original, 'utf8');
-console.log(`备份 → ${path.basename(backup)}`);
-
-// ---- 1. 同步补丁脚本：按 <script id="xxx"> ... </script> 整块替换内容 ----
-const patchFiles = fs.readdirSync(patchDir).filter((f) => f.endsWith('.js'));
-let synced = 0;
-for (const file of patchFiles) {
-  const id = file.replace(/\.js$/, '');
-  const newBody = fs.readFileSync(path.join(patchDir, file), 'utf8');
-  // 精确匹配该 id 的 script 开标签与闭合标签
-  const openRe = new RegExp(`(<script[^>]*id="${id}"[^>]*>)([\\s\\S]*?)(</script>)`, 'g');
-  const matches = [...html.matchAll(openRe)];
-  if (matches.length !== 1) {
-    console.error(`✗ 中止：${id} 匹配到 ${matches.length} 处（应为 1），未写回`);
-    process.exit(1);
+import {spawnSync} from 'node:child_process';
+import {ROOT,DEFAULT_HTML,resolveHtml,assertWritableHtml,backup,managedBlocks,readManifest,writeManifest,hash,atomicWrite} from './_common.mjs';
+const target=resolveHtml(), original=fs.readFileSync(target,'utf8'), manifest=readManifest();
+const check=process.argv.includes('--check'), dry=check||process.argv.includes('--dry-run');
+if(!dry&&fs.realpathSync(target)!==fs.realpathSync(DEFAULT_HTML))throw new Error('正式镜像只能写回本工程当前主文件；测试其它 HTML 请使用隔离工程副本。');
+if(hash(original)!==manifest.htmlSha256)throw new Error('目标 HTML 已变化，请先运行 extract.mjs 刷新镜像（不会覆盖未同步改动）');
+const blocks=managedBlocks(original);
+if(blocks.length!==manifest.blocks.length)throw new Error('块数量与清单不一致');
+let next=original, changes=[];
+for(let i=blocks.length-1;i>=0;i--){
+  const b=blocks[i], ref=manifest.blocks[i];
+  if(b.file!==ref.file||b.tag!==ref.tag||hash(b.body)!==ref.sha256)throw new Error('块清单不一致: '+b.file);
+  const body=fs.readFileSync(path.join(ROOT,b.file),'utf8');
+  if(body===b.body)continue;
+  if(b.tag==='script'){
+    const check=spawnSync(process.execPath,['--check',path.join(ROOT,b.file)],{encoding:'utf8'});
+    if(check.status!==0)throw new Error('JS 语法错误: '+b.file+'\n'+check.stderr);
   }
-  const full = matches[0][0];
-  const prefix = matches[0][1];
-  const suffix = matches[0][3];
-  html = html.replace(full, prefix + newBody + suffix);
-  console.log(`  sync patch → ${id} (${newBody.length} 字符)`);
-  synced++;
+  if(new RegExp('</'+b.tag+'\\s*>','i').test(body))throw new Error('源码中出现未转义闭合标签: '+b.file);
+  changes.push(b.file);
+  next=next.slice(0,b.index)+b.open+body+b.close+next.slice(b.index+b.full.length);
 }
-
-// ---- 2. 同步业务样式 ----
-const cssFile = path.join(ROOT, 'styles', 'business.css');
-if (fs.existsSync(cssFile)) {
-  const css = fs.readFileSync(cssFile, 'utf8');
-  // 按 extract 写入的精确边界标记还原每块内容（原样，不 trim），保证字节级回环
-  const blocks = [];
-  let i = 0;
-  while (true) {
-    const startMark = `/*__DJ_BLOCK_${i}__*/\n`;
-    const endMark = `\n/*__DJ_END_${i}__*/`;
-    const s = css.indexOf(startMark);
-    if (s < 0) break;
-    const contentStart = s + startMark.length;
-    const e = css.indexOf(endMark, contentStart);
-    if (e < 0) {
-      console.error(`✗ 中止：样式块 ${i} 缺少结束标记，未写回`);
-      process.exit(1);
-    }
-    blocks.push(css.slice(contentStart, e));
-    i++;
-  }
-  // 按原始顺序替换 >27M 位置的 style 块
-  const styleRe = /(<style[^>]*>)([\s\S]*?)(<\/style>)/g;
-  const all = [...html.matchAll(styleRe)].filter((mm) => mm.index > 27000000);
-  if (all.length !== blocks.length) {
-    console.error(`✗ 中止：业务样式块数不符 HTML=${all.length} source=${blocks.length}，未写回`);
-    process.exit(1);
-  }
-  // 从后往前替换，避免位置偏移
-  for (let i = all.length - 1; i >= 0; i--) {
-    const mm = all[i];
-    const full = mm[0];
-    html = html.replace(full, mm[1] + blocks[i] + mm[3]);
-  }
-  console.log(`  sync styles → ${blocks.length} 块`);
-  synced += blocks.length;
+if(!changes.length){console.log('校验通过：源码与 HTML 字节级一致，无需写入或备份。');process.exit(0);}
+console.log('待同步 '+changes.length+' 个块：'+changes.reverse().join(', '));
+if(check){process.exitCode=1;} else if(!dry){
+  assertWritableHtml(target);
+  if(fs.readFileSync(target,'utf8')!==original)throw new Error('写入前检测到其他进程修改，已中止');
+  const saved=backup(original);
+  atomicWrite(target,next);
+  writeManifest(next,managedBlocks(next));
+  console.log('已同步；回滚备份：'+saved);
 }
-
-if (html === original) {
-  console.log('无改动，未写回 HTML。');
-  process.exit(0);
-}
-fs.writeFileSync(HTML, html, 'utf8');
-console.log(`\n已写回 HTML，共同步 ${synced} 项。原文件备份：${path.basename(backup)}`);

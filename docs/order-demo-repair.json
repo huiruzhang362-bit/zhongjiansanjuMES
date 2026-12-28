@@ -1,0 +1,1000 @@
+{
+  "bindingRepairs": [
+    {
+      "module": "HY2026-MIC-01",
+      "before": "PD-001",
+      "after": "PD-004"
+    },
+    {
+      "module": "HY2026-MIC-02",
+      "before": "PD-002",
+      "after": "PD-004"
+    },
+    {
+      "module": "HY2026-MIC-03",
+      "before": "PD-003",
+      "after": "PD-004"
+    },
+    {
+      "module": "HY2026-MIC-09",
+      "before": "PD-001",
+      "after": "PD-004"
+    },
+    {
+      "module": "HY2026-MIC-10",
+      "before": "PD-002",
+      "after": "PD-004"
+    },
+    {
+      "module": "HY2026-MIC-11",
+      "before": "PD-003",
+      "after": "PD-004"
+    },
+    {
+      "module": "EZ2026-MIC-01",
+      "before": "PD-001",
+      "after": "PD-004"
+    },
+    {
+      "module": "EZ2026-MIC-02",
+      "before": "PD-002",
+      "after": "PD-004"
+    },
+    {
+      "module": "EZ2026-MIC-03",
+      "before": "PD-003",
+      "after": "PD-004"
+    },
+    {
+      "module": "WH2027-MIC-01",
+      "before": "PD-WH2027",
+      "after": "PD-004"
+    },
+    {
+      "module": "WH2027-MIC-02",
+      "before": "PD-WH2027",
+      "after": "PD-004"
+    },
+    {
+      "module": "WH2027-MIC-03",
+      "before": "PD-WH2027",
+      "after": "PD-004"
+    },
+    {
+      "module": "WH2027-MIC-04",
+      "before": "PD-WH2027",
+      "after": "PD-004"
+    },
+    {
+      "module": "WH2027-MIC-05",
+      "before": "PD-WH2027",
+      "after": "PD-004"
+    },
+    {
+      "module": "WH2027-MIC-06",
+      "before": "PD-WH2027",
+      "after": "PD-004"
+    },
+    {
+      "module": "WH2027-MIC-07",
+      "before": "PD-WH2027",
+      "after": "PD-004"
+    },
+    {
+      "module": "WH2027-MIC-08",
+      "before": "PD-WH2027",
+      "after": "PD-004"
+    },
+    {
+      "module": "WH2027-MIC-09",
+      "before": "PD-WH2027",
+      "after": "PD-004"
+    },
+    {
+      "module": "WH2027-MIC-14",
+      "before": null,
+      "after": "PD-004",
+      "reason": "演示模块补齐明确的MIC通用模块产品配置"
+    },
+    {
+      "module": "HY2026-MIC-14",
+      "before": null,
+      "after": "PD-004",
+      "reason": "演示模块补齐明确的MIC通用模块产品配置"
+    },
+    {
+      "module": "EZ2026-MIC-09",
+      "before": null,
+      "after": "PD-004",
+      "reason": "演示模块补齐明确的MIC通用模块产品配置"
+    },
+    {
+      "module": "HY2026-MIC-13",
+      "before": null,
+      "after": "PD-004",
+      "reason": "演示模块补齐明确的MIC通用模块产品配置"
+    },
+    {
+      "module": "WH2027-MIC-10",
+      "before": null,
+      "after": "PD-004",
+      "reason": "演示模块补齐明确的MIC通用模块产品配置"
+    },
+    {
+      "module": "WH2027-MIC-12",
+      "before": null,
+      "after": "PD-004",
+      "reason": "演示模块补齐明确的MIC通用模块产品配置"
+    },
+    {
+      "module": "WH2027-MIC-13",
+      "before": null,
+      "after": "PD-004",
+      "reason": "演示模块补齐明确的MIC通用模块产品配置"
+    },
+    {
+      "module": "EZ2026-MIC-10",
+      "before": null,
+      "after": "PD-004",
+      "reason": "演示模块补齐明确的MIC通用模块产品配置"
+    },
+    {
+      "module": "EZ2026-MIC-11",
+      "before": null,
+      "after": "PD-004",
+      "reason": "演示模块补齐明确的MIC通用模块产品配置"
+    },
+    {
+      "module": "WH2027-MIC-15",
+      "before": null,
+      "after": "PD-004",
+      "reason": "演示模块补齐明确的MIC通用模块产品配置"
+    }
+  ],
+  "rebuiltTasks": [
+    {
+      "task": "NM-20261023-001",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-01-TF-01-01",
+        "HY2026-MIC-01-TF-01-02",
+        "HY2026-MIC-05-TF-01-01",
+        "HY2026-MIC-05-TF-01-02",
+        "HY2026-MIC-07-TF-01-01",
+        "HY2026-MIC-07-TF-01-02",
+        "HY2026-MIC-08-TF-01-01",
+        "HY2026-MIC-08-TF-01-02",
+        "HY2026-MIC-09-TF-01-01",
+        "HY2026-MIC-09-TF-01-02",
+        "HY2026-MIC-12-TF-01-01",
+        "HY2026-MIC-12-TF-01-02"
+      ],
+      "quantity": 12,
+      "status": "已套料"
+    },
+    {
+      "task": "NM-HY2026-001",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-01-TF-02-01",
+        "HY2026-MIC-01-TF-02-02",
+        "HY2026-MIC-01-TF-02-03",
+        "HY2026-MIC-01-TF-02-04",
+        "HY2026-MIC-01-TF-02-05",
+        "HY2026-MIC-01-TF-02-06",
+        "HY2026-MIC-05-TF-02-01",
+        "HY2026-MIC-05-TF-02-02",
+        "HY2026-MIC-05-TF-02-03",
+        "HY2026-MIC-05-TF-02-04",
+        "HY2026-MIC-05-TF-02-05",
+        "HY2026-MIC-05-TF-02-06",
+        "HY2026-MIC-06-TF-02-01",
+        "HY2026-MIC-06-TF-02-02",
+        "HY2026-MIC-06-TF-02-03",
+        "HY2026-MIC-06-TF-02-04",
+        "HY2026-MIC-06-TF-02-05",
+        "HY2026-MIC-06-TF-02-06",
+        "HY2026-MIC-06-TF-02-07",
+        "HY2026-MIC-06-TF-02-08",
+        "HY2026-MIC-07-TF-02-01",
+        "HY2026-MIC-07-TF-02-02",
+        "HY2026-MIC-07-TF-02-03",
+        "HY2026-MIC-07-TF-02-04",
+        "HY2026-MIC-07-TF-02-05",
+        "HY2026-MIC-07-TF-02-06",
+        "HY2026-MIC-08-TF-02-01",
+        "HY2026-MIC-08-TF-02-02",
+        "HY2026-MIC-08-TF-02-03",
+        "HY2026-MIC-08-TF-02-04",
+        "HY2026-MIC-08-TF-02-05",
+        "HY2026-MIC-08-TF-02-06",
+        "HY2026-MIC-09-TF-02-01",
+        "HY2026-MIC-09-TF-02-02",
+        "HY2026-MIC-09-TF-02-03",
+        "HY2026-MIC-09-TF-02-04",
+        "HY2026-MIC-09-TF-02-05",
+        "HY2026-MIC-09-TF-02-06"
+      ],
+      "quantity": 38,
+      "status": "已套料"
+    },
+    {
+      "task": "NM-HY2026-002",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-01-BF-01-01",
+        "HY2026-MIC-01-BF-01-02",
+        "HY2026-MIC-05-BF-01-01",
+        "HY2026-MIC-05-BF-01-02",
+        "HY2026-MIC-07-BF-01-01",
+        "HY2026-MIC-07-BF-01-02",
+        "HY2026-MIC-08-BF-01-01",
+        "HY2026-MIC-08-BF-01-02",
+        "HY2026-MIC-09-BF-01-01",
+        "HY2026-MIC-09-BF-01-02",
+        "HY2026-MIC-12-BF-01-01",
+        "HY2026-MIC-12-BF-01-02"
+      ],
+      "quantity": 12,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-004",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-01-BF-02-01",
+        "HY2026-MIC-01-BF-02-02",
+        "HY2026-MIC-01-BF-02-03",
+        "HY2026-MIC-01-BF-02-04",
+        "HY2026-MIC-01-BF-02-05",
+        "HY2026-MIC-01-BF-02-06",
+        "HY2026-MIC-01-BF-02-07",
+        "HY2026-MIC-01-BF-02-08",
+        "HY2026-MIC-05-BF-02-01",
+        "HY2026-MIC-05-BF-02-02",
+        "HY2026-MIC-05-BF-02-03",
+        "HY2026-MIC-05-BF-02-04",
+        "HY2026-MIC-05-BF-02-05",
+        "HY2026-MIC-05-BF-02-06",
+        "HY2026-MIC-05-BF-02-07",
+        "HY2026-MIC-05-BF-02-08",
+        "HY2026-MIC-06-BF-02-01",
+        "HY2026-MIC-06-BF-02-02",
+        "HY2026-MIC-06-BF-02-03",
+        "HY2026-MIC-06-BF-02-04",
+        "HY2026-MIC-06-BF-02-05",
+        "HY2026-MIC-06-BF-02-06",
+        "HY2026-MIC-06-BF-02-07",
+        "HY2026-MIC-06-BF-02-08",
+        "HY2026-MIC-06-BF-02-09",
+        "HY2026-MIC-06-BF-02-10",
+        "HY2026-MIC-07-BF-02-01",
+        "HY2026-MIC-07-BF-02-02",
+        "HY2026-MIC-07-BF-02-03",
+        "HY2026-MIC-07-BF-02-04",
+        "HY2026-MIC-07-BF-02-05",
+        "HY2026-MIC-07-BF-02-06",
+        "HY2026-MIC-07-BF-02-07",
+        "HY2026-MIC-07-BF-02-08",
+        "HY2026-MIC-08-BF-02-01",
+        "HY2026-MIC-08-BF-02-02",
+        "HY2026-MIC-08-BF-02-03",
+        "HY2026-MIC-08-BF-02-04",
+        "HY2026-MIC-08-BF-02-05",
+        "HY2026-MIC-08-BF-02-06",
+        "HY2026-MIC-08-BF-02-07",
+        "HY2026-MIC-08-BF-02-08",
+        "HY2026-MIC-09-BF-02-01",
+        "HY2026-MIC-09-BF-02-02",
+        "HY2026-MIC-09-BF-02-03",
+        "HY2026-MIC-09-BF-02-04",
+        "HY2026-MIC-09-BF-02-05",
+        "HY2026-MIC-09-BF-02-06",
+        "HY2026-MIC-09-BF-02-07",
+        "HY2026-MIC-09-BF-02-08"
+      ],
+      "quantity": 50,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-006",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-01-EF-A-02-01",
+        "HY2026-MIC-01-EF-A-02-02",
+        "HY2026-MIC-01-EF-B-02-01",
+        "HY2026-MIC-01-EF-B-02-02",
+        "HY2026-MIC-06-EF-A-02-01",
+        "HY2026-MIC-06-EF-A-02-02",
+        "HY2026-MIC-06-EF-B-02-01",
+        "HY2026-MIC-06-EF-B-02-02",
+        "HY2026-MIC-08-EF-A-02-01",
+        "HY2026-MIC-08-EF-A-02-02",
+        "HY2026-MIC-08-EF-B-02-01",
+        "HY2026-MIC-08-EF-B-02-02",
+        "HY2026-MIC-09-EF-A-02-01",
+        "HY2026-MIC-09-EF-A-02-02",
+        "HY2026-MIC-09-EF-B-02-01",
+        "HY2026-MIC-09-EF-B-02-02"
+      ],
+      "quantity": 16,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-007",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-01-EF-A-03-01",
+        "HY2026-MIC-01-EF-A-03-02",
+        "HY2026-MIC-01-EF-B-03-01",
+        "HY2026-MIC-01-EF-B-03-02",
+        "HY2026-MIC-05-EF-A-03-01",
+        "HY2026-MIC-05-EF-A-03-02",
+        "HY2026-MIC-05-EF-B-03-01",
+        "HY2026-MIC-05-EF-B-03-02",
+        "HY2026-MIC-06-EF-A-03-01",
+        "HY2026-MIC-06-EF-A-03-02",
+        "HY2026-MIC-06-EF-B-03-01",
+        "HY2026-MIC-06-EF-B-03-02",
+        "HY2026-MIC-07-EF-A-03-01",
+        "HY2026-MIC-07-EF-A-03-02",
+        "HY2026-MIC-07-EF-B-03-01",
+        "HY2026-MIC-07-EF-B-03-02",
+        "HY2026-MIC-08-EF-A-03-01",
+        "HY2026-MIC-08-EF-A-03-02",
+        "HY2026-MIC-08-EF-B-03-01",
+        "HY2026-MIC-08-EF-B-03-02",
+        "HY2026-MIC-09-EF-A-03-01",
+        "HY2026-MIC-09-EF-A-03-02",
+        "HY2026-MIC-09-EF-B-03-01",
+        "HY2026-MIC-09-EF-B-03-02"
+      ],
+      "quantity": 24,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-008",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-01-SF-A-01-01",
+        "HY2026-MIC-01-SF-A-01-02",
+        "HY2026-MIC-01-SF-B-01-01",
+        "HY2026-MIC-01-SF-B-01-02",
+        "HY2026-MIC-05-SF-A-01-01",
+        "HY2026-MIC-05-SF-A-01-02",
+        "HY2026-MIC-05-SF-B-01-01",
+        "HY2026-MIC-05-SF-B-01-02",
+        "HY2026-MIC-07-SF-A-01-01",
+        "HY2026-MIC-07-SF-A-01-02",
+        "HY2026-MIC-07-SF-B-01-01",
+        "HY2026-MIC-07-SF-B-01-02",
+        "HY2026-MIC-08-SF-A-01-01",
+        "HY2026-MIC-08-SF-A-01-02",
+        "HY2026-MIC-08-SF-B-01-01",
+        "HY2026-MIC-08-SF-B-01-02",
+        "HY2026-MIC-09-SF-A-01-01",
+        "HY2026-MIC-09-SF-A-01-02",
+        "HY2026-MIC-09-SF-B-01-01",
+        "HY2026-MIC-09-SF-B-01-02"
+      ],
+      "quantity": 20,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-009",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-01-SF-A-02-01",
+        "HY2026-MIC-01-SF-A-02-02",
+        "HY2026-MIC-01-SF-A-02-03",
+        "HY2026-MIC-01-SF-B-02-01",
+        "HY2026-MIC-01-SF-B-02-02",
+        "HY2026-MIC-01-SF-B-02-03",
+        "HY2026-MIC-06-SF-A-02-01",
+        "HY2026-MIC-06-SF-A-02-02",
+        "HY2026-MIC-06-SF-A-02-03",
+        "HY2026-MIC-06-SF-B-02-01",
+        "HY2026-MIC-06-SF-B-02-02",
+        "HY2026-MIC-06-SF-B-02-03",
+        "HY2026-MIC-08-SF-A-02-01",
+        "HY2026-MIC-08-SF-A-02-02",
+        "HY2026-MIC-08-SF-A-02-03",
+        "HY2026-MIC-08-SF-B-02-01",
+        "HY2026-MIC-08-SF-B-02-02",
+        "HY2026-MIC-08-SF-B-02-03",
+        "HY2026-MIC-09-SF-A-02-01",
+        "HY2026-MIC-09-SF-A-02-02",
+        "HY2026-MIC-09-SF-A-02-03",
+        "HY2026-MIC-09-SF-B-02-01",
+        "HY2026-MIC-09-SF-B-02-02",
+        "HY2026-MIC-09-SF-B-02-03"
+      ],
+      "quantity": 24,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-010",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-05-EF-A-02-01",
+        "HY2026-MIC-05-EF-A-02-02",
+        "HY2026-MIC-05-EF-B-02-01",
+        "HY2026-MIC-05-EF-B-02-02",
+        "HY2026-MIC-07-EF-A-02-01",
+        "HY2026-MIC-07-EF-A-02-02",
+        "HY2026-MIC-07-EF-B-02-01",
+        "HY2026-MIC-07-EF-B-02-02",
+        "HY2026-MIC-12-EF-A-02-01",
+        "HY2026-MIC-12-EF-A-02-02",
+        "HY2026-MIC-12-EF-B-02-01",
+        "HY2026-MIC-12-EF-B-02-02"
+      ],
+      "quantity": 12,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-011",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-05-SF-A-02-01",
+        "HY2026-MIC-05-SF-A-02-02",
+        "HY2026-MIC-05-SF-A-02-03",
+        "HY2026-MIC-05-SF-B-02-01",
+        "HY2026-MIC-05-SF-B-02-02",
+        "HY2026-MIC-05-SF-B-02-03",
+        "HY2026-MIC-07-SF-A-02-01",
+        "HY2026-MIC-07-SF-A-02-02",
+        "HY2026-MIC-07-SF-A-02-03",
+        "HY2026-MIC-07-SF-B-02-01",
+        "HY2026-MIC-07-SF-B-02-02",
+        "HY2026-MIC-07-SF-B-02-03"
+      ],
+      "quantity": 12,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-012",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-06-TF-01-01",
+        "HY2026-MIC-06-TF-01-02"
+      ],
+      "quantity": 2,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-013",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-06-BF-01-01",
+        "HY2026-MIC-06-BF-01-02"
+      ],
+      "quantity": 2,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-014",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-06-SF-A-01-01",
+        "HY2026-MIC-06-SF-A-01-02",
+        "HY2026-MIC-06-SF-B-01-01",
+        "HY2026-MIC-06-SF-B-01-02"
+      ],
+      "quantity": 4,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-015",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-12-TF-02-01",
+        "HY2026-MIC-12-TF-02-02",
+        "HY2026-MIC-12-TF-02-03",
+        "HY2026-MIC-12-TF-02-04",
+        "HY2026-MIC-12-TF-02-05",
+        "HY2026-MIC-12-TF-02-06"
+      ],
+      "quantity": 6,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-016",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-12-BF-02-01",
+        "HY2026-MIC-12-BF-02-02",
+        "HY2026-MIC-12-BF-02-03",
+        "HY2026-MIC-12-BF-02-04",
+        "HY2026-MIC-12-BF-02-05",
+        "HY2026-MIC-12-BF-02-06",
+        "HY2026-MIC-12-BF-02-07",
+        "HY2026-MIC-12-BF-02-08"
+      ],
+      "quantity": 8,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-HY2026-017",
+      "project": "HY2026",
+      "sourceIds": [
+        "HY2026-MIC-12-EF-A-03-01",
+        "HY2026-MIC-12-EF-A-03-02",
+        "HY2026-MIC-12-EF-B-03-01",
+        "HY2026-MIC-12-EF-B-03-02"
+      ],
+      "quantity": 4,
+      "status": "已套料"
+    },
+    {
+      "task": "NM-EZ2026-001",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-01-TF-01-01",
+        "EZ2026-MIC-01-TF-01-02",
+        "EZ2026-MIC-04-TF-01-01",
+        "EZ2026-MIC-04-TF-01-02",
+        "EZ2026-MIC-05-TF-01-01",
+        "EZ2026-MIC-05-TF-01-02",
+        "EZ2026-MIC-07-TF-01-01",
+        "EZ2026-MIC-07-TF-01-02",
+        "EZ2026-MIC-08-TF-01-01",
+        "EZ2026-MIC-08-TF-01-02"
+      ],
+      "quantity": 10,
+      "status": "已套料"
+    },
+    {
+      "task": "NM-EZ2026-002",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-01-TF-02-01",
+        "EZ2026-MIC-01-TF-02-03",
+        "EZ2026-MIC-01-TF-02-04",
+        "EZ2026-MIC-01-TF-02-05",
+        "EZ2026-MIC-01-TF-02-06",
+        "EZ2026-MIC-05-TF-02-01",
+        "EZ2026-MIC-05-TF-02-02",
+        "EZ2026-MIC-05-TF-02-03",
+        "EZ2026-MIC-05-TF-02-04",
+        "EZ2026-MIC-05-TF-02-05",
+        "EZ2026-MIC-05-TF-02-06",
+        "EZ2026-MIC-06-TF-02-01",
+        "EZ2026-MIC-06-TF-02-02",
+        "EZ2026-MIC-06-TF-02-03",
+        "EZ2026-MIC-06-TF-02-04",
+        "EZ2026-MIC-06-TF-02-05",
+        "EZ2026-MIC-06-TF-02-06",
+        "EZ2026-MIC-06-TF-02-07",
+        "EZ2026-MIC-06-TF-02-08",
+        "EZ2026-MIC-07-TF-02-01",
+        "EZ2026-MIC-07-TF-02-02",
+        "EZ2026-MIC-07-TF-02-03",
+        "EZ2026-MIC-07-TF-02-04",
+        "EZ2026-MIC-07-TF-02-05",
+        "EZ2026-MIC-07-TF-02-06",
+        "EZ2026-MIC-08-TF-02-01",
+        "EZ2026-MIC-08-TF-02-02",
+        "EZ2026-MIC-08-TF-02-03",
+        "EZ2026-MIC-08-TF-02-04",
+        "EZ2026-MIC-08-TF-02-05",
+        "EZ2026-MIC-08-TF-02-06"
+      ],
+      "quantity": 31,
+      "status": "已套料"
+    },
+    {
+      "task": "NM-EZ2026-003",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-01-BF-01-01",
+        "EZ2026-MIC-01-BF-01-02",
+        "EZ2026-MIC-04-BF-01-01",
+        "EZ2026-MIC-04-BF-01-02",
+        "EZ2026-MIC-05-BF-01-01",
+        "EZ2026-MIC-05-BF-01-02",
+        "EZ2026-MIC-07-BF-01-01",
+        "EZ2026-MIC-07-BF-01-02",
+        "EZ2026-MIC-08-BF-01-01",
+        "EZ2026-MIC-08-BF-01-02"
+      ],
+      "quantity": 10,
+      "status": "已套料"
+    },
+    {
+      "task": "NM-EZ2026-004",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-01-BF-02-01",
+        "EZ2026-MIC-01-BF-02-02",
+        "EZ2026-MIC-01-BF-02-03",
+        "EZ2026-MIC-01-BF-02-04",
+        "EZ2026-MIC-01-BF-02-05",
+        "EZ2026-MIC-01-BF-02-06",
+        "EZ2026-MIC-01-BF-02-07",
+        "EZ2026-MIC-01-BF-02-08",
+        "EZ2026-MIC-05-BF-02-01",
+        "EZ2026-MIC-05-BF-02-02",
+        "EZ2026-MIC-05-BF-02-03",
+        "EZ2026-MIC-05-BF-02-04",
+        "EZ2026-MIC-05-BF-02-05",
+        "EZ2026-MIC-05-BF-02-06",
+        "EZ2026-MIC-05-BF-02-07",
+        "EZ2026-MIC-05-BF-02-08",
+        "EZ2026-MIC-06-BF-02-01",
+        "EZ2026-MIC-06-BF-02-02",
+        "EZ2026-MIC-06-BF-02-03",
+        "EZ2026-MIC-06-BF-02-04",
+        "EZ2026-MIC-06-BF-02-05",
+        "EZ2026-MIC-06-BF-02-06",
+        "EZ2026-MIC-06-BF-02-07",
+        "EZ2026-MIC-06-BF-02-08",
+        "EZ2026-MIC-06-BF-02-09",
+        "EZ2026-MIC-06-BF-02-10",
+        "EZ2026-MIC-07-BF-02-01",
+        "EZ2026-MIC-07-BF-02-02",
+        "EZ2026-MIC-07-BF-02-03",
+        "EZ2026-MIC-07-BF-02-04",
+        "EZ2026-MIC-07-BF-02-05",
+        "EZ2026-MIC-07-BF-02-06",
+        "EZ2026-MIC-07-BF-02-07",
+        "EZ2026-MIC-07-BF-02-08",
+        "EZ2026-MIC-08-BF-02-01",
+        "EZ2026-MIC-08-BF-02-02",
+        "EZ2026-MIC-08-BF-02-03",
+        "EZ2026-MIC-08-BF-02-04",
+        "EZ2026-MIC-08-BF-02-05",
+        "EZ2026-MIC-08-BF-02-06",
+        "EZ2026-MIC-08-BF-02-07",
+        "EZ2026-MIC-08-BF-02-08"
+      ],
+      "quantity": 42,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-006",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-01-EF-A-02-01",
+        "EZ2026-MIC-01-EF-A-02-02",
+        "EZ2026-MIC-01-EF-B-02-01",
+        "EZ2026-MIC-01-EF-B-02-02",
+        "EZ2026-MIC-06-EF-A-02-01",
+        "EZ2026-MIC-06-EF-A-02-02",
+        "EZ2026-MIC-06-EF-B-02-01",
+        "EZ2026-MIC-06-EF-B-02-02",
+        "EZ2026-MIC-08-EF-A-02-01",
+        "EZ2026-MIC-08-EF-A-02-02",
+        "EZ2026-MIC-08-EF-B-02-01",
+        "EZ2026-MIC-08-EF-B-02-02"
+      ],
+      "quantity": 12,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-007",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-01-EF-A-03-01",
+        "EZ2026-MIC-01-EF-A-03-02",
+        "EZ2026-MIC-01-EF-B-03-01",
+        "EZ2026-MIC-01-EF-B-03-02",
+        "EZ2026-MIC-05-EF-A-03-01",
+        "EZ2026-MIC-05-EF-A-03-02",
+        "EZ2026-MIC-05-EF-B-03-01",
+        "EZ2026-MIC-05-EF-B-03-02",
+        "EZ2026-MIC-06-EF-A-03-01",
+        "EZ2026-MIC-06-EF-A-03-02",
+        "EZ2026-MIC-06-EF-B-03-01",
+        "EZ2026-MIC-06-EF-B-03-02",
+        "EZ2026-MIC-07-EF-A-03-01",
+        "EZ2026-MIC-07-EF-A-03-02",
+        "EZ2026-MIC-07-EF-B-03-01",
+        "EZ2026-MIC-07-EF-B-03-02",
+        "EZ2026-MIC-08-EF-A-03-01",
+        "EZ2026-MIC-08-EF-A-03-02",
+        "EZ2026-MIC-08-EF-B-03-01",
+        "EZ2026-MIC-08-EF-B-03-02"
+      ],
+      "quantity": 20,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-008",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-01-SF-A-01-01",
+        "EZ2026-MIC-01-SF-A-01-02",
+        "EZ2026-MIC-01-SF-B-01-01",
+        "EZ2026-MIC-01-SF-B-01-02",
+        "EZ2026-MIC-05-SF-A-01-01",
+        "EZ2026-MIC-05-SF-A-01-02",
+        "EZ2026-MIC-05-SF-B-01-01",
+        "EZ2026-MIC-05-SF-B-01-02",
+        "EZ2026-MIC-07-SF-A-01-01",
+        "EZ2026-MIC-07-SF-A-01-02",
+        "EZ2026-MIC-07-SF-B-01-01",
+        "EZ2026-MIC-07-SF-B-01-02",
+        "EZ2026-MIC-08-SF-A-01-01",
+        "EZ2026-MIC-08-SF-A-01-02",
+        "EZ2026-MIC-08-SF-B-01-01",
+        "EZ2026-MIC-08-SF-B-01-02"
+      ],
+      "quantity": 16,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-009",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-01-SF-A-02-01",
+        "EZ2026-MIC-01-SF-A-02-02",
+        "EZ2026-MIC-01-SF-A-02-03",
+        "EZ2026-MIC-01-SF-B-02-01",
+        "EZ2026-MIC-01-SF-B-02-02",
+        "EZ2026-MIC-01-SF-B-02-03",
+        "EZ2026-MIC-06-SF-A-02-01",
+        "EZ2026-MIC-06-SF-A-02-02",
+        "EZ2026-MIC-06-SF-A-02-03",
+        "EZ2026-MIC-06-SF-B-02-01",
+        "EZ2026-MIC-06-SF-B-02-02",
+        "EZ2026-MIC-06-SF-B-02-03",
+        "EZ2026-MIC-08-SF-A-02-01",
+        "EZ2026-MIC-08-SF-A-02-02",
+        "EZ2026-MIC-08-SF-A-02-03",
+        "EZ2026-MIC-08-SF-B-02-01",
+        "EZ2026-MIC-08-SF-B-02-02",
+        "EZ2026-MIC-08-SF-B-02-03"
+      ],
+      "quantity": 18,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-010",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-02-TF-01-01",
+        "EZ2026-MIC-02-TF-01-02"
+      ],
+      "quantity": 2,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-011",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-02-TF-02-01",
+        "EZ2026-MIC-02-TF-02-02",
+        "EZ2026-MIC-02-TF-02-03",
+        "EZ2026-MIC-02-TF-02-04",
+        "EZ2026-MIC-02-TF-02-05",
+        "EZ2026-MIC-02-TF-02-06",
+        "EZ2026-MIC-04-TF-02-01",
+        "EZ2026-MIC-04-TF-02-02",
+        "EZ2026-MIC-04-TF-02-03",
+        "EZ2026-MIC-04-TF-02-04",
+        "EZ2026-MIC-04-TF-02-05",
+        "EZ2026-MIC-04-TF-02-06"
+      ],
+      "quantity": 12,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-012",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-02-BF-01-01",
+        "EZ2026-MIC-02-BF-01-02"
+      ],
+      "quantity": 2,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-013",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-02-BF-02-01",
+        "EZ2026-MIC-02-BF-02-02",
+        "EZ2026-MIC-02-BF-02-03",
+        "EZ2026-MIC-02-BF-02-04",
+        "EZ2026-MIC-02-BF-02-05",
+        "EZ2026-MIC-02-BF-02-06",
+        "EZ2026-MIC-02-BF-02-07",
+        "EZ2026-MIC-02-BF-02-08",
+        "EZ2026-MIC-04-BF-02-01",
+        "EZ2026-MIC-04-BF-02-02",
+        "EZ2026-MIC-04-BF-02-03",
+        "EZ2026-MIC-04-BF-02-04",
+        "EZ2026-MIC-04-BF-02-05",
+        "EZ2026-MIC-04-BF-02-06",
+        "EZ2026-MIC-04-BF-02-07",
+        "EZ2026-MIC-04-BF-02-08"
+      ],
+      "quantity": 16,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-014",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-02-EF-A-02-01",
+        "EZ2026-MIC-02-EF-A-02-02",
+        "EZ2026-MIC-02-EF-B-02-01",
+        "EZ2026-MIC-02-EF-B-02-02",
+        "EZ2026-MIC-03-EF-A-02-01",
+        "EZ2026-MIC-03-EF-A-02-02",
+        "EZ2026-MIC-03-EF-B-02-01",
+        "EZ2026-MIC-03-EF-B-02-02"
+      ],
+      "quantity": 8,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-015",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-02-EF-A-03-01",
+        "EZ2026-MIC-02-EF-A-03-02",
+        "EZ2026-MIC-02-EF-B-03-01",
+        "EZ2026-MIC-02-EF-B-03-02",
+        "EZ2026-MIC-04-EF-A-03-01",
+        "EZ2026-MIC-04-EF-A-03-02",
+        "EZ2026-MIC-04-EF-B-03-01",
+        "EZ2026-MIC-04-EF-B-03-02"
+      ],
+      "quantity": 8,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-016",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-02-SF-A-01-01",
+        "EZ2026-MIC-02-SF-A-01-02",
+        "EZ2026-MIC-02-SF-B-01-01",
+        "EZ2026-MIC-02-SF-B-01-02"
+      ],
+      "quantity": 4,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-017",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-02-SF-A-02-01",
+        "EZ2026-MIC-02-SF-A-02-02",
+        "EZ2026-MIC-02-SF-A-02-03",
+        "EZ2026-MIC-02-SF-B-02-01",
+        "EZ2026-MIC-02-SF-B-02-02",
+        "EZ2026-MIC-02-SF-B-02-03"
+      ],
+      "quantity": 6,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-018",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-03-TF-01-01",
+        "EZ2026-MIC-03-TF-01-02",
+        "EZ2026-MIC-06-TF-01-01",
+        "EZ2026-MIC-06-TF-01-02"
+      ],
+      "quantity": 4,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-019",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-03-TF-02-01",
+        "EZ2026-MIC-03-TF-02-02",
+        "EZ2026-MIC-03-TF-02-03",
+        "EZ2026-MIC-03-TF-02-04",
+        "EZ2026-MIC-03-TF-02-05",
+        "EZ2026-MIC-03-TF-02-06",
+        "EZ2026-MIC-03-TF-02-07",
+        "EZ2026-MIC-03-TF-02-08"
+      ],
+      "quantity": 8,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-020",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-03-BF-01-01",
+        "EZ2026-MIC-03-BF-01-02",
+        "EZ2026-MIC-06-BF-01-01",
+        "EZ2026-MIC-06-BF-01-02"
+      ],
+      "quantity": 4,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-021",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-03-BF-02-01",
+        "EZ2026-MIC-03-BF-02-02",
+        "EZ2026-MIC-03-BF-02-03",
+        "EZ2026-MIC-03-BF-02-04",
+        "EZ2026-MIC-03-BF-02-05",
+        "EZ2026-MIC-03-BF-02-06",
+        "EZ2026-MIC-03-BF-02-07",
+        "EZ2026-MIC-03-BF-02-08",
+        "EZ2026-MIC-03-BF-02-09",
+        "EZ2026-MIC-03-BF-02-10"
+      ],
+      "quantity": 10,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-022",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-03-EF-A-03-01",
+        "EZ2026-MIC-03-EF-A-03-02",
+        "EZ2026-MIC-03-EF-B-03-01",
+        "EZ2026-MIC-03-EF-B-03-02"
+      ],
+      "quantity": 4,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-023",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-04-EF-A-02-01",
+        "EZ2026-MIC-04-EF-A-02-02",
+        "EZ2026-MIC-04-EF-B-02-01",
+        "EZ2026-MIC-04-EF-B-02-02",
+        "EZ2026-MIC-05-EF-A-02-01",
+        "EZ2026-MIC-05-EF-A-02-02",
+        "EZ2026-MIC-05-EF-B-02-01",
+        "EZ2026-MIC-05-EF-B-02-02",
+        "EZ2026-MIC-07-EF-A-02-01",
+        "EZ2026-MIC-07-EF-A-02-02",
+        "EZ2026-MIC-07-EF-B-02-01",
+        "EZ2026-MIC-07-EF-B-02-02"
+      ],
+      "quantity": 12,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-024",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-05-SF-A-02-01",
+        "EZ2026-MIC-05-SF-A-02-02",
+        "EZ2026-MIC-05-SF-A-02-03",
+        "EZ2026-MIC-05-SF-B-02-01",
+        "EZ2026-MIC-05-SF-B-02-02",
+        "EZ2026-MIC-05-SF-B-02-03",
+        "EZ2026-MIC-07-SF-A-02-01",
+        "EZ2026-MIC-07-SF-A-02-02",
+        "EZ2026-MIC-07-SF-A-02-03",
+        "EZ2026-MIC-07-SF-B-02-01",
+        "EZ2026-MIC-07-SF-B-02-02",
+        "EZ2026-MIC-07-SF-B-02-03"
+      ],
+      "quantity": 12,
+      "status": "已套料"
+    },
+    {
+      "task": "DEMO-EZ2026-025",
+      "project": "EZ2026",
+      "sourceIds": [
+        "EZ2026-MIC-06-SF-A-01-01",
+        "EZ2026-MIC-06-SF-A-01-02",
+        "EZ2026-MIC-06-SF-B-01-01",
+        "EZ2026-MIC-06-SF-B-01-02"
+      ],
+      "quantity": 4,
+      "status": "已套料"
+    }
+  ],
+  "removedOrphanRows": 16,
+  "note": "重建记录为隔离演示夹具，来源为实际BOM零件，配套结果为明确生成的模拟排样分配，并非恢复旧任务或真实设备结果。数量按来源零件数量重新计算；旧空关联规格、状态不沿用。",
+  "simulatedResultCount": 521
+}

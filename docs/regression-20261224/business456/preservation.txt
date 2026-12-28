@@ -1,0 +1,2 @@
+PASS: MIC/empty-category rules restored from pre-repair snapshot; production edit/delete and unsaved-leave guards byte-identical.
+Concurrent style changes preserved (outside this business repair): cut-report-layout-fix, mes-ifc-details-v438

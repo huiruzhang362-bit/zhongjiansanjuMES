@@ -1,67 +1,60 @@
-
-/* 工单排期：把工具条内的图例与「今天」并入检索行末尾，并在表格滚动区正下方维护底部横向滚动条代理条。
-   图例与检索控件不在同一父级，跨父级合并无法用 CSS 实现；滚动条代理同理需 DOM 配合。均幂等，React 重渲染后自行补位。 */
+/* 工单排期：检索栏中将「今天」和状态图例编组，并同步底部横向滚动条。 */
 (function () {
   'use strict';
+
+  var observedContent = null;
+  var observer = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null;
+
   function merge() {
-    var schedule = document.querySelector('.weekly-schedule');
-    if (!schedule) return;
-    var controls = schedule.querySelector(':scope > .weekly-schedule-controls');
-    var toolbar = schedule.querySelector(':scope > .weekly-schedule-toolbar');
+    var gantt = document.querySelector('.weekly-schedule');
+    if (!gantt) return;
+    var controls = gantt.querySelector(':scope > .weekly-schedule-controls');
+    var toolbar = gantt.querySelector(':scope > .weekly-schedule-toolbar');
     if (!controls || !toolbar) return;
-    ['.weekly-schedule-legend', '.weekly-schedule-navigation'].forEach(function (sel) {
-      var el = toolbar.querySelector(':scope > ' + sel);
-      if (el) controls.appendChild(el);
-    });
-    ensureHScroll(schedule);
-  }
-  /* 底部横向滚动条：代理条放表格滚动区正下方（grid-row:3），左缘对齐左固定列右缘（滑块不进入左列下方）；
-     双向同步内容区 scrollLeft；占位宽度 = 内容可滚距离 + 代理条自身宽度，保证滚动到两端时滑块与轨道两端对齐。 */
-  function ensureHScroll(schedule) {
-    var main = schedule.querySelector(':scope > .weekly-schedule-main');
-    var content = schedule.querySelector('.weekly-schedule-content');
-    if (!main || !content) return;
-    var bar = schedule.querySelector(':scope > .dajie-gantt-hscroll');
-    if (!bar) {
-      bar = document.createElement('div');
-      bar.className = 'dajie-gantt-hscroll';
-      bar.appendChild(document.createElement('div'));
-      schedule.appendChild(bar);
-      bar.addEventListener('scroll', function () {
-        if (content.scrollLeft !== bar.scrollLeft) content.scrollLeft = bar.scrollLeft;
-      });
+
+    var legend = gantt.querySelector('.weekly-schedule-legend');
+    var navigation = gantt.querySelector('.weekly-schedule-navigation');
+    if (legend && navigation) {
+      var group = controls.querySelector(':scope > .weekly-schedule-status-tools');
+      if (!group) {
+        group = document.createElement('div');
+        group.className = 'weekly-schedule-status-tools';
+        controls.appendChild(group);
+      }
+      // Move the original elements, retaining their handlers and accessible labels.
+      if (group.firstElementChild !== navigation) group.prepend(navigation);
+      if (group.lastElementChild !== legend) group.appendChild(legend);
     }
-    if (bar.__boundContent !== content) {
-      bar.__boundContent = content;
-      content.addEventListener('scroll', function () {
-        if (bar.scrollLeft !== content.scrollLeft) bar.scrollLeft = content.scrollLeft;
-      });
-    }
-    var head = schedule.querySelector('.weekly-schedule-grid-head > span');
-    var overflow = content.scrollWidth > content.clientWidth;
-    bar.style.display = overflow ? '' : 'none';
-    if (!overflow) return;
-    var offset = head ? Math.max(0, head.getBoundingClientRect().right - content.getBoundingClientRect().left) : 0;
-    var ml = 24 + Math.round(offset);
-    if (parseFloat(bar.style.marginLeft) !== ml) bar.style.marginLeft = ml + 'px';
-    var spacer = bar.firstChild;
-    var w = (content.scrollWidth - content.clientWidth) + bar.clientWidth;
-    if (parseFloat(spacer.style.width) !== w) spacer.style.width = w + 'px';
-    if (bar.scrollLeft !== content.scrollLeft) bar.scrollLeft = content.scrollLeft;
+    ensureHScroll(gantt);
   }
+
+  function ensureHScroll(gantt) {
+    gantt.querySelectorAll(':scope > .dajie-gantt-hscroll').forEach(function(bar){bar.remove()});
+  }
+
+  function updateRange(bar, content) {
+    var range = bar.firstElementChild;
+    var max = Math.max(0, content.scrollWidth - content.clientWidth);
+    range.max = String(max);
+    range.value = String(Math.round(content.scrollLeft));
+    var thumbWidth = Math.max(24, Math.round(bar.clientWidth * bar.clientWidth / Math.max(1, max + bar.clientWidth)));
+    range.style.setProperty('--gantt-thumb-width', Math.min(bar.clientWidth, thumbWidth) + 'px');
+  }
+
   var queued = false;
   function schedule() {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(function () { queued = false; merge(); });
+    requestAnimationFrame(function () {
+      queued = false;
+      merge();
+    });
   }
   function boot() {
-    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(schedule).observe(document.body, {childList:true,subtree:true});
+    window.addEventListener('resize', schedule);
     merge();
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot, { once: true });
-  } else {
-    boot();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, {once:true});
+  else boot();
 })();

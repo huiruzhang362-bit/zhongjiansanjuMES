@@ -1,0 +1,35 @@
+
+/* 全站空状态，采用大界 Empty Simple 图形。 */
+@layer mesSurfaces {
+  :is(.preview-mode,.ant-modal,.ant-drawer) .ant-empty {
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-height:160px!important;height:100%!important;margin:0!important;padding:24px!important;
+    box-sizing:border-box!important;text-align:center!important;color:#8c8c8c!important;font-size:13px!important;line-height:22px!important;
+  }
+  :is(.preview-mode,.ant-modal,.ant-drawer) .ant-empty-image {
+    width:64px!important;height:41px!important;margin:0 0 8px!important;flex:none!important;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20width%3D%2264%22%20height%3D%2241%22%20viewBox%3D%220%200%2064%2041%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20transform%3D%22translate%280%201%29%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cellipse%20fill%3D%22%23F5F5F5%22%20cx%3D%2232%22%20cy%3D%2233%22%20rx%3D%2232%22%20ry%3D%227%22%2F%3E%3Cg%20fill-rule%3D%22nonzero%22%20stroke%3D%22%23D9D9D9%22%3E%3Cpath%20d%3D%22M55%2012.76L44.854%201.258C44.367.474%2043.656%200%2042.907%200H21.093c-.749%200-1.46.474-1.947%201.257L9%2012.761V22h46v-9.24z%22%2F%3E%3Cpath%20d%3D%22M41.613%2015.931c0-1.605.994-2.93%202.227-2.931H55v18.137C55%2033.26%2053.68%2035%2052.05%2035h-40.1C10.32%2035%209%2033.259%209%2031.137V13h11.16c1.233%200%202.227%201.323%202.227%202.928v.022c0%201.605%201.005%202.901%202.237%202.901h14.752c1.232%200%202.237-1.308%202.237-2.913v-.007z%22%20fill%3D%22%23FAFAFA%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important;
+  }
+  :is(.preview-mode,.ant-modal,.ant-drawer) .ant-empty-image>* {display:none!important;}
+  :is(.preview-mode,.ant-modal,.ant-drawer) .ant-empty-description {color:#8c8c8c!important;margin:0!important;font-size:13px!important;line-height:22px!important;}
+  :is(.preview-mode,.ant-modal,.ant-drawer) :is(.production-resource-cards-empty,.directory-detail-empty,.ifc-product-tree-empty,.ifc-property-empty,.ifc-three-empty,.orders-station-empty,.production-order-data-empty,.work-order-tree-empty,.grouped-selection-empty,.canvas-table-expand-empty,.card-canvas-empty,.canvas-empty-hint,.mes-route-empty,.wop-empty,.nd-empty,.nesting-detail-empty) {
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    flex:1 1 auto!important;align-self:stretch!important;grid-column:1/-1!important;
+    width:100%!important;min-height:160px!important;height:100%!important;padding:24px!important;box-sizing:border-box!important;
+    gap:4px!important;text-align:center!important;color:#8c8c8c!important;font-size:13px!important;line-height:22px!important;
+  }
+  :is(.production-resource-cards-empty,.directory-detail-empty,.ifc-product-tree-empty,.ifc-property-empty,.ifc-three-empty,.orders-station-empty,.production-order-data-empty,.work-order-tree-empty,.grouped-selection-empty,.canvas-table-expand-empty,.card-canvas-empty,.canvas-empty-hint,.mes-route-empty,.wop-empty,.nd-empty,.nesting-detail-empty)::before {
+    content:"";display:block;width:64px;height:41px;flex:none;margin-bottom:4px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20width%3D%2264%22%20height%3D%2241%22%20viewBox%3D%220%200%2064%2041%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20transform%3D%22translate%280%201%29%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cellipse%20fill%3D%22%23F5F5F5%22%20cx%3D%2232%22%20cy%3D%2233%22%20rx%3D%2232%22%20ry%3D%227%22%2F%3E%3Cg%20fill-rule%3D%22nonzero%22%20stroke%3D%22%23D9D9D9%22%3E%3Cpath%20d%3D%22M55%2012.76L44.854%201.258C44.367.474%2043.656%200%2042.907%200H21.093c-.749%200-1.46.474-1.947%201.257L9%2012.761V22h46v-9.24z%22%2F%3E%3Cpath%20d%3D%22M41.613%2015.931c0-1.605.994-2.93%202.227-2.931H55v18.137C55%2033.26%2053.68%2035%2052.05%2035h-40.1C10.32%2035%209%2033.259%209%2031.137V13h11.16c1.233%200%202.227%201.323%202.227%202.928v.022c0%201.605%201.005%202.901%202.237%202.901h14.752c1.232%200%202.237-1.308%202.237-2.913v-.007z%22%20fill%3D%22%23FAFAFA%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  }
+  :is(.production-resource-cards-empty,.directory-detail-empty,.mes-route-empty) strong {font-size:13px!important;font-weight:400!important;color:#8c8c8c!important;}
+  :is(.production-resource-cards-empty,.directory-detail-empty) >span {font-size:12px!important;color:#bfbfbf!important;}
+  .preview-mode .production-resource-cards:has(> .production-resource-cards-body.is-empty) {display:flex!important;flex-direction:column!important;height:100%!important;}
+  .preview-mode .production-resource-cards-body.is-empty {flex:1 1 0!important;min-height:160px!important;}
+  :is(.preview-mode,.ant-modal,.ant-drawer) :is(td.pm-search-empty,.ant-table-placeholder > td:not(:has(.ant-empty)))::before {
+    content:"";display:block;width:64px;height:41px;margin:0 auto 8px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20width%3D%2264%22%20height%3D%2241%22%20viewBox%3D%220%200%2064%2041%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20transform%3D%22translate%280%201%29%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cellipse%20fill%3D%22%23F5F5F5%22%20cx%3D%2232%22%20cy%3D%2233%22%20rx%3D%2232%22%20ry%3D%227%22%2F%3E%3Cg%20fill-rule%3D%22nonzero%22%20stroke%3D%22%23D9D9D9%22%3E%3Cpath%20d%3D%22M55%2012.76L44.854%201.258C44.367.474%2043.656%200%2042.907%200H21.093c-.749%200-1.46.474-1.947%201.257L9%2012.761V22h46v-9.24z%22%2F%3E%3Cpath%20d%3D%22M41.613%2015.931c0-1.605.994-2.93%202.227-2.931H55v18.137C55%2033.26%2053.68%2035%2052.05%2035h-40.1C10.32%2035%209%2033.259%209%2031.137V13h11.16c1.233%200%202.227%201.323%202.227%202.928v.022c0%201.605%201.005%202.901%202.237%202.901h14.752c1.232%200%202.237-1.308%202.237-2.913v-.007z%22%20fill%3D%22%23FAFAFA%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  }
+  .preview-mode .pm-table-scroll td.pm-search-empty {height:180px!important;vertical-align:middle!important;text-align:center!important;}
+  :is(.preview-mode,.ant-modal,.ant-drawer) .ant-table-placeholder > td {
+    text-align:center!important;vertical-align:middle!important;height:var(--mes-empty-height,180px)!important;padding:0!important;
+  }
+  :is(.preview-mode,.ant-modal,.ant-drawer) .ant-table-placeholder > td > .ant-empty {height:var(--mes-empty-height,180px)!important;}
+}

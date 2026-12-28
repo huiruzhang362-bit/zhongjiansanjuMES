@@ -1,0 +1,47 @@
+
+/* 共享列表布局与滚动修正 v488（大界设计规范 v2.0）
+   1) 吸顶操作列不透明底 + hover/选中状态联动，表头与内容右侧严格对齐
+   2) 横向只保留一条滑块：自定义 xbar 可见时隐藏原生横条，否则沿用原生横条
+   3) 消除 .ant-table-container 的 1px 假垂直滚动条
+   4) 列表区域铺满可用高度，内容未溢出不显示垂直滑块
+   5) 端口 scrollbar-width:auto，使分轴 ::-webkit-scrollbar 规则生效 */
+@layer mesSurfaces { /* 与 v438 同层且源序在后，layer important 取胜 */
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-head-table] th[data-dj-list-op]{
+  background:#FAFAFA !important; position:sticky !important; right:0 !important; z-index:3 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] td[data-dj-list-op]{
+  background:#fff !important; background-clip:padding-box !important; position:sticky !important; right:0 !important; z-index:3 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:not(.ant-table-measure-row):not(.ant-table-placeholder):not(:is(.ant-table-row-selected,.is-selected,[aria-selected="true"])):hover > td[data-dj-list-op]{
+  background:var(--dj-list-hover,#FAFAFA) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:is(.ant-table-row-selected,.is-selected,[aria-selected="true"]) > td[data-dj-list-op]{
+  background:var(--dj-list-selected,#FFF7E6) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-port],
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) [data-dj-plain-list-port]{
+  scrollbar-width:auto !important; scrollbar-color:auto !important;
+}
+/* 自定义滑块接管横向滚动时，原生横条不渲染，杜绝双滑块 */
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-wrapper[data-dj-common-list][data-dj-xbar="1"] [data-dj-list-port]::-webkit-scrollbar:horizontal{
+  height:0 !important; display:none !important;
+}
+/* 隐藏表头滚动条占位 col，消除吸顶操作列 16px 错位 */
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-header] col[data-dj-list-gutter]{
+  display:none !important; visibility:collapse !important; width:0 !important; min-width:0 !important; max-width:0 !important; padding:0 !important; border:0 !important;
+}
+/* 容器自身不产生 1px 假垂直滚动条，纵向滚动仅由端口负责 */
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-wrapper[data-dj-common-list] .ant-table-container{
+  overflow-y:hidden !important;
+}
+/* 列表白底区域铺满可用空间：可用高度由 JS 写入 --dj-list-max-h */
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-wrapper[data-dj-common-list][data-dj-split="1"][data-dj-xbar="1"]{
+  min-height:calc(var(--dj-list-max-h) + 54px) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-wrapper[data-dj-common-list][data-dj-split="1"][data-dj-xbar="0"]{
+  min-height:calc(var(--dj-list-max-h) + 46px) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-wrapper[data-dj-common-list][data-dj-split="1"] [data-dj-list-port]{
+  min-height:var(--dj-list-max-h) !important;
+}
+}

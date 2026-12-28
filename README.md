@@ -1,58 +1,52 @@
-# 中建三局 · 钢结构模块化生产线 MES v2（12 月 14 日整理版）
+# 中建三局 MES · 本地开发与维护
 
-本目录是对原工程 `zhongjiansanjuMIC` 工作区的一次规范化整理交付。
-**原工作区未被修改**；本目录是干净的交付副本，只保留了运行与维护所需的文件，
-已剔除走查截图、临时调试脚本、历史备份等过程产物。
+当前运行入口：**主程序/中建三局主文件.html**（V486，2026-12-21）。主 HTML 为自包含运行文件。本版修复导入页面包屑返回，模型列表空状态改为单行文字，标签区最多三行并支持纵向滚动。
 
-## 一、目录结构
+## 启动
 
-```
-中建三局12月14日版本/
-├── README.md                 本说明
-├── 主程序/
-│   ├── MES_v2-生产建模.html    当前工作版本（可直接在浏览器打开，30MB 自包含单文件）
-│   ├── MES_v2-线上基线.html    线上基线版本（只读，勿改）
-│   └── demo参考.html          对接对齐用的 demo 参考页
-├── mes-source/               规范化源码镜像工程（可维护层）
-│   ├── README.md             源码工程说明（工作流/安全性验证）
-│   ├── patches/              业务补丁脚本（9 个）
-│   ├── styles/               业务样式
-│   ├── data/project.json     结构化数据
-│   ├── docs/                 补丁依赖地图与走查报告
-│   └── tools/                抽取/同步/外链化/本地服务工具
-├── docs/                     项目级诊断与重构文档
-└── assets/
-    ├── fake.ifc              导入模型页测试用示例文件
-    └── 备份/                 源码同步工具自动备份目录（运行时生成）
+```sh
+python3 cacheless_server.py 8090
+# http://127.0.0.1:8090/
 ```
 
-## 二、运行方式
+也可直接打开主 HTML。开发服务仅绑定本机；响应使用 no-store，避免旧版本资源缓存。已经运行的旧服务可在方便时重启，不必清空浏览器中的 MES 业务数据。
 
-主程序是**完全自包含的单文件 HTML**（React bundle、样式、补丁脚本全部内联，无外部资源依赖），
-双击 `主程序/MES_v2-生产建模.html` 即可运行；也可用本地静态服务打开：
+## 目录职责
 
-```bash
-cd "中建三局12月14日版本"
-python -m http.server 8900 --bind 127.0.0.1
-# 浏览器访问 http://127.0.0.1:8900/主程序/MES_v2-生产建模.html
+| 路径 | 用途 |
+| --- | --- |
+| 主程序/中建三局主文件.html | 当前运行文件、同步目标 |
+| index.html | 本地预览入口，链接至正式运行文件 |
+| mes-source/patches/ | 24 个独立业务脚本，按原顺序回写 |
+| mes-source/styles/ | 67 个独立业务样式块，按原顺序回写 |
+| mes-source/manifest.json | 块身份、加载顺序、内容哈希与 HTML 基准 |
+| mes-source/data/project.json | 项目数据只读镜像 |
+| mes-source/ifc/ | IFC 归类规则、回归测试与专用补丁 |
+| mes-source/tools/ | 提取、同步、验证及本地服务 |
+| assets/备份/ | 回滚快照、历史源码归档（交付时可排除） |
+| assets/临时测试/ | IFC 等回归测试资源 |
+
+## 日常修改
+
+```sh
+node mes-source/tools/sync.mjs --check     # 修改前确认无漂移
+# 编辑 mes-source/patches/ 或 mes-source/styles/ 中对应文件
+node mes-source/tools/sync.mjs --dry-run   # 预览变更，不写文件
+node mes-source/tools/sync.mjs             # 原位同步，自动备份
+node mes-source/tools/sync.mjs --check     # 回写后一致性检查
+node mes-source/tools/test-maintenance.mjs # 隔离副本同步回归
+node mes-source/tools/test-business-guards.mjs # 业务引用及删除文案回归
+node mes-source/ifc/test-assignment.mjs
 ```
 
-## 三、源码维护工作流
+浏览器刷新后检查对应功能、样式、权限/禁用状态和滚动行为。若其他人直接修改了主 HTML，先运行 `node mes-source/tools/extract.mjs` 刷新镜像；存在未同步的源码修改时工具会拒绝覆盖。详细边界见 [源码维护规范](mes-source/README.md)。
 
-前端日常改动在 `mes-source/` 里做，不要直接编辑主 HTML：
+前端交付保留正式运行 HTML、预览入口、维护源码及必要资源。103 个历史 HTML 已归档至 `assets/备份/历史HTML-前端交付前-V419.tar.gz`，逐文件核对 SHA-256 后移除原副本。归档与对应的校验清单可供本地恢复，交付时可排除 `assets/备份/`。
 
-```bash
-cd mes-source
-node tools/extract.mjs                 # 从主程序抽取镜像（只读 HTML）
-# 编辑 patches/*.js 或 styles/business.css
-node tools/sync.mjs                    # 写回主程序，写前自动备份到 assets/备份/
-```
+### V455 工单关联修复
 
-工具默认路径已在本整理版中修正为指向 `../主程序/MES_v2-生产建模.html`，
-备份目录指向 `assets/备份/`。也可通过第一个命令行参数显式传入 HTML 路径。
-
-## 四、版本说明
-
-- 主程序 `MES_v2-生产建模.html` 与整理前工作区文件字节级一致（MD5 `7d2f32824873a062fe83dbdeadd34a12`），
-  功能、样式、交互与整理前完全相同。
-- `MES_v2-线上基线.html` 为只读基线，任何同步工具都不会写入它。
+- 修复演示模块的失效／缺失产品绑定；运行时不再按项目或产品编号指定兜底产品。
+- 工艺优先精确匹配构件名称；同一分类的候选配置完全等价时才归并，存在冲突则阻止生成并提示。
+- 无来源关联的演示套料任务按真实 BOM 重新分组、计算数量，配套结果是明确生成的模拟排样分配，不能用于设备生产。旧任务规格与数量不作为恢复依据。
+- 重建明细见 `docs/order-demo-repair.json`。保留连接盒空分类规则和 MIC 模块整选限制。
+- 回归：`node mes-source/tools/test-order-data-integrity.mjs`、`test-business-guards.mjs`、`test-order-lifecycle.mjs`，以及 `node mes-source/ifc/test-assignment.mjs`。

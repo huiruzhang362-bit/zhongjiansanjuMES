@@ -1,0 +1,5 @@
+appId: wbapp_MCUug7RVO1qVeNrwrbbWDr
+name: 中建三局MES预览
+localDir: /Users/roboticplus/Documents/zhognjiansanjuMES/线上版本
+appType: web
+entryHtml: index.html

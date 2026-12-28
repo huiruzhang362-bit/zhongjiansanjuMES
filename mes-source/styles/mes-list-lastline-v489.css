@@ -1,0 +1,10 @@
+
+/* 全站列表最后一行保留与其它行一致的分隔底线（大界设计规范 v2.0），
+   仅作用于画布内列表，不影响弹窗/抽屉/表单。 */
+@layer mesSurfaces {
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) .ant-table-tbody > tr:last-child > td,
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) [data-dj-plain-list-port] > table > tbody > tr:last-child > td,
+body .preview-mode .content-grid-canvas:not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__):not(#__dj_opfix__) body.dajie-page-nest .nesting-task-list .ant-table-tbody > tr:last-child > td{
+  border-bottom:1px solid var(--dj-list-line,rgba(0,0,0,.05)) !important;
+}
+}

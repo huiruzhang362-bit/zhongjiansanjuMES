@@ -1,0 +1,9 @@
+
+.cut-report-name{display:flex;align-items:center;gap:8px;min-width:0}
+.cut-report-name input[type="checkbox"]{width:15px;height:15px;margin:0;accent-color:#EE6402;cursor:pointer;flex-shrink:0}
+.cut-report-name>span:first-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.cut-report-done{font-size:11px;color:#389e0d;background:#f6ffed;border:1px solid #b7eb8f;border-radius:3px;padding:0 5px;line-height:18px;flex-shrink:0}
+/* 尺寸/边框/字号由 cut-report-layout-fix.css 的弹窗统一规则（!important）决定，这里只保留未被覆盖的文字与底色 */
+.cut-report-time{color:#262626;background:#fff}
+.cut-report-time:focus{border-color:#EE6402;outline:none;box-shadow:0 0 0 2px rgba(238,100,2,.12)}
+/* 排样概览行（关联产品/规格/管材数量/零件总数）的排版统一在 cut-report-layout-fix.css 的弹窗规则中 */

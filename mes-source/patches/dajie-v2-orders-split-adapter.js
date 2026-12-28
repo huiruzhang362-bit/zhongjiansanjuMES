@@ -1,4 +1,3 @@
-
 /*
  * dajie-v2-orders-split-adapter（精简版 · 仅保留视觉统一能力）
  * 说明：按业务要求，工单列表保持本地原有表格形态、工单排期保持本地原有结构与数据，
@@ -79,8 +78,8 @@
     '',
     '',
 
-    '/* 工单排期：排期色条高度与网格行高一致（撑满整行，文字垂直居中） */',
-    '.preview-mode .weekly-schedule-bar{top:0!important; bottom:0!important; height:auto!important; transform:none!important; display:flex!important; align-items:center!important; box-sizing:border-box!important}',
+    '/* 工单排期：排期色条 36px 高、在行内垂直居中（原先 top/bottom:0 撑满 64px 行高导致相邻条贴合成堆叠卡片，改为居中留白、互不遮挡） */',
+    '.preview-mode .weekly-schedule-bar{top:50%!important; bottom:auto!important; height:36px!important; min-height:36px!important; transform:translateY(-50%)!important; display:flex!important; align-items:center!important; box-sizing:border-box!important; white-space:nowrap!important; overflow:hidden!important}',
     '',
     '/* 项目列表表头左对齐（与参考一致；保留排序功能仅调整排布） */',
     '.preview-mode .content-grid-canvas:has(> [data-container-id="cscec-widget-2"]) .ant-table-thead > tr > th{text-align:left!important}',
@@ -90,127 +89,123 @@
     '.preview-mode .ant-table-tbody > tr > td .ant-btn, .preview-mode .ant-table-tbody > tr > td .canvas-table-project-link{text-align:left!important}',
     '.preview-mode .content-grid-canvas:has(> [data-container-id="cscec-widget-2"]) .ant-table-column-sorters{justify-content:flex-start!important; gap:4px}',
     '',
-        '/* ===== 工单列表页 · 对齐参考站排产列表（纯视觉，不动交互/数据） ===== */',
-        '.preview-mode .dajie-breadcrumb-bar{position:relative; z-index:5}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table{overflow:visible!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-body{overflow-x:auto!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-body > table{min-width:1500px!important}',
+    '/* ===== 工单列表页 · 对齐参考站排产列表（纯视觉，不动交互/数据） ===== */',
+    '.preview-mode .dajie-breadcrumb-bar{position:relative; z-index:5}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table{overflow:visible!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-body{overflow-x:auto!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-body > table{min-width:1500px!important}',
     '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)){grid-template-rows:36px 0px 0px 0px repeat(10,minmax(min-content,1fr))!important}',
-        '/* 卡片上延 68px 包住标题行（row1=36px + 4×8px 间距）：标题+新建工单成为卡片头 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:has(.work-order-views){grid-row:1 / -1!important; padding-top:64px!important; border:0!important; border-radius:12px!important; background:#FFF!important; box-shadow:0 2px 4px rgba(0,0,0,.04)!important}',
+    '/* 卡片上延 68px 包住标题行（row1=36px + 4×8px 间距）：标题+新建工单成为卡片头 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:has(.work-order-views){grid-row:1 / -1!important; padding-top:64px!important; border:0!important; border-radius:12px!important; background:#FFF!important; box-shadow:0 2px 4px rgba(0,0,0,.04)!important}',
     '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:has(.work-order-views)::before{content:""!important; position:absolute!important; top:36px!important; left:0!important; right:0!important; height:1px!important; background:#EDEDED!important; z-index:1!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1), .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(2){position:relative!important; z-index:3!important; background:transparent!important; border:none!important; box-shadow:none!important; overflow:visible!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1){width:calc(100% + 8px)!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1) .container-business-content{padding-left:23px!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1) .canvas-title-content, .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1) .canvas-title-content *{font-size:16px!important; font-weight:600!important; color:rgba(0,0,0,.88)!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(2) .container-business-content{padding-right:21px!important}',
-        '/* 页签 → 参考站文字 tabs：去胶囊底、橙色 2px 下划线 */',
-        '.preview-mode .work-order-views .ant-segmented{display:block!important; width:100%!important; background:transparent!important; padding:0!important; border-radius:0!important; box-shadow:none!important; border-bottom:1px solid #F0F0F0!important; margin:0 0 16px 0!important; height:auto!important; min-height:0!important; overflow:visible!important}',
-        '.preview-mode .work-order-views .ant-segmented .ant-segmented-group{display:flex!important; gap:32px!important; background:transparent!important; box-shadow:none!important; border-radius:0!important; height:auto!important; min-height:0!important}',
-        '.preview-mode .work-order-views .ant-segmented .ant-segmented-thumb{opacity:0!important}',
-        '.preview-mode .work-order-views .ant-segmented .ant-segmented-item{flex:none!important; background:transparent!important; border-radius:0!important; padding:0!important; margin:0!important; min-width:0!important; min-height:0!important; height:46px!important; line-height:44px!important; box-sizing:border-box!important; border:none!important; border-bottom:2px solid transparent!important; color:rgba(0,0,0,.65)!important}',
-        '.preview-mode .work-order-views .ant-segmented .ant-segmented-item:not(.ant-segmented-item-selected):not(.ant-segmented-item-selected-text):hover{background:transparent!important; color:rgba(0,0,0,.88)!important}',
-        '.preview-mode .work-order-views .ant-segmented .ant-segmented-item-label{display:block!important; min-height:0!important; height:44px!important; padding:0!important; line-height:44px!important; font-size:14px!important; color:inherit!important}',
-        '.preview-mode .work-order-views .ant-segmented .ant-segmented-item:is(.ant-segmented-item-selected,.ant-segmented-item-selected-text){background:transparent!important; color:#EE6402!important; border-bottom-color:#EE6402!important}',
-        '.preview-mode .work-order-views .ant-segmented .ant-segmented-item:is(.ant-segmented-item-selected,.ant-segmented-item-selected-text) .ant-segmented-item-label{color:#EE6402!important; font-weight:500!important; box-shadow:none!important}',
-        '/* 筛选工具条单行：左[搜索 查询 重置] 右[已选 批量下发/撤回/报工] */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .canvas-content-title{display:flex!important; align-items:center!important; flex-wrap:nowrap!important; gap:12px!important; padding:0!important; margin:0 0 16px 0!important; background:transparent!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .orders-list-filters{display:flex!important; align-items:center!important; flex-wrap:nowrap!important; gap:8px!important; flex:1 1 auto!important; min-width:0!important; margin:0!important; padding:0!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .orders-list-filters .ant-input-affix-wrapper{flex:0 1 320px!important; min-width:120px!important; width:auto!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .orders-list-filters .dajie-filter-actions{display:flex!important; align-items:center!important; gap:8px!important; flex:none!important; margin:0!important; padding:0!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .canvas-table-child-toolbar{display:flex!important; align-items:center!important; flex-wrap:nowrap!important; gap:8px!important; flex:none!important; margin:0 0 0 auto!important; padding:0!important}',
-        '/* 表格：白表头 + #EDEDED 分隔 + 10/16 单元格 + 首末列 32px */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th{background:#FAFAFA!important; border-bottom:1px solid rgba(0,0,0,.05)!important; color:rgba(0,0,0,.85)!important; font-weight:500!important; font-size:14px!important; line-height:20px!important; padding:12px 8px!important; white-space:nowrap!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td{padding:12px 8px!important; font-size:14px!important; line-height:22px!important; white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important; border-bottom:1px solid #F0F0F0!important}',
-        '/* R8i 非 hover 行保持白底；hover 时交由 R8f 统一 #F8F9FA，避免白底压住 hover 色 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr:not(:hover) > td{background:#FFF!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th:nth-child(2), .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:nth-child(2){padding-left:32px!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th.ant-table-selection-column, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td.ant-table-selection-column{width:40px!important; min-width:40px!important; padding-left:8px!important; padding-right:8px!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table col.ant-table-selection-col{width:40px!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th:last-child, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child{padding-right:32px!important}',
-        '/* 状态改纯文字（参考站无彩色 pill） */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table .ant-tag{background:transparent!important; border:none!important; padding:0!important; margin:0!important; color:rgba(0,0,0,.85)!important; font-size:14px!important; line-height:22px!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1), .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(2){position:relative!important; z-index:3!important; background:transparent!important; border:none!important; box-shadow:none!important; overflow:visible!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1){width:calc(100% + 8px)!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1) .container-business-content{padding-left:23px!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1) .canvas-title-content, .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1) .canvas-title-content *{font-size:16px!important; font-weight:600!important; color:rgba(0,0,0,.88)!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(2) .container-business-content{padding-right:21px!important}',
+    '/* 页签 → 参考站文字 tabs：去胶囊底、橙色 2px 下划线 */',
+    '.preview-mode .work-order-views .ant-segmented{display:block!important; width:100%!important; background:transparent!important; padding:0!important; border-radius:0!important; box-shadow:none!important; border-bottom:1px solid #F0F0F0!important; margin:0 0 16px 0!important; height:auto!important; min-height:0!important; overflow:visible!important}',
+    '.preview-mode .work-order-views .ant-segmented .ant-segmented-group{display:flex!important; gap:28px!important; padding:0 4px!important; background:transparent!important; box-shadow:none!important; border-radius:0!important; height:auto!important; min-height:0!important}',
+    '.preview-mode .work-order-views .ant-segmented .ant-segmented-thumb{opacity:0!important}',
+    '.preview-mode .work-order-views .ant-segmented .ant-segmented-item{flex:none!important; background:transparent!important; border-radius:0!important; padding:0!important; margin:0!important; min-width:0!important; min-height:0!important; height:46px!important; line-height:44px!important; box-sizing:border-box!important; border:none!important; border-bottom:2px solid transparent!important; color:rgba(0,0,0,.65)!important}',
+    '.preview-mode .work-order-views .ant-segmented .ant-segmented-item:not(.ant-segmented-item-selected):not(.ant-segmented-item-selected-text):hover{background:transparent!important; color:rgba(0,0,0,.88)!important}',
+    '.preview-mode .work-order-views .ant-segmented .ant-segmented-item-label{display:block!important; min-height:0!important; height:44px!important; padding:0!important; line-height:44px!important; font-size:14px!important; color:inherit!important}',
+    '.preview-mode .work-order-views .ant-segmented .ant-segmented-item:is(.ant-segmented-item-selected,.ant-segmented-item-selected-text){background:transparent!important; color:#EE6402!important; border-bottom-color:#EE6402!important}',
+    '.preview-mode .work-order-views .ant-segmented .ant-segmented-item:is(.ant-segmented-item-selected,.ant-segmented-item-selected-text) .ant-segmented-item-label{color:#EE6402!important; font-weight:500!important; box-shadow:none!important}',
+    '/* 筛选工具条单行：左[搜索 查询 重置] 右[已选 批量下发/撤回/报工] */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .canvas-content-title{display:flex!important; align-items:center!important; flex-wrap:nowrap!important; gap:12px!important; padding:0!important; margin:0 0 16px 0!important; background:transparent!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .orders-list-filters{display:flex!important; align-items:center!important; flex-wrap:nowrap!important; gap:8px!important; flex:1 1 auto!important; min-width:0!important; margin:0!important; padding:0!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .orders-list-filters .ant-input-affix-wrapper{flex:0 1 320px!important; min-width:120px!important; width:auto!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .orders-list-filters .dajie-filter-actions{display:flex!important; align-items:center!important; gap:8px!important; flex:none!important; margin:0!important; padding:0!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .canvas-table-child-toolbar{display:flex!important; align-items:center!important; flex-wrap:nowrap!important; gap:8px!important; flex:none!important; margin:0 0 0 auto!important; padding:0!important}',
+    '/* 表格：白表头 + #EDEDED 分隔 + 10/16 单元格 + 首末列 32px */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th{background:#FAFAFA!important; border-bottom:1px solid rgba(0,0,0,.05)!important; color:rgba(0,0,0,.85)!important; font-weight:500!important; font-size:14px!important; line-height:20px!important; padding:12px 8px!important; white-space:nowrap!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td{padding:12px 8px!important; font-size:14px!important; line-height:22px!important; white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important; border-bottom:1px solid #F0F0F0!important}',
+    '/* R8i 非 hover 行保持白底；hover 时交由 R8f 统一 #F8F9FA，避免白底压住 hover 色 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr:not(:hover) > td{background:#FFF!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th:nth-child(2), .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:nth-child(2){padding-left:32px!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th.ant-table-selection-column, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td.ant-table-selection-column{width:40px!important; min-width:40px!important; padding-left:8px!important; padding-right:8px!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table col.ant-table-selection-col{width:40px!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th:last-child, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child{padding-right:32px!important}',
+    '/* 状态改纯文字（参考站无彩色 pill） */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table .ant-tag{background:transparent!important; border:none!important; padding:0!important; margin:0!important; color:rgba(0,0,0,.85)!important; font-size:14px!important; line-height:22px!important}',
     '/* 分页右置（如启用分页） */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-pagination{justify-content:flex-end!important; margin:16px 0 0!important}',
-        '/* R2 对齐参考站：筛选/工具条控件统一 32px·圆角4·14px；查询按钮由 JS 内联保持橙色主按钮 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .canvas-content-title .ant-btn{height:32px!important; min-height:32px!important; border-radius:4px!important; padding:0 15px!important; font-size:14px!important; font-weight:400!important; line-height:20px!important; border-width:1px!important; border-style:solid!important; border-color:#D9D9D9!important; box-shadow:none!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .orders-list-filters .ant-input-affix-wrapper{height:32px!important; min-height:32px!important; border-radius:4px!important; padding-top:0!important; padding-bottom:0!important; border-color:#D9D9D9!important; box-shadow:none!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .orders-list-filters .ant-input-affix-wrapper .ant-input{font-size:14px!important}',
-        '/* R2 对齐参考站：复选框直角 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table .ant-checkbox .ant-checkbox-inner{border-radius:0!important}',
-        '/* R2 对齐参考站：表格横向滚动条 6px 常显（#D9D9D9 / hover #BFBFBF） */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-body::-webkit-scrollbar{height:6px!important; width:6px!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-body::-webkit-scrollbar-thumb{background:#D9D9D9!important; border-radius:3px!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-body::-webkit-scrollbar-thumb:hover{background:#BFBFBF!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-body::-webkit-scrollbar-track{background:transparent!important}',
-        '/* R2b 操作列按钮不裁切（末列 32px 右内距兜底）；编号/名称列加宽减少省略 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child{overflow:visible!important; text-overflow:clip!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table col:nth-child(2){width:200px!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table col:nth-child(3){width:176px!important}',
-        '/* R3 页签：框架 ::after 橙条与适配器 border-bottom 叠加成双下划线 → 关掉 ::after 只留一条 */',
-        '.preview-mode .work-order-views .ant-segmented .ant-segmented-item::after, .preview-mode .work-order-views .ant-segmented .ant-segmented-item::before, .preview-mode .work-order-views .ant-segmented .ant-segmented-item-label::after, .preview-mode .work-order-views .ant-segmented .ant-segmented-item-label::before{display:none!important; content:none!important}',
-        '/* R3 页签：隐藏数字角标（数量并入文案“名称（x）”，由 JS 动态维护） */',
-        '.preview-mode .work-order-views .work-order-status-count{display:none!important}',
-        '/* R3b 操作列去 sticky 右固定：表格总宽略超容器时 sticky 列左移遮挡状态列文字 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child{position:sticky!important; right:0!important; z-index:2; background:#FFF!important; background-clip:padding-box}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th:last-child{position:sticky!important; right:0!important; z-index:4; background:#FAFAFA!important; background-clip:padding-box}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child::after, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th:last-child::after{content:\'\'!important; position:absolute; left:-10px; top:0; bottom:0; width:10px; pointer-events:none; box-shadow:-8px 0 10px -6px rgba(15,23,42,.12)}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr.ant-table-row:hover > td:last-child, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child.ant-table-cell-row-hover{background:#F8F9FA!important}',
-        '/* R3b 操作列宽 270→240，12 列合计 1621，1920 视口内不再溢出（容器约 1638） */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table col:nth-child(12){width:240px!important}',
-        '/* R3c 表格固定布局：nowrap 长文本（工位等）不再撑破 colgroup 列宽，超出走省略+横滚兜底 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table table{table-layout:fixed!important}',
-        '/* R5a 删 tab 整行灰轨道线：参考站 nav border-bottom:0，仅保留选中项一条橙线 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .work-order-views .ant-segmented{border-bottom:none!important}',
-        '/* R5b 选中项橙线对齐参考站 ink-bar 2px */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .work-order-views .ant-segmented-item:is(.ant-segmented-item-selected,.ant-segmented-item-selected-text){border-bottom:2px solid #EE6402!important}',
-        '/* R5c 删除“工单管理”标题下的分隔线 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .grid-container:has(.work-order-views)::before{display:none!important; content:none!important}',
-        '/* R5d 选择列宽对齐参考站 34px，缩小复选框与首列字段间隙 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table col.ant-table-selection-col{width:34px!important; min-width:34px!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table th.ant-table-selection-column,.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table td.ant-table-selection-column{width:34px!important; min-width:34px!important; max-width:34px!important; padding:12px 8px!important}',
-        '/* R5f 表头与表体之间不留多余空隙 */',
-        '/* dajie-actions-uniform：操作列下划线文字按钮统一样式（清除旧冲突规则后重建：间距统一/去边框底色/下划线/交互态） */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions{display:inline-flex!important; align-items:center!important; gap:20px!important; white-space:nowrap!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn{display:inline-flex!important; align-items:center!important; justify-content:center!important; width:auto!important; min-width:0!important; max-width:none!important; height:auto!important; min-height:0!important; margin:0!important; padding:0!important; border:none!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; font-size:14px!important; font-weight:400!important; line-height:22px!important; white-space:nowrap!important; flex:0 0 auto!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn > span{text-decoration:underline!important; text-decoration-color:currentColor!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn .ant-btn-icon, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn svg, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn img{display:none!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn:not(.ant-btn-dangerous){color:#EE6402!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn:not(.ant-btn-dangerous):hover:not(:disabled){color:var(--brand-hover-light,#E27400)!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn:disabled{color:rgba(0,0,0,.25)!important; text-decoration:none!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-header,.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-body{margin:0!important}',
-        '/* R5g 表头下多余空隙 = tbody 测量克隆行（约26px）：归零隐藏，表头与首行数据紧贴（对齐参考站） */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr[aria-hidden="true"],.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr.measure-row,.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr.ant-table-measure-row{height:0!important; line-height:0!important; font-size:0!important; visibility:hidden!important; border:0!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr[aria-hidden="true"] > td,.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr.measure-row > td,.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr.ant-table-measure-row > td{height:0!important; padding:0!important; border:0!important; line-height:0!important; font-size:0!important}',
-        '/* R6a 标题栏：整条“工单管理 + 新建工单”行下方加淡向下投影（复用卡片 ::before，不新增 DOM、不加分隔线） */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:has(.work-order-views)::before{display:block!important; content:""!important; position:absolute!important; top:0!important; left:0!important; right:0!important; height:56px!important; background:#FFF!important; border-radius:12px 12px 0 0!important; box-shadow:0 4px 8px -2px rgba(15,23,42,.06)!important; z-index:0!important}',
-        '/* R6b 标题与新建工单按钮在标题栏内上下居中（仅对齐，不改布局） */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:not(:has(.work-order-views)):not(:has(button)){align-self:center!important; display:flex!important; align-items:center!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:has(.canvas-standard-button):not(:has(.work-order-views)){align-self:center!important; display:flex!important; align-items:center!important}',
-        '/* R7a 页签计数改由伪元素呈现：不污染 React 文本节点，tab 选中态/切换恢复正常 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .work-order-views .work-order-status-option::after{content:"（" attr(data-dwo-count) "）"; font:inherit; color:inherit; margin-left:0}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .work-order-views .work-order-status-option:not([data-dwo-count])::after{content:none}',
-        '/* 计数全量化（2026-12-05）：React sup 恒渲染真实计数供脚本读取，原生徽标隐藏，显示统一由 ::after (N) 承担 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .work-order-views .work-order-status-option sup.work-order-status-count{display:none!important}',
-        '/* R7b 复选框与首列字段间隙再缩小：首数据列左内距 32→16 */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-thead > tr > th:nth-child(2),.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr > td:nth-child(2){padding-left:16px!important}',
-        '/* R7c/R8h 标题与新建工单按钮相对 56px 标题栏背景区垂直居中（36px 行向下补 10px） */',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:not(:has(.work-order-views)):not(:has(button)){transform:translateY(10px)!important}',
-        '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:has(.canvas-standard-button):not(:has(.work-order-views)){transform:translateY(10px)!important}',
-        '/* R8b 操作列按钮 hover 对齐项目管理页：浅橙 brand-hover-light、无底色（覆盖 biz 深橙） */',
-        '/* R8f 行 hover 整行统一 #F8F9FA，与项目管理页一致（覆盖全局 page-bg 与操作列橙色） */',
-        'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr.ant-table-row:hover > td,body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr > td.ant-table-cell-row-hover{background:#F8F9FA!important}',
-        '/* R8g 标题字重对齐项目管理标题 H1：16px/500/24（字号行高已一致，仅降字重 600→500） */',
-        'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1) .canvas-title-content h1{font-weight:500!important}',
-        '/* R9a 操作列左缘淡投影：与项目管理实测值一致 -2px 0 2px rgba(0,0,0,.04)，表头表体同步 */',
-        'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr > td:last-child{box-shadow:-2px 0 2px 0 rgba(0,0,0,.04)!important}',
-        'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-thead > tr > th:last-child{box-shadow:-2px 0 2px 0 rgba(0,0,0,.04)!important}',
-        '/* R9b 关闭旧 ::after 投影，避免与单元格投影叠加（统一采用项目管理的单元格投影方案） */',
-        'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr > td:last-child::after,body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-thead > tr > th:last-child::after{box-shadow:none!important}',
-        '/* R9c tab 切换按钮上方间隙在 48px 基础上再 +16px（row2 padding-top 48→64，见上方同规则） */',
-'/* R10 操作列按钮图标容器整体隐藏：去掉文字前残留小点与占位间隙 */',
-'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr > td:last-child .ant-btn .ant-btn-icon{display:none!important}'
-
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-pagination{justify-content:flex-end!important; margin:16px 0 0!important}',
+    '/* R2 对齐参考站：筛选/工具条控件统一 32px·圆角4·14px；查询按钮由 JS 内联保持橙色主按钮 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .canvas-content-title .ant-btn{height:32px!important; min-height:32px!important; border-radius:4px!important; padding:0 15px!important; font-size:14px!important; font-weight:400!important; line-height:20px!important; border-width:1px!important; border-style:solid!important; border-color:#D9D9D9!important; box-shadow:none!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .orders-list-filters .ant-input-affix-wrapper{height:32px!important; min-height:32px!important; border-radius:4px!important; padding-top:0!important; padding-bottom:0!important; border-color:#D9D9D9!important; box-shadow:none!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .orders-list-filters .ant-input-affix-wrapper .ant-input{font-size:14px!important}',
+    '/* R2 对齐参考站：复选框直角 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table .ant-checkbox .ant-checkbox-inner{border-radius:0!important}',
+    '/* R2 对齐参考站：表格横向滚动条 6px 常显（#D9D9D9 / hover #BFBFBF） */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-body::-webkit-scrollbar{height:6px!important; width:6px!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-body::-webkit-scrollbar-thumb{background:#D9D9D9!important; border-radius:3px!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-body::-webkit-scrollbar-thumb:hover{background:#BFBFBF!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-body::-webkit-scrollbar-track{background:transparent!important}',
+    '/* R2b 操作列按钮不裁切（末列 32px 右内距兜底）；编号/名称列加宽减少省略 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child{overflow:visible!important; text-overflow:clip!important}',
+    '/* R3 页签：框架 ::after 橙条与适配器 border-bottom 叠加成双下划线 → 关掉 ::after 只留一条 */',
+    '.preview-mode .work-order-views .ant-segmented .ant-segmented-item::after, .preview-mode .work-order-views .ant-segmented .ant-segmented-item::before, .preview-mode .work-order-views .ant-segmented .ant-segmented-item-label::after, .preview-mode .work-order-views .ant-segmented .ant-segmented-item-label::before{display:none!important; content:none!important}',
+    '/* R3 页签：隐藏数字角标（数量并入文案“名称（x）”，由 JS 动态维护） */',
+    '.preview-mode .work-order-views .work-order-status-count{display:none!important}',
+    '/* R3b 操作列去 sticky 右固定：表格总宽略超容器时 sticky 列左移遮挡状态列文字 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child{position:sticky!important; right:0!important; z-index:2; background:#FFF!important; background-clip:padding-box}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th:last-child{position:sticky!important; right:0!important; z-index:4; background:#FAFAFA!important; background-clip:padding-box}',
+    ".preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child::after, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-thead > tr > th:last-child::after{content:''!important; position:absolute; left:-10px; top:0; bottom:0; width:10px; pointer-events:none; box-shadow:-8px 0 10px -6px rgba(15,23,42,.12)}",
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr.ant-table-row:hover > td:last-child, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child.ant-table-cell-row-hover{background:#F8F9FA!important}',
+    '/* R3b 操作列宽 270→240，12 列合计 1621，1920 视口内不再溢出（容器约 1638） */',
+    '/* R3c 表格固定布局：nowrap 长文本（工位等）不再撑破 colgroup 列宽，超出走省略+横滚兜底 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table table{table-layout:fixed!important}',
+    '/* R5a 删 tab 整行灰轨道线：参考站 nav border-bottom:0，仅保留选中项一条橙线 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .work-order-views .ant-segmented{border-bottom:none!important}',
+    '/* R5b 选中项橙线对齐参考站 ink-bar 2px */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .work-order-views .ant-segmented-item:is(.ant-segmented-item-selected,.ant-segmented-item-selected-text){border-bottom:2px solid #EE6402!important}',
+    '/* R5c 删除“工单管理”标题下的分隔线 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .grid-container:has(.work-order-views)::before{display:none!important; content:none!important}',
+    '/* R5d 选择列宽对齐参考站 34px，缩小复选框与首列字段间隙 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table col.ant-table-selection-col{width:34px!important; min-width:34px!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table th.ant-table-selection-column,.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table td.ant-table-selection-column{width:34px!important; min-width:34px!important; max-width:34px!important; padding:12px 8px!important}',
+    '/* R5f 表头与表体之间不留多余空隙 */',
+    '/* dajie-actions-uniform：操作列下划线文字按钮统一样式（清除旧冲突规则后重建：间距统一/去边框底色/下划线/交互态） */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions{display:inline-flex!important; align-items:center!important; gap:20px!important; white-space:nowrap!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn{display:inline-flex!important; align-items:center!important; justify-content:center!important; width:auto!important; min-width:0!important; max-width:none!important; height:auto!important; min-height:0!important; margin:0!important; padding:0!important; border:none!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; font-size:14px!important; font-weight:400!important; line-height:22px!important; white-space:nowrap!important; flex:0 0 auto!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn > span{text-decoration:underline!important; text-decoration-color:currentColor!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn .ant-btn-icon, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn svg, .preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn img{display:none!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn:not(.ant-btn-dangerous){color:#EE6402!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn:not(.ant-btn-dangerous):hover:not(:disabled){color:var(--brand-hover-light,#E27400)!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views) .ant-table-tbody > tr > td:last-child .canvas-table-child-actions .ant-btn:disabled{color:rgba(0,0,0,.25)!important; text-decoration:none!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-header,.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-body{margin:0!important}',
+    '/* R5g 表头下多余空隙 = tbody 测量克隆行（约26px）：归零隐藏，表头与首行数据紧贴（对齐参考站） */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr[aria-hidden="true"],.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr.measure-row,.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr.ant-table-measure-row{height:0!important; line-height:0!important; font-size:0!important; visibility:hidden!important; border:0!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr[aria-hidden="true"] > td,.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr.measure-row > td,.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr.ant-table-measure-row > td{height:0!important; padding:0!important; border:0!important; line-height:0!important; font-size:0!important}',
+    '/* R6a 标题栏：整条“工单管理 + 新建工单”行下方加淡向下投影（复用卡片 ::before，不新增 DOM、不加分隔线） */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:has(.work-order-views)::before{display:block!important; content:""!important; position:absolute!important; top:0!important; left:0!important; right:0!important; height:56px!important; background:#FFF!important; border-radius:12px 12px 0 0!important; box-shadow:0 4px 8px -2px rgba(15,23,42,.06)!important; z-index:0!important}',
+    '/* R6b 标题与新建工单按钮在标题栏内上下居中（仅对齐，不改布局） */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:not(:has(.work-order-views)):not(:has(button)){align-self:center!important; display:flex!important; align-items:center!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:has(.canvas-standard-button):not(:has(.work-order-views)){align-self:center!important; display:flex!important; align-items:center!important}',
+    '/* R7a 页签计数改由伪元素呈现：不污染 React 文本节点，tab 选中态/切换恢复正常 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .work-order-views .work-order-status-option::after{content:"（" attr(data-dwo-count) "）"; font:inherit; color:inherit; margin-left:0}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .work-order-views .work-order-status-option:not([data-dwo-count])::after{content:none}',
+    '/* 计数全量化（2026-12-05）：React sup 恒渲染真实计数供脚本读取，原生徽标隐藏，显示统一由 ::after (N) 承担 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .work-order-views .work-order-status-option sup.work-order-status-count{display:none!important}',
+    '/* R7b 复选框与首列字段间隙再缩小：首数据列左内距 32→16 */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-thead > tr > th:nth-child(2),.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr > td:nth-child(2){padding-left:16px!important}',
+    '/* R7c/R8h 标题与新建工单按钮相对 56px 标题栏背景区垂直居中（36px 行向下补 10px） */',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:not(:has(.work-order-views)):not(:has(button)){transform:translateY(10px)!important}',
+    '.preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:has(.canvas-standard-button):not(:has(.work-order-views)){transform:translateY(10px)!important}',
+    '/* R8b 操作列按钮 hover 对齐项目管理页：浅橙 brand-hover-light、无底色（覆盖 biz 深橙） */',
+    '/* R8f 行 hover 整行统一 #F8F9FA，与项目管理页一致（覆盖全局 page-bg 与操作列橙色） */',
+    'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr.ant-table-row:hover > td,body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr > td.ant-table-cell-row-hover{background:#F8F9FA!important}',
+    '/* R8g 标题字重对齐项目管理标题 H1：16px/500/24（字号行高已一致，仅降字重 600→500） */',
+    'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) > .grid-container:nth-child(1) .canvas-title-content h1{font-weight:500!important}',
+    '/* R9a 操作列左缘淡投影：与项目管理实测值一致 -2px 0 2px rgba(0,0,0,.04)，表头表体同步 */',
+    'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr > td:last-child{box-shadow:-2px 0 2px 0 rgba(0,0,0,.04)!important}',
+    'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-thead > tr > th:last-child{box-shadow:-2px 0 2px 0 rgba(0,0,0,.04)!important}',
+    '/* R9b 关闭旧 ::after 投影，避免与单元格投影叠加（统一采用项目管理的单元格投影方案） */',
+    'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr > td:last-child::after,body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-thead > tr > th:last-child::after{box-shadow:none!important}',
+    '/* R9c tab 切换按钮上方间隙在 48px 基础上再 +16px（row2 padding-top 48→64，见上方同规则） */',
+    '/* R10 操作列按钮图标容器整体隐藏：去掉文字前残留小点与占位间隙 */',
+    'body .preview-mode .content-grid-canvas:has(.work-order-views):not(:has(.orders-summary)) .ant-table-tbody > tr > td:last-child .ant-btn .ant-btn-icon{display:none!important}',
   ].join('\n');
 
   function injectStyle() {
@@ -255,7 +250,7 @@
     /* 条带合并统一页签名：生产建模 + 项目管理（同一套合并条带机制与视觉基准） */
     var BAND_SIGNS = [
       { title: '生产建模', add: '新建模型', proj: false },
-      { title: '项目列表', add: '新建项目', proj: true }
+      { title: '项目列表', add: '新建项目', proj: true },
     ];
     function matchSign(text) {
       for (var i = 0; i < BAND_SIGNS.length; i++) {
@@ -272,48 +267,89 @@
         s.classList.remove('dwo-model-band');
         s.style.removeProperty('margin-top');
       });
-      if (c.dataset.dwoModelPin === '1') { c.style.removeProperty('height'); delete c.dataset.dwoModelPin; }
-      delete c.dataset.dwoModelDead; delete c.dataset.dwoModelN; delete c.dataset.dwoModelTs; delete c.dataset.dwoModelRetryN; delete c.dataset.dwoModelSign;
+      if (c.dataset.dwoModelPin === '1') {
+        c.style.removeProperty('height');
+        delete c.dataset.dwoModelPin;
+      }
+      delete c.dataset.dwoModelDead;
+      delete c.dataset.dwoModelN;
+      delete c.dataset.dwoModelTs;
+      delete c.dataset.dwoModelRetryN;
+      delete c.dataset.dwoModelSign;
     });
-    var canvas = null, sign = null;
+    var canvas = null,
+      sign = null;
     Array.prototype.forEach.call(document.querySelectorAll('.content-grid-canvas'), function (c) {
       if (!c.getBoundingClientRect().width || canvas) return;
       var s = matchSign(c.textContent);
-      if (s) { canvas = c; sign = s; }
+      if (s) {
+        canvas = c;
+        sign = s;
+      }
     });
     if (!canvas) return;
     /* 页面身份变化（路由切换、React 复用 canvas 元素）：重置熔断/计数/钉高，按新页面重新收敛，防跨页残留 */
     if (canvas.dataset.dwoModelSign !== sign.title) {
-      delete canvas.dataset.dwoModelDead; delete canvas.dataset.dwoModelN;
-      delete canvas.dataset.dwoModelTs; delete canvas.dataset.dwoModelRetryN;
-      if (canvas.dataset.dwoModelPin === '1') { canvas.style.removeProperty('height'); delete canvas.dataset.dwoModelPin; }
+      delete canvas.dataset.dwoModelDead;
+      delete canvas.dataset.dwoModelN;
+      delete canvas.dataset.dwoModelTs;
+      delete canvas.dataset.dwoModelRetryN;
+      if (canvas.dataset.dwoModelPin === '1') {
+        canvas.style.removeProperty('height');
+        delete canvas.dataset.dwoModelPin;
+      }
       canvas.dataset.dwoModelSign = sign.title;
     }
     if (canvas.dataset.dwoModelDead === '1') return;
     var now = Date.now();
     if (canvas.dataset.dwoModelTs && now - Number(canvas.dataset.dwoModelTs) < 800) return;
     canvas.dataset.dwoModelTs = String(now);
-    var secTitle = null, secNew = null, secFilter = null;
+    var secTitle = null,
+      secNew = null,
+      secFilter = null;
     Array.prototype.forEach.call(canvas.children, function (s) {
       if (s.tagName !== 'SECTION') return;
       var btns = [...s.querySelectorAll('button')];
-      if (!secNew && btns.some(function (b) { return b.textContent.trim() === sign.add; })) secNew = s;
-      else if (!secFilter && btns.some(function (b) { return /查\s*询/.test(b.textContent.trim()); })) secFilter = s;
-      else if (!secTitle && !s.querySelector('table') && [...s.querySelectorAll('h1,h2,h3,.canvas-page-title')].some(function (x) { return x.textContent.trim() === sign.title; })) secTitle = s;
+      if (
+        !secNew &&
+        btns.some(function (b) {
+          return b.textContent.trim() === sign.add;
+        })
+      )
+        secNew = s;
+      else if (
+        !secFilter &&
+        btns.some(function (b) {
+          return /查\s*询/.test(b.textContent.trim());
+        })
+      )
+        secFilter = s;
+      else if (
+        !secTitle &&
+        !s.querySelector('table') &&
+        [...s.querySelectorAll('h1,h2,h3,.canvas-page-title')].some(function (x) {
+          return x.textContent.trim() === sign.title;
+        })
+      )
+        secTitle = s;
     });
     if (!secTitle || !secNew || !secFilter) return;
     canvas.classList.add('dwo-model-merged');
-    if (sign.proj) canvas.classList.add('dwo-proj-merged'); else canvas.classList.remove('dwo-proj-merged');
+    if (sign.proj) canvas.classList.add('dwo-proj-merged');
+    else canvas.classList.remove('dwo-proj-merged');
     secTitle.classList.add('dwo-model-band');
     secNew.classList.add('dwo-model-band');
     secFilter.classList.add('dwo-model-band');
     /* 查询主按钮：引擎动态样式会压过样式表，用内联 !important 兜底（与图四主按钮一致） */
     var qBtn = secFilter.querySelector('.canvas-filter-layout > button');
     if (qBtn) {
-      if (qBtn.style.getPropertyValue('background-color') !== '#EE6402') qBtn.style.setProperty('background-color', '#EE6402', 'important');
-      if (qBtn.style.getPropertyValue('border-color') !== '#EE6402') qBtn.style.setProperty('border-color', '#EE6402', 'important');
+      if (qBtn.style.getPropertyValue('background-color') !== '#EE6402')
+        qBtn.style.setProperty('background-color', '#EE6402', 'important');
+      if (qBtn.style.getPropertyValue('border-color') !== '#EE6402')
+        qBtn.style.setProperty('border-color', '#EE6402', 'important');
       if (qBtn.style.getPropertyValue('color') !== '#fff') qBtn.style.setProperty('color', '#fff', 'important');
-      if (qBtn.style.getPropertyValue('box-shadow') !== 'none') qBtn.style.setProperty('box-shadow', 'none', 'important');
+      if (qBtn.style.getPropertyValue('box-shadow') !== 'none')
+        qBtn.style.setProperty('box-shadow', 'none', 'important');
     }
     /* 视觉统一（对齐工单列表 .dwo-* 基准）：该页运行时样式会压过外部样式表，按钮圆角/内距/行高用内联兜底；
        新增车间补与新建工单同款的加号图标（装饰性，幂等标记防重复） */
@@ -344,8 +380,14 @@
     if (cvDisplay === 'grid') {
       /* 真·宽屏 Grid：三段叠格同排，清理窄屏残留的负边距与高度钉值 */
       var cleared = false;
-      if (secNew.style.getPropertyValue('margin-top')) { secNew.style.removeProperty('margin-top'); cleared = true; }
-      if (secFilter.style.getPropertyValue('margin-top')) { secFilter.style.removeProperty('margin-top'); cleared = true; }
+      if (secNew.style.getPropertyValue('margin-top')) {
+        secNew.style.removeProperty('margin-top');
+        cleared = true;
+      }
+      if (secFilter.style.getPropertyValue('margin-top')) {
+        secFilter.style.removeProperty('margin-top');
+        cleared = true;
+      }
       if (canvas.dataset.dwoModelPin === '1') {
         canvas.style.removeProperty('height');
         delete canvas.dataset.dwoModelPin;
@@ -357,10 +399,17 @@
       var retryN = Number(canvas.dataset.dwoModelRetryN || '0');
       if (!cleared && retryN < 2) {
         canvas.dataset.dwoModelRetryN = String(retryN + 1);
-        window.setTimeout(function () {
-          if (!canvas.isConnected) return;
-          try { syncAll(); } catch (e) { /* 忽略 */ }
-        }, retryN === 0 ? 900 : 2200);
+        window.setTimeout(
+          function () {
+            if (!canvas.isConnected) return;
+            try {
+              syncAll();
+            } catch (e) {
+              /* 忽略 */
+            }
+          },
+          retryN === 0 ? 900 : 2200
+        );
       }
       return;
     }
@@ -376,11 +425,18 @@
     if (tries > 20) {
       /* 熔断降级：彻底摘除合并类与内联残留，回落为原始三段式布局，不留半成品状态 */
       canvas.dataset.dwoModelDead = '1';
-      canvas.classList.remove('dwo-model-merged'); canvas.classList.remove('dwo-proj-merged');
+      canvas.classList.remove('dwo-model-merged');
+      canvas.classList.remove('dwo-proj-merged');
       Array.prototype.forEach.call([secTitle, secNew, secFilter], function (s) {
-        if (s) { s.classList.remove('dwo-model-band'); s.style.removeProperty('margin-top'); }
+        if (s) {
+          s.classList.remove('dwo-model-band');
+          s.style.removeProperty('margin-top');
+        }
       });
-      if (canvas.dataset.dwoModelPin === '1') { canvas.style.removeProperty('height'); delete canvas.dataset.dwoModelPin; }
+      if (canvas.dataset.dwoModelPin === '1') {
+        canvas.style.removeProperty('height');
+        delete canvas.dataset.dwoModelPin;
+      }
       return;
     }
     canvas.dataset.dwoModelN = String(tries);
@@ -394,9 +450,11 @@
     secNew.style.setProperty('margin-top', m1 + 'px', 'important');
     secFilter.style.setProperty('margin-top', m2 + 'px', 'important');
     /* 高度补偿：钉回原值，外部滚动条无感（打标记，宽屏分支只清理自己钉的值） */
-    if (canvas.getBoundingClientRect().height !== natH) { canvas.style.height = natH + 'px'; canvas.dataset.dwoModelPin = '1'; }
+    if (canvas.getBoundingClientRect().height !== natH) {
+      canvas.style.height = natH + 'px';
+      canvas.dataset.dwoModelPin = '1';
+    }
   }
-
 
   /* 应用内浏览器在后台标签页会暂停 rAF，直接同步并做延迟补同步。 */
   /* ===== 全站 canvas 页工具条按钮统一（工单列表基准：圆角4 / 高度32 / 行高14） ===== */
@@ -405,7 +463,8 @@
       if (!canvas.getBoundingClientRect().width) return;
       Array.prototype.forEach.call(canvas.querySelectorAll('.canvas-button-group button'), function (b) {
         if (!b.offsetParent) return;
-        if (b.style.getPropertyValue('border-radius') !== '4px') b.style.setProperty('border-radius', '4px', 'important');
+        if (b.style.getPropertyValue('border-radius') !== '4px')
+          b.style.setProperty('border-radius', '4px', 'important');
         if (b.style.getPropertyValue('padding') !== '0px 15px') b.style.setProperty('padding', '0px 15px', 'important');
         /* 次按钮(返回列表)/默认按钮(保存数据)：描边规范，撤销旧的无差别 border-width:0 兜底；
            背景与文字色交给样式表（DETAIL-BTN-TRIAD），保留 hover 能力 */
@@ -414,17 +473,20 @@
           if (b.style.getPropertyValue('border-width')) b.style.removeProperty('border-width');
           if (b.style.getPropertyValue('box-shadow') !== 'none') b.style.setProperty('box-shadow', 'none', 'important');
         } else {
-          if (b.style.getPropertyValue('border-width') !== '0px') b.style.setProperty('border-width', '0px', 'important');
+          if (b.style.getPropertyValue('border-width') !== '0px')
+            b.style.setProperty('border-width', '0px', 'important');
         }
         if (b.style.getPropertyValue('line-height') !== '14px') b.style.setProperty('line-height', '14px', 'important');
         if (b.style.getPropertyValue('gap') !== '6px') b.style.setProperty('gap', '6px', 'important');
-        if (!b.querySelector('.dwo-svg') && /新建|新增|创建|添加/.test(b.textContent)) b.insertAdjacentHTML('afterbegin', svgPlus());
+        if (!b.querySelector('.dwo-svg') && /新建|新增|创建|添加/.test(b.textContent))
+          b.insertAdjacentHTML('afterbegin', svgPlus());
       });
       Array.prototype.forEach.call(canvas.querySelectorAll('.canvas-filter-layout button'), function (b) {
         if (!b.offsetParent) return;
         if (!/查\s*询/.test(b.textContent.trim())) return;
         if (b.classList.contains('dajie-filter-button')) return;
-        if (b.style.getPropertyValue('border-radius') !== '4px') b.style.setProperty('border-radius', '4px', 'important');
+        if (b.style.getPropertyValue('border-radius') !== '4px')
+          b.style.setProperty('border-radius', '4px', 'important');
         if (b.style.getPropertyValue('padding') !== '0px 24px') b.style.setProperty('padding', '0px 24px', 'important');
         if (b.style.getPropertyValue('line-height') !== '14px') b.style.setProperty('line-height', '14px', 'important');
         if (b.style.getPropertyValue('background-color') !== 'rgb(238, 100, 2)') {
@@ -434,93 +496,132 @@
         }
       });
       /* 工单列表筛选/批量按钮：引擎内联样式会压过样式表，内联兜底统一 32px·圆角4·#D9D9D9 边；查询染橙主按钮（对齐 v2.0 规范与其他页） */
-      Array.prototype.forEach.call(canvas.querySelectorAll('.orders-list-filters button, .canvas-table-child-toolbar button'), function (b) {
-        if (!b.offsetParent) return;
-        if (b.style.getPropertyValue('border-radius') !== '4px') b.style.setProperty('border-radius', '4px', 'important');
-        if (b.style.getPropertyValue('padding') !== '0px 15px') b.style.setProperty('padding', '0px 15px', 'important');
-        if (b.style.getPropertyValue('line-height') !== '20px') b.style.setProperty('line-height', '20px', 'important');
-        if (b.style.getPropertyValue('height') !== '32px') b.style.setProperty('height', '32px', 'important');
-        if (b.style.getPropertyValue('min-height') !== '32px') b.style.setProperty('min-height', '32px', 'important');
-        if (/查\s*询/.test(b.textContent.trim())) {
-          if (b.style.getPropertyValue('background-color') !== 'rgb(238, 100, 2)') {
-            b.style.setProperty('background-color', '#EE6402', 'important');
-            b.style.setProperty('border-color', '#EE6402', 'important');
-            b.style.setProperty('color', '#FFFFFF', 'important');
+      Array.prototype.forEach.call(
+        canvas.querySelectorAll('.orders-list-filters button, .canvas-table-child-toolbar button'),
+        function (b) {
+          if (!b.offsetParent) return;
+          if (b.style.getPropertyValue('border-radius') !== '4px')
+            b.style.setProperty('border-radius', '4px', 'important');
+          if (b.style.getPropertyValue('padding') !== '0px 15px')
+            b.style.setProperty('padding', '0px 15px', 'important');
+          if (b.style.getPropertyValue('line-height') !== '20px')
+            b.style.setProperty('line-height', '20px', 'important');
+          if (b.style.getPropertyValue('height') !== '32px') b.style.setProperty('height', '32px', 'important');
+          if (b.style.getPropertyValue('min-height') !== '32px') b.style.setProperty('min-height', '32px', 'important');
+          if (/查\s*询/.test(b.textContent.trim())) {
+            if (b.style.getPropertyValue('background-color') !== 'rgb(238, 100, 2)') {
+              b.style.setProperty('background-color', '#EE6402', 'important');
+              b.style.setProperty('border-color', '#EE6402', 'important');
+              b.style.setProperty('color', '#FFFFFF', 'important');
+            }
+          } else {
+            if (b.style.getPropertyValue('border-color') !== 'rgb(217, 217, 217)')
+              b.style.setProperty('border-color', '#D9D9D9', 'important');
           }
-        } else {
-          if (b.style.getPropertyValue('border-color') !== 'rgb(217, 217, 217)') b.style.setProperty('border-color', '#D9D9D9', 'important');
         }
-      });
+      );
     });
   }
 
   /* 工单列表页签：文案统一“名称（数量）”；在“全部”页签激活时按表格状态列全量清点，其余页签激活时仅刷新该页签数量；sup 角标保留作数据源、CSS 隐藏 */
   function syncTabCounts() {
-    Array.prototype.forEach.call(document.querySelectorAll('.preview-mode .work-order-views .ant-segmented'), function (seg) {
-      if (!seg.getBoundingClientRect().width) return;
-      var items = seg.querySelectorAll('.ant-segmented-item');
-      if (!items.length) return;
-      var canvas = seg.closest('.content-grid-canvas');
-      var counts = {};
-      try { counts = JSON.parse(seg.dataset.dwoCounts || '{}'); } catch (e) { counts = {}; }
-      var activeBase = '';
-      Array.prototype.forEach.call(items, function (it) {
-        var opt = it.querySelector('.work-order-status-option');
-        if (!opt) return;
-        if (!opt.dataset.dwoBase) {
-          var t = '';
-          Array.prototype.forEach.call(opt.childNodes, function (n) { if (n.nodeType === 3) t += n.textContent; });
-          opt.dataset.dwoBase = t.replace(/（\d*）/g, '').trim();
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.preview-mode .work-order-views .ant-segmented'),
+      function (seg) {
+        if (!seg.getBoundingClientRect().width) return;
+        var items = seg.querySelectorAll('.ant-segmented-item');
+        if (!items.length) return;
+        var canvas = seg.closest('.content-grid-canvas');
+        var counts = {};
+        try {
+          counts = JSON.parse(seg.dataset.dwoCounts || '{}');
+        } catch (e) {
+          counts = {};
         }
-        var inp = it.querySelector('input');
-        if (inp && inp.checked) activeBase = opt.dataset.dwoBase;
-      });
-      var rows = canvas ? canvas.querySelectorAll('.ant-table-tbody > tr') : [];
-      if (activeBase === '全部') {
-        var c2 = { '全部': 0 };
-        Array.prototype.forEach.call(rows, function (tr) {
-          var tds = tr.querySelectorAll('td');
-          if (tds.length < 12) return;
-          var st = tds[10].textContent.trim();
-          if (!st || st === '状态') return;
-          c2['全部']++;
-          c2[st] = (c2[st] || 0) + 1;
+        var activeBase = '';
+        Array.prototype.forEach.call(items, function (it) {
+          var opt = it.querySelector('.work-order-status-option');
+          if (!opt) return;
+          if (!opt.dataset.dwoBase) {
+            var t = '';
+            Array.prototype.forEach.call(opt.childNodes, function (n) {
+              if (n.nodeType === 3) t += n.textContent;
+            });
+            opt.dataset.dwoBase = t.replace(/（\d*）/g, '').trim();
+          }
+          var inp = it.querySelector('input');
+          if (inp && inp.checked) activeBase = opt.dataset.dwoBase;
         });
-        counts = c2;
-        seg.dataset.dwoCounts = JSON.stringify(counts);
-      }
-      /* 计数全量化（2026-12-05）："全部"页签已删除，改为逐项读取 React sup 的真实计数
+        var rows = canvas ? canvas.querySelectorAll('.ant-table-tbody > tr') : [];
+        if (activeBase === '全部') {
+          var c2 = { 全部: 0 };
+          Array.prototype.forEach.call(rows, function (tr) {
+            var tds = tr.querySelectorAll('td');
+            if (tds.length < 12) return;
+            var st = tds[10].textContent.trim();
+            if (!st || st === '状态') return;
+            c2['全部']++;
+            c2[st] = (c2[st] || 0) + 1;
+          });
+          counts = c2;
+          seg.dataset.dwoCounts = JSON.stringify(counts);
+        }
+        /* 计数全量化（2026-12-05）："全部"页签已删除，改为逐项读取 React sup 的真实计数
          （sup 已恒渲染 count(c)，与各页签行数据的过滤逻辑完全一致），不再依赖"全部"页签清点 */
-      Array.prototype.forEach.call(items, function (it) {
-        var opt2 = it.querySelector('.work-order-status-option');
-        if (!opt2 || !opt2.dataset.dwoBase) return;
-        var supEl = opt2.querySelector('sup.work-order-status-count');
-        if (supEl) { var v = parseInt(supEl.textContent, 10); if (!isNaN(v)) counts[opt2.dataset.dwoBase] = v; }
-      });
-      seg.dataset.dwoCounts = JSON.stringify(counts);
-      /* R7：只写 data 属性，绝不增删/替换 React 管理的子节点（修复 tab 点击后选中态丢失）；
+        Array.prototype.forEach.call(items, function (it) {
+          var opt2 = it.querySelector('.work-order-status-option');
+          if (!opt2 || !opt2.dataset.dwoBase) return;
+          var supEl = opt2.querySelector('sup.work-order-status-count');
+          if (supEl) {
+            var v = parseInt(supEl.textContent, 10);
+            if (!isNaN(v)) counts[opt2.dataset.dwoBase] = v;
+          }
+        });
+        seg.dataset.dwoCounts = JSON.stringify(counts);
+        /* R7：只写 data 属性，绝不增删/替换 React 管理的子节点（修复 tab 点击后选中态丢失）；
          计数以 .work-order-status-option::after 的 attr(data-dwo-count) 呈现 */
-      Array.prototype.forEach.call(items, function (it) {
-        var opt = it.querySelector('.work-order-status-option');
-        if (!opt || !opt.dataset.dwoBase) return;
-        var base = opt.dataset.dwoBase;
-        var n = (counts[base] !== undefined) ? counts[base] : 0;
-        var want = String(n);
-        if (opt.dataset.dwoCount !== want) opt.dataset.dwoCount = want;
-      });
-    });
+        Array.prototype.forEach.call(items, function (it) {
+          var opt = it.querySelector('.work-order-status-option');
+          if (!opt || !opt.dataset.dwoBase) return;
+          var base = opt.dataset.dwoBase;
+          var n = counts[base] !== undefined ? counts[base] : 0;
+          var want = String(n);
+          if (opt.dataset.dwoCount !== want) opt.dataset.dwoCount = want;
+        });
+      }
+    );
   }
 
   function syncAll() {
     injectStyle();
-    try { syncModalPipes(); } catch (error) { /* 忽略 */ }
-    try { syncTabCounts(); } catch (error) { /* 忽略 */ }
-    try { syncModelToolbar(); } catch (error) { /* 忽略 */ }
-    try { tuneCanvasBandBtns(); } catch (error) { /* 忽略 */ }
+    try {
+      syncModalPipes();
+    } catch (error) {
+      /* 忽略 */
+    }
+    try {
+      syncTabCounts();
+    } catch (error) {
+      /* 忽略 */
+    }
+    try {
+      syncModelToolbar();
+    } catch (error) {
+      /* 忽略 */
+    }
+    try {
+      tuneCanvasBandBtns();
+    } catch (error) {
+      /* 忽略 */
+    }
   }
 
   function schedule() {
-    try { syncAll(); } catch (error) { /* 单次同步失败不阻断后续 */ }
+    try {
+      syncAll();
+    } catch (error) {
+      /* 单次同步失败不阻断后续 */
+    }
   }
 
   function start() {
@@ -529,20 +630,30 @@
     var observer = new MutationObserver(function () {
       if (observing) return;
       observing = true;
-      try { schedule(); } finally {
+      try {
+        schedule();
+      } finally {
         observer.takeRecords();
         observing = false;
       }
       /* React 可能在同一轮提交后继续重建节点，补做一次延迟同步。 */
       window.clearTimeout(start.followUp);
       start.followUp = window.setTimeout(function () {
-        try { syncAll(); } catch (error) { /* 忽略 */ }
+        try {
+          syncAll();
+        } catch (error) {
+          /* 忽略 */
+        }
       }, 80);
     });
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     /* 视口宽度变化时重算工具条钉住宽度。 */
     window.addEventListener('resize', function () {
-      try { syncAll(); } catch (error) { /* 忽略 */ }
+      try {
+        syncAll();
+      } catch (error) {
+        /* 忽略 */
+      }
     });
   }
 
@@ -552,5 +663,3 @@
     start();
   }
 })();
-
-

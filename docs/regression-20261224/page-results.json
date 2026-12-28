@@ -1,0 +1,103 @@
+{
+  "results": [
+    {
+      "page": "项目管理",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "工单列表",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "工单排期",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "生产建模",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "工序管理",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "工艺路线",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "产品建模",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "班次管理",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "生产监控",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "生产统计",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "用户管理",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "角色权限",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "系统日志",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    },
+    {
+      "page": "操作日志",
+      "result": "PASS navigation/render",
+      "xOverflow": false,
+      "dialogs": 0,
+      "bodyHeight": 900
+    }
+  ],
+  "errors": []
+}
