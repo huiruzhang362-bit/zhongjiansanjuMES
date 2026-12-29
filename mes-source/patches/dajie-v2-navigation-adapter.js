@@ -1003,7 +1003,7 @@
   function filterTextInputs(container) {
     return Array.from(container.querySelectorAll('input')).filter(function (input) {
       return (
-        !input.closest('.dajie-filter-actions,.ant-select,.ant-segmented') &&
+        !input.closest('.dajie-filter-actions,.ant-select,.ant-segmented,.schedule-ant-week-range') &&
         ['radio', 'checkbox', 'button', 'submit'].indexOf(input.type) === -1
       );
     });
@@ -1036,6 +1036,7 @@
 
   function captureFilterDefaults(container) {
     return {
+      weekRange: Array.from(container.querySelectorAll(".schedule-ant-week-range input")).map(function(input){return input.value}),
       inputs: filterTextInputs(container).map(function (input) {
         return input.value;
       }),
@@ -1152,6 +1153,7 @@
     if (!state || state.running || state.reset.disabled) return;
     state.running = true;
     state.reset.setAttribute('aria-busy', 'true');
+    const weekClear=container.querySelector('.schedule-ant-week-range .ant-picker-clear');if(weekClear)weekClear.click();
     const inputs = filterTextInputs(container);
     state.defaults.inputs.forEach(function (value, index) {
       if (inputs[index]) setNativeInputValue(inputs[index], value);

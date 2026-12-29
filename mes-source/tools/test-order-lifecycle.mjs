@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const context={window:{},console};vm.createContext(context);vm.runInContext(fs.readFileSync(new URL('../patches/dajie-delete-refs-guard.js',import.meta.url),'utf8'),context);
+const context={window:{},console,setInterval:()=>0,setTimeout:()=>0,document:{addEventListener(){},querySelectorAll(){return[]}},MutationObserver:class{observe(){}}};vm.createContext(context);vm.runInContext(fs.readFileSync(new URL('../patches/dajie-delete-refs-guard.js',import.meta.url),'utf8'),context);
 const rules=context.window.__mesOrderRules;
 const ds=(id,columns,rows)=>({id,data:{columns,rows}});
 const primary=ds('mes-work-orders',['工单编号','状态'],[['P','新建']]);

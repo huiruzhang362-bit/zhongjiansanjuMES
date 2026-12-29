@@ -1,0 +1,14 @@
+/* Reset availability follows the original filter controls; original click handlers remain intact. */
+(function(){
+ const states=new WeakMap,painted=new WeakMap;let queued=false;
+ function paint(node,values,disabled){let old=painted.get(node);if(disabled){if(!old){old={};Object.keys(values).forEach(k=>old[k]=[node.style.getPropertyValue(k),node.style.getPropertyPriority(k)]);painted.set(node,old)}Object.entries(values).forEach(([k,v])=>{if(node.style.getPropertyValue(k)!==v||node.style.getPropertyPriority(k)!=='important')node.style.setProperty(k,v,'important')})}else if(old){Object.entries(old).forEach(([k,[v,priority]])=>v?node.style.setProperty(k,v,priority):node.style.removeProperty(k));painted.delete(node)}}
+ function disabledAppearance(button,disabled){paint(button,{'color':'rgb(191, 191, 191)','background-color':'rgb(245, 245, 245)','border-color':'rgb(217, 217, 217)','box-shadow':'none'},disabled);button.querySelectorAll('span,svg,path,circle,polyline,line').forEach(node=>{const values={color:'rgb(191, 191, 191)'};if(node.closest('svg')){const css=getComputedStyle(node);if(css.stroke!=='none')values.stroke='rgb(191, 191, 191)';if(css.fill!=='none')values.fill='rgb(191, 191, 191)'}paint(node,values,disabled)})}
+ const label=b=>(b.textContent||'').replace(/\s/g,'');
+ function scope(b){return b.closest('.canvas-filter-layout,.work-order-tree-toolbar,.filter-bar')||b.closest('[data-container-id]')||b.parentElement.parentElement}
+ function signature(s){return JSON.stringify([...[...s.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea')].map(e=>e.value),...[...s.querySelectorAll('.ant-select')].map(e=>[...e.querySelectorAll('.ant-select-selection-item')].map(n=>n.textContent.trim()).join('|')),...[...s.querySelectorAll('.ant-segmented-item-selected')].map(e=>e.textContent.trim())])}
+ function sync(){queued=false;document.querySelectorAll('button').forEach(b=>{if(label(b)!=='重置'||!b.getClientRects().length)return;const s=scope(b);if(![...s.querySelectorAll("button")].some(query=>label(query)==="查询"))return;let st=states.get(b);if(!st){st={scope:s,base:signature(s),queried:false};states.set(b,st)}const disabled=!st.queried&&signature(st.scope)===st.base;if(b.disabled!==disabled)b.disabled=disabled;disabledAppearance(b,disabled);})}
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(sync)}}
+ document.addEventListener('input',schedule,true);document.addEventListener('change',schedule,true);
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const text=label(b);if(text==='重置'){const st=states.get(b);if(st){st.queried=false;setTimeout(schedule,250)}}else if(text==='查询'){document.querySelectorAll('button').forEach(reset=>{const st=states.get(reset);if(st&&st.scope.contains(b))st.queried=true});schedule()}},true);
+ new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});schedule();
+})();

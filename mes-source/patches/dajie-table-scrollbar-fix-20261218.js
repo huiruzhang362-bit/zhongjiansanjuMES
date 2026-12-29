@@ -157,7 +157,7 @@
     // 项目列表的 grid 容器只是两行高的初始占位，不是可视区上限；
     // 若按它测高，第 3 行起会被藏进内部滚动区（全部 5 条却只看见 2 条）。
     // 仅项目列表改用页面可用高度，其他列表仍沿用原容器约束。
-    if(sec&&!projectList){var sc=getComputedStyle(sec);bottom=Math.min(bottom,sec.getBoundingClientRect().bottom-(parseFloat(sc.paddingBottom)||0)*scale-2*scale);}
+    if(sec&&!projectList&&!['cscec-widget-123','cscec-widget-126'].includes(sec.dataset.containerId)){var sc=getComputedStyle(sec);bottom=Math.min(bottom,sec.getBoundingClientRect().bottom-(parseFloat(sc.paddingBottom)||0)*scale-2*scale);}
     if(route)bottom=sec.getBoundingClientRect().bottom;
     // A grid cell or business surface can end before the viewport. Honor its clipping edge,
     // otherwise the bottom slider exists in the DOM but is hidden below the actual panel.
@@ -170,6 +170,7 @@
       if(allocated&&/^(hidden|clip|auto|scroll)$/.test(ov))bottom=Math.min(bottom,a.getBoundingClientRect().bottom);
       if(a.classList.contains('content-grid-canvas'))break;
     }
+    if(sec&&['cscec-widget-123','cscec-widget-126'].includes(sec.dataset.containerId)){bottom=window.innerHeight-24;put(port,'overflow-y','auto');put(port,'max-height',Math.max(160,window.innerHeight-port.getBoundingClientRect().top-48)+'px');}
     var pRect=port.getBoundingClientRect(), pagination=own(w,'.ant-table-pagination');
     var footer=pagination?pagination.getBoundingClientRect().height/scale+16:0;
     // Legacy pixel caps no longer apply after the shared 44px row height.
@@ -224,7 +225,7 @@
     new MutationObserver(function(){
       // Project tables must get their final row heights and column widths before the
       // first painted frame. Keep resize and subsequent generic list refreshes scheduled.
-      if(!running)document.querySelectorAll('.preview-mode :is([data-container-id="cscec-widget-2"],[data-container-id="orders-work-table"],[data-container-id="production-operations-table"],[data-container-id="production-routes-table"]) .ant-table-wrapper').forEach(refresh);
+      if(!running)document.querySelectorAll('.preview-mode :is([data-container-id="cscec-widget-2"],[data-container-id="orders-work-table"],[data-container-id="production-operations-table"],[data-container-id="production-routes-table"],[data-container-id="cscec-widget-123"],[data-container-id="cscec-widget-126"]) .ant-table-wrapper').forEach(refresh);
       schedule();
     }).observe(document.body,{childList:true,subtree:true});
     window.addEventListener('resize',schedule,{passive:true});schedule();

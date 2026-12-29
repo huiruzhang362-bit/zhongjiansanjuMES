@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "htmlSha256": "57baabd50638d6bb52a335fb8a767cfaaa7f65b2ac6c6378007c3b3805f0c198",
+  "htmlSha256": "d49fdd677035c7e1d7f6dd77efef7d1c4797306715fc18ec3fe6861d9acc3f09",
   "blocks": [
     {
       "tag": "style",
@@ -306,7 +306,7 @@
       "tag": "script",
       "id": "dajie-v2-navigation-adapter",
       "file": "patches/dajie-v2-navigation-adapter.js",
-      "sha256": "8a45de9032a659c2b0bd9f76256bfde814e996f336f00f57132ab65fadb52ca8"
+      "sha256": "d46ecb6549d0b42f233027caedf5b7edf1ae82a1452408ead5fad7763444d829"
     },
     {
       "tag": "script",
@@ -414,7 +414,7 @@
       "tag": "script",
       "id": "dajie-table-scrollbar-fix-20261218",
       "file": "patches/dajie-table-scrollbar-fix-20261218.js",
-      "sha256": "373a3a7c2ebc0281ca1b56ecd13a20ffa4cdbe74f41af7fb9d312eb5b8a03922"
+      "sha256": "469855ca4f8564a58ab5d0aef48640554e8cb63ded1e9eecae15b5c87b707486"
     },
     {
       "tag": "style",
@@ -546,7 +546,7 @@
       "tag": "style",
       "id": "mes-ifc-details-v438",
       "file": "styles/mes-ifc-details-v438.css",
-      "sha256": "1b3d78e8491f097d9e17088db39ecde96954255bbceb37d930fd9f86d14621df"
+      "sha256": "e01be7708f3586c2361f22b2fc6c8b9495e464d1766617ea51d59d9a63cb0efa"
     },
     {
       "tag": "style",
@@ -559,6 +559,42 @@
       "id": "mes-list-lastline-v489",
       "file": "styles/mes-list-lastline-v489.css",
       "sha256": "f3d62519b15749b55aeae3da5eb8511cf938e64be91f56263de41d0de0017272"
+    },
+    {
+      "tag": "script",
+      "id": "mes-reset-state",
+      "file": "patches/mes-reset-state.js",
+      "sha256": "4f8db97fce4af1c94a6ea53ca4bd3056173e9f545279ddf2b6e930ff1aec6983"
+    },
+    {
+      "tag": "style",
+      "id": "mes-schedule-week-range",
+      "file": "styles/mes-schedule-week-range.css",
+      "sha256": "6c4fb82898b283dcb40e81bcc420bab33672a22c0514ed5b07488dff79aa3751"
+    },
+    {
+      "tag": "style",
+      "id": "mes-ant-week-popup",
+      "file": "styles/mes-ant-week-popup.css",
+      "sha256": "b73623c4e0148bd6d691390d4800c0eb58c87fb561d0289e21d1e7dd75d56d6e"
+    },
+    {
+      "tag": "style",
+      "id": "mes-monitor-reference-cards",
+      "file": "styles/mes-monitor-reference-cards.css",
+      "sha256": "b070d9df341bc3e008e0b193192d48cae6119a227178906416652f6b55375f9f"
+    },
+    {
+      "tag": "style",
+      "id": "mes-monitor-compact-status",
+      "file": "styles/mes-monitor-compact-status.css",
+      "sha256": "bcfcb271421d6233079d8b45688538510b195f420cbf3002f32cebbc5cd219e4"
+    },
+    {
+      "tag": "style",
+      "id": "mes-monitor-status-layout",
+      "file": "styles/mes-monitor-status-layout.css",
+      "sha256": "c5b25492451079a9f275e508bffed601990fc8716c827d70b082358eae5c6579"
     }
   ]
 }
