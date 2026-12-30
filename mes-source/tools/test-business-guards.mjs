@@ -4,7 +4,7 @@ import vm from 'node:vm';
 
 const window = {};
 const script = fs.readFileSync(new URL('../patches/dajie-delete-refs-guard.js', import.meta.url), 'utf8');
-vm.runInNewContext(script, {window, console});
+vm.runInNewContext(script, {window, console, document:{readyState:"loading",addEventListener(){}},setInterval(){},setTimeout(){},clearTimeout(){}});
 
 const source = JSON.parse(fs.readFileSync(new URL('../data/project.json', import.meta.url), 'utf8'));
 const datasets = structuredClone(source.datasets);

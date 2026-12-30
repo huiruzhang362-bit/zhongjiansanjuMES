@@ -280,3 +280,32 @@
     .preview-mode [data-container-id="production-statistics-dashboard"] .production-line-tab {white-space:normal !important;}
   }
 }
+
+@layer mesSurfaces {
+  /* 输入控件只保留 affix 外框；计数、搜索等内部 input 不重复画框。 */
+  :is(.preview-mode,.ant-modal,.ant-drawer) .ant-input-affix-wrapper input.ant-input {
+    border:0!important;box-shadow:none!important;outline:0!important;
+    min-height:0!important;height:auto!important;padding:0!important;background:transparent!important;
+  }
+  /* 仅弹窗中的删除确认按钮使用品牌橙，页面操作按钮沿用原样。 */
+  .ant-modal .ant-btn:is(.ant-btn-dangerous,.ant-btn-color-dangerous):not(.ant-btn-link):not(.ant-btn-text):not(.ant-btn-variant-link):not(.ant-btn-variant-text):not(.ant-btn-primary):not(.ant-btn-variant-solid):not(:disabled) {
+    color:#ee6402!important;border-color:#ee6402!important;background:#fff!important;
+  }
+  .ant-modal .ant-btn:is(.ant-btn-dangerous,.ant-btn-color-dangerous):is(.ant-btn-primary,.ant-btn-variant-solid):not(:disabled) {
+    color:#fff!important;border-color:#ee6402!important;background:#ee6402!important;
+  }
+  .ant-modal .ant-btn:is(.ant-btn-dangerous,.ant-btn-color-dangerous):is(.ant-btn-primary,.ant-btn-variant-solid):not(:disabled):hover {
+    border-color:#ff7a45!important;background:#ff7a45!important;
+  }
+}
+
+@layer mesSurfaces {
+  .work-order-operation-table input[type="datetime-local"] {
+    width:224px!important;min-width:224px!important;max-width:none!important;box-sizing:border-box!important;
+  }
+  .production-process-form .operation-nesting-note {
+    grid-column:1 / -1;color:#8c8c8c;font-size:14px;line-height:22px;
+  }
+  .nesting-disabled-menu-label {display:inline-block;width:100%;pointer-events:auto;}
+  #moheUrl {display:none!important;}
+}

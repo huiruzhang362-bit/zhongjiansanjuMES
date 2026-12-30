@@ -69,7 +69,7 @@
   }
   function recordList(labels) {
     const names = uniq(labels.map(value => String(value || "").trim()));
-    return names.slice(0, 6).join("、") + (names.length > 6 ? " 等 " + names.length + " 项" : "");
+    return names.slice(0, 3).join("、") + (names.length > 3 ? "等" : "");
   }
 
   // Nesting visibility follows the current operation configuration.
@@ -111,12 +111,12 @@
     if(dsId==="mes-route-operation-steps"){             /* 工序步骤：随所属路线一起判定 */
       const code=val("路线编号");if(!code)return null;
       const hit=refsOf(ctx,"mes-products",function(d,r){return cell(d,r,"工艺路线")===code?cell(d,r,"产品编号"):""});
-      return hit.length?("该工艺路线已被产品建模 "+fmt(hit)+" 引用，工序组成不可修改"):null;
+      return hit.length?("该工艺路线已被产品建模 "+fmt(hit)+" 引用，无法删除"):null;
     }
     if(dsId==="mes-routes"){                           /* 下一环节：产品建模 */
       const code=val("路线编号");if(!code)return null;
       const hit=refsOf(ctx,"mes-products",function(d,r){return cell(d,r,"工艺路线")===code?cell(d,r,"产品编号"):""});
-      return hit.length?("该工艺路线已被产品建模 "+fmt(hit)+" 引用"):null;
+      return hit.length?("该工艺路线已被产品建模 "+fmt(hit)+" 引用，无法删除"):null;
     }
     if(dsId==="mes-products"){                         /* 下一环节：项目管理（产品经 MIC 模块归属到项目） */
       const code=val("产品编号");if(!code)return null;

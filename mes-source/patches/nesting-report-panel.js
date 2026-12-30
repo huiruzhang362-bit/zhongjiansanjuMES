@@ -6,12 +6,8 @@
   var doneCallback = null;
   var overwriteConfirmed = false;
 
-  function toast(msg) {
-    var box = el('nrToast');
-    el('nrToastText').textContent = msg;
-    box.classList.add('show');
-    clearTimeout(box._timer);
-    box._timer = setTimeout(function () { box.classList.remove('show'); }, 2600);
+  function toast(msg, type) {
+    return window.__dajieToast(msg, type);
   }
   function fmtSize(bytes) {
     if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + ' MB';
@@ -20,7 +16,7 @@
   }
   function setFile(file) {
     if (!file) return;
-    if (!/\.(xlsx|xls)$/i.test(file.name)) { toast('文件格式不支持，请选择 .xlsx 或 .xls 文件'); return; }
+    if (!/\.(xlsx|xls)$/i.test(file.name)) { toast('文件格式不支持，请选择 .xlsx 或 .xls 文件', 'warning'); return; }
     if (file.size > 20 * 1048576) { toast('文件超过 20 MB，请压缩后再上传'); return; }
     currentFile = file;
     el('nrFileName').textContent = file.name;
@@ -89,7 +85,7 @@
   el('nrSubmit').onclick = async function () {
     if (!currentFile || el('nrSubmit').disabled) return;
     if (currentTask && currentTask.report && !overwriteConfirmed) {
-      window.__dajieConfirm({title:'覆盖排样报告',content:'已有排样报告，覆盖后将重新核对零件并执行套料校验。',okText:'确认覆盖',cancelText:'取消',okMessage:'',onOk:function(){overwriteConfirmed=true;el('nrSubmit').click();}});
+      window.__dajieConfirm({title:'覆盖排样报告',content:'已有排样报告，覆盖后需重新手动进行套料校验。',okText:'确认覆盖',cancelText:'取消',okMessage:'',onOk:function(){overwriteConfirmed=true;el('nrSubmit').click();}});
       return;
     }
     var name = currentTask && currentTask.name ? currentTask.name : '';
@@ -108,12 +104,12 @@
       wb.SheetNames.forEach(function (sn) { reportSheets[sn] = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' }); });
       var report = {taskId:name,fileName:currentFile.name,partIds:lines.map(function(p){return p.id;}),allocations:allocations,sheets:reportSheets};
       if (!doneCallback) throw new Error('报告保存服务不可用');
-      var saved = await doneCallback(name, report);
+      await doneCallback(name, report);
       window.__nestingReports = window.__nestingReports || {};
       window.__nestingReports[name] = report;
-      toast('零件编号、规格、长度和数量核对通过，已导入 ' + (name ? name + ' 的' : '') + '排样报告「' + currentFile.name + '」');
+      toast('排样报告已上传，请在“更多”中点击“套料校验”', 'success');
       close();
-      if (saved && saved.complete) await window.__openNestingCheck(saved, function(key,proof){return saved.complete(proof);});
+
     } catch (err) {
       showError('上传失败：' + (err && err.message ? err.message : '排样报告解析失败'), []);
       toast('上传失败：' + (err && err.message ? err.message : '排样报告解析失败') + '，任务状态保持不变');

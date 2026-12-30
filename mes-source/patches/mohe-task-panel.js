@@ -32,10 +32,6 @@
     });
   }
 
-  function apiUrl() {
-    return 'http://10.1.133.197:8080/api/task/list?category=' + state.category + '&pageNum=' + state.page + '&pageSize=' + state.size + '&isTubeTask=' + state.tube;
-  }
-
   function render() {
     var list = filtered();
     var start = (state.page - 1) * state.size;
@@ -65,17 +61,14 @@
     if (state.page > pages) state.page = pages;
     el('mohePage').textContent = '第 ' + state.page + ' / ' + pages + ' 页';
     el('moheTotal').textContent = '共 ' + list.length + ' 条';
-    el('moheUrl').textContent = apiUrl();
+    el('moheUrl').textContent = '';
+    el('moheUrl').hidden = true;
     el('mohePrev').disabled = state.page <= 1;
     el('moheNext').disabled = state.page >= pages;
   }
 
-  function toast(msg) {
-    var box = el('moheToast');
-    el('moheToastText').textContent = msg;
-    box.classList.add('show');
-    clearTimeout(box._timer);
-    box._timer = setTimeout(function () { box.classList.remove('show'); }, 2400);
+  function toast(msg, type) {
+    return window.__dajieToast(msg, type);
   }
 
   var nestingTasks = [];

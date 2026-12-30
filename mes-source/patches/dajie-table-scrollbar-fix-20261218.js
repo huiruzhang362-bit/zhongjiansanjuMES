@@ -218,17 +218,35 @@
   }
   function sync(){
     pending=false;if(running)return;running=true;
-    try{document.querySelectorAll('.preview-mode .page-content > .content-grid-canvas').forEach(function(canvas){if(!canvas.getClientRects().length)return;var top=canvas.getBoundingClientRect().top;for(var p=canvas.parentElement;p;p=p.parentElement){top+=p.scrollTop||0;if(p.classList.contains('layout-main'))break;}put(canvas,'--mes-page-available-height',Math.max(240,Math.floor(window.innerHeight-top-24))+'px');watch(canvas);var nesting=canvas.querySelector('[data-container-id="project-detail-nesting-table"]');if(nesting&&nesting.getClientRects().length)put(nesting,'--mes-nesting-list-height',Math.max(160,Math.floor(canvas.getBoundingClientRect().bottom-24-nesting.getBoundingClientRect().top))+'px');});document.querySelectorAll('.preview-mode .content-grid-canvas .canvas-filter-layout').forEach(function(filter){var canvas=filter.closest('.content-grid-canvas');if(!filter.getClientRects().length)return;put(filter,'--mes-filter-available-width',Math.max(160,Math.floor(canvas.getBoundingClientRect().right-16-filter.getBoundingClientRect().left))+'px');});document.querySelectorAll(selector).forEach(refresh);document.querySelectorAll(plainSelector).forEach(refreshPlain);}finally{running=false;}
+    try{document.querySelectorAll('.preview-mode .page-content > .content-grid-canvas').forEach(function(canvas){if(!canvas.getClientRects().length)return;var top=canvas.getBoundingClientRect().top;for(var p=canvas.parentElement;p;p=p.parentElement){top+=p.scrollTop||0;if(p.classList.contains('layout-main'))break;}put(canvas,'--mes-page-available-height',Math.max(240,Math.floor(window.innerHeight-top-24))+'px');watch(canvas);var factoryTree=canvas.querySelector('[data-container-id="production-resource-tree"]');if(factoryTree&&factoryTree.getClientRects().length){var treeRect=factoryTree.getBoundingClientRect(),canvasRect=canvas.getBoundingClientRect(),treeInset=treeRect.left-canvasRect.left;put(factoryTree,'--mes-factory-tree-height',Math.max(160,Math.floor(canvasRect.bottom-treeInset-treeRect.top))+'px');}var nesting=canvas.querySelector('[data-container-id="project-detail-nesting-table"]');if(nesting&&nesting.getClientRects().length)put(nesting,'--mes-nesting-list-height',Math.max(160,Math.floor(canvas.getBoundingClientRect().bottom-24-nesting.getBoundingClientRect().top))+'px');});document.querySelectorAll('.preview-mode .content-grid-canvas .canvas-filter-layout').forEach(function(filter){var canvas=filter.closest('.content-grid-canvas');if(!filter.getClientRects().length)return;put(filter,'--mes-filter-available-width',Math.max(160,Math.floor(canvas.getBoundingClientRect().right-16-filter.getBoundingClientRect().left))+'px');});document.querySelectorAll(selector).forEach(refresh);document.querySelectorAll(plainSelector).forEach(refreshPlain);}finally{running=false;}
   }
   function schedule(){if(!pending){pending=true;requestAnimationFrame(sync);}}
+  function updateStationShadow(){document.querySelectorAll(".station-order-columns").forEach(function(port){port.closest(".station-order-board")?.toggleAttribute("data-top-obscured",port.scrollTop>0)})}
   function start(){
+    document.addEventListener("scroll",function(event){if(event.target.matches?.(".station-order-columns"))updateStationShadow()},{capture:true,passive:true});
     new MutationObserver(function(){
       // Project tables must get their final row heights and column widths before the
       // first painted frame. Keep resize and subsequent generic list refreshes scheduled.
-      if(!running)document.querySelectorAll('.preview-mode :is([data-container-id="cscec-widget-2"],[data-container-id="orders-work-table"],[data-container-id="production-operations-table"],[data-container-id="production-routes-table"],[data-container-id="cscec-widget-123"],[data-container-id="cscec-widget-126"]) .ant-table-wrapper').forEach(refresh);
-      schedule();
+      if(!running){window.__mesFitTableColumns?.();document.querySelectorAll(selector).forEach(refresh);}
+      updateStationShadow();schedule();
     }).observe(document.body,{childList:true,subtree:true});
     window.addEventListener('resize',schedule,{passive:true});schedule();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+// Keep the visible right page gutter at 24px, including a real main scrollbar.
+(function(){
+  var started=false;
+  function start(){
+    if(started)return;
+    var main=document.querySelector('.preview-mode .layout-main');if(!main)return;
+    started=true;var previous=-1;
+    function update(){var width=Math.max(0,main.offsetWidth-main.clientWidth);if(width===previous)return;previous=width;main.style.setProperty('--mes-main-scrollbar',width+'px');}
+    var observer=new ResizeObserver(update);observer.observe(main);update();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  // The preview shell mounts after its bundled module is evaluated.
+  var mount=new MutationObserver(function(){if(document.querySelector('.preview-mode .layout-main')){mount.disconnect();start();}});
+  if(document.body)mount.observe(document.body,{childList:true,subtree:true});
 })();

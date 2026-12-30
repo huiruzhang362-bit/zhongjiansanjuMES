@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "htmlSha256": "d49fdd677035c7e1d7f6dd77efef7d1c4797306715fc18ec3fe6861d9acc3f09",
+  "htmlSha256": "4725c51db0e59eb49eda966e545325abddeb26fef7d05ffef073ba4c4338a261",
   "blocks": [
     {
       "tag": "style",
@@ -174,7 +174,7 @@
       "tag": "style",
       "id": "dj-op-tags-20261217",
       "file": "styles/dj-op-tags-20261217.css",
-      "sha256": "ef226b031f9503236f8e84f95c16071d1b5fc35a8513bd10bb1cfd281e2e8a16"
+      "sha256": "27706ec37efb30c237c446cb8b9026c8d8d35e24deef35b491a60d2c0a9e795a"
     },
     {
       "tag": "style",
@@ -192,7 +192,7 @@
       "tag": "script",
       "id": "nesting-report-panel",
       "file": "patches/nesting-report-panel.js",
-      "sha256": "e652c989d884244fc4b57006b19571ead35f1909ad76c08eb60bff4eb60851a9"
+      "sha256": "6e58c60ca122f9abf4238b737b2c749072d85305e5bc89220b0d22d611ed6ca9"
     },
     {
       "tag": "style",
@@ -204,7 +204,7 @@
       "tag": "script",
       "id": "mohe-task-panel",
       "file": "patches/mohe-task-panel.js",
-      "sha256": "826d66b4a39fc4c72c598a76d5c4a4f802026555a9b6ec4fc6b1031549c85146"
+      "sha256": "32790521000954b07061c87b3feb7a58b9a3df4dc4f6ab7e9f24476656e8359a"
     },
     {
       "tag": "style",
@@ -216,7 +216,7 @@
       "tag": "script",
       "id": "nesting-check-panel",
       "file": "patches/nesting-check-panel.js",
-      "sha256": "061ced3cb2f7cd235259c541414ab2fddc656b8c373c868b0683e1e2ab7c46af"
+      "sha256": "611809982f477fcc73e00148de44ca5fe43718f135c24210e3aa7a097c77c684"
     },
     {
       "tag": "style",
@@ -312,7 +312,7 @@
       "tag": "script",
       "id": "dajie-v2-global-adapter",
       "file": "patches/dajie-v2-global-adapter.js",
-      "sha256": "58bf955fb051e6ef2abf0c5ecca92f0eceebe555452985d32ab45fa52c7425ae"
+      "sha256": "2d7bdb48d7a0fbdecdc355e90b189a7802cbcfa48ccdf0cfabfaf1dbe6b6c7a2"
     },
     {
       "tag": "script",
@@ -330,7 +330,7 @@
       "tag": "script",
       "id": "dajie-delete-refs-guard",
       "file": "patches/dajie-delete-refs-guard.js",
-      "sha256": "d84731459e43e4679d4f832e914b3cdfd3b1c5a16cb86957a4abea66684921b4"
+      "sha256": "41619cc2aa3210a9e93d9b0823254e5252da978ec7da17289e641a07bbca8b2c"
     },
     {
       "tag": "script",
@@ -354,7 +354,7 @@
       "tag": "script",
       "id": "dajie-demo-align-20261214",
       "file": "patches/dajie-demo-align-20261214.js",
-      "sha256": "c45d31cee42920b20f06dbfcc705b18a6056d05d99f9f8aef2ce5c6d394a19a9"
+      "sha256": "f951b3ff87930da8efc274793de56abac45c2cc5877aadc1ba36abfae399ba59"
     },
     {
       "tag": "script",
@@ -414,7 +414,7 @@
       "tag": "script",
       "id": "dajie-table-scrollbar-fix-20261218",
       "file": "patches/dajie-table-scrollbar-fix-20261218.js",
-      "sha256": "469855ca4f8564a58ab5d0aef48640554e8cb63ded1e9eecae15b5c87b707486"
+      "sha256": "a823877a63ecce659a06782b62e81c7084d06db3cc8ac1d5550037309a7abd49"
     },
     {
       "tag": "style",
@@ -462,7 +462,7 @@
       "tag": "style",
       "id": "mes-surfaces-v410",
       "file": "styles/mes-surfaces-v410.css",
-      "sha256": "6e03abe20c5ca482b394201e0843812eeef8f77ae5555e2daa31c783e7423d5f"
+      "sha256": "4ff95e057f34a43382a06f503b319f6dd45b256d806927bd44e6dedcdd4f434d"
     },
     {
       "tag": "style",
@@ -492,7 +492,7 @@
       "tag": "style",
       "id": "mes-gantt-v415",
       "file": "styles/mes-gantt-v415.css",
-      "sha256": "035ec7a6f96ed3631ece0369c809aeeff8c01d094d627b4d0bc4964cf5b5cab0"
+      "sha256": "f59844b338ad87f42010f981b20cc5c0221e04f54c5a90f68baff975b217b331"
     },
     {
       "tag": "style",
@@ -510,7 +510,7 @@
       "tag": "style",
       "id": "mes-list-route-stats-v417",
       "file": "styles/mes-list-route-stats-v417.css",
-      "sha256": "2a86717d1f58c506abd6791d72c555766f7259423b4649fc19b3b0c571d25a4e"
+      "sha256": "35b703859afe63998b63e75e3038926f82a25a285959a4414f1737f8a51afd96"
     },
     {
       "tag": "style",
@@ -528,7 +528,7 @@
       "tag": "style",
       "id": "mes-feedback-tree-v420",
       "file": "styles/mes-feedback-tree-v420.css",
-      "sha256": "766fd9596965a20f30983a4a46cf4944deda8588b19d1af5c9c8c7863091918c"
+      "sha256": "f96d358f5cdc0b88f0485631658a51d9433f4fd1896dc87a59b4b22b179afb59"
     },
     {
       "tag": "style",
@@ -546,7 +546,7 @@
       "tag": "style",
       "id": "mes-ifc-details-v438",
       "file": "styles/mes-ifc-details-v438.css",
-      "sha256": "e01be7708f3586c2361f22b2fc6c8b9495e464d1766617ea51d59d9a63cb0efa"
+      "sha256": "c248a495967f0ed7ac11faab6f9cd9060f4407a77849c772950682651f4679b3"
     },
     {
       "tag": "style",

@@ -430,7 +430,7 @@
             "金属 - 钢 - 345 MPa",
             "4",
             "2026-11-27",
-            "待套料",
+            "已套料",
             "",
             "HY2026-20261127-001",
             "2026-11-27 21:03",
@@ -441,9 +441,9 @@
             "0",
             "",
             "[{\"id\":\"HY2026-MIC-18-W01-IFC-36743\",\"name\":\"矩形冷弯空心型钢:200x200x8:624214\",\"specification\":\"200×200×8\",\"material\":\"金属 - 钢 - 345 MPa\",\"length\":10200,\"quantity\":1},{\"id\":\"HY2026-MIC-18-W02-IFC-36879\",\"name\":\"矩形冷弯空心型钢:200x200x8:624215\",\"specification\":\"200×200×8\",\"material\":\"金属 - 钢 - 345 MPa\",\"length\":10200,\"quantity\":1},{\"id\":\"HY2026-MIC-19-W01-IFC-36743\",\"name\":\"矩形冷弯空心型钢:200x200x8:624214\",\"specification\":\"200×200×8\",\"material\":\"金属 - 钢 - 345 MPa\",\"length\":10200,\"quantity\":1},{\"id\":\"HY2026-MIC-19-W02-IFC-36879\",\"name\":\"矩形冷弯空心型钢:200x200x8:624215\",\"specification\":\"200×200×8\",\"material\":\"金属 - 钢 - 345 MPa\",\"length\":10200,\"quantity\":1}]",
-            "",
-            "",
-            ""
+            "{\"taskId\":\"NM-1795784635845-001\",\"fileName\":\"演示排样报告.xlsx\",\"allocations\":[{\"id\":\"HY2026-MIC-18-W01-IFC-36743\",\"quantity\":1,\"specification\":\"200×200×8\",\"length\":10200},{\"id\":\"HY2026-MIC-18-W02-IFC-36879\",\"quantity\":1,\"specification\":\"200×200×8\",\"length\":10200},{\"id\":\"HY2026-MIC-19-W01-IFC-36743\",\"quantity\":1,\"specification\":\"200×200×8\",\"length\":10200},{\"id\":\"HY2026-MIC-19-W02-IFC-36879\",\"quantity\":1,\"specification\":\"200×200×8\",\"length\":10200}]}",
+            "{\"taskId\":\"NM-1795784635845-001\",\"reportFingerprint\":\"[{\\\"id\\\":\\\"HY2026-MIC-18-W01-IFC-36743\\\",\\\"quantity\\\":1,\\\"specification\\\":\\\"200×200×8\\\",\\\"length\\\":10200},{\\\"id\\\":\\\"HY2026-MIC-18-W02-IFC-36879\\\",\\\"quantity\\\":1,\\\"specification\\\":\\\"200×200×8\\\",\\\"length\\\":10200},{\\\"id\\\":\\\"HY2026-MIC-19-W01-IFC-36743\\\",\\\"quantity\\\":1,\\\"specification\\\":\\\"200×200×8\\\",\\\"length\\\":10200},{\\\"id\\\":\\\"HY2026-MIC-19-W02-IFC-36879\\\",\\\"quantity\\\":1,\\\"specification\\\":\\\"200×200×8\\\",\\\"length\\\":10200}]\",\"allocations\":[{\"id\":\"HY2026-MIC-18-W01-IFC-36743\",\"quantity\":1,\"specification\":\"200×200×8\",\"length\":10200},{\"id\":\"HY2026-MIC-18-W02-IFC-36879\",\"quantity\":1,\"specification\":\"200×200×8\",\"length\":10200},{\"id\":\"HY2026-MIC-19-W01-IFC-36743\",\"quantity\":1,\"specification\":\"200×200×8\",\"length\":10200},{\"id\":\"HY2026-MIC-19-W02-IFC-36879\",\"quantity\":1,\"specification\":\"200×200×8\",\"length\":10200}],\"mode\":\"demo\",\"verifiedAt\":\"2026-12-30T02:36:29.377Z\"}",
+            "2026-12-30T02:36:29.377Z"
           ],
           [
             "NM-1795784635845-002",
@@ -3056,6 +3056,19 @@
             "90 分 / 1 件",
             "true",
             "—",
+            "启用",
+            "false",
+            ""
+          ],
+          [
+            "OP61",
+            "独立演示工序",
+            "一号车间",
+            "总装总焊生产线",
+            "总装总焊工位",
+            "90 分 / 1 件",
+            "true",
+            "仅演示启用/停用，不关联工单或工艺路线",
             "启用",
             "false",
             ""
@@ -24478,13 +24491,15 @@
         "columns": [
           "模式",
           "查询地址",
-          "集成版本"
+          "集成版本",
+          "演示工序初始化"
         ],
         "rows": [
           [
             "demo",
             "",
-            "456"
+            "456",
+            "OP61"
           ]
         ],
         "source": "mock"
@@ -24778,6 +24793,55 @@
           ]
         ],
         "source": "mock"
+      }
+    },
+    {
+      "id": "mes-role-button-permissions",
+      "name": "角色开关按钮权限",
+      "keyField": "授权编号",
+      "data": {
+        "source": "mock",
+        "columns": [
+          "授权编号",
+          "角色编码",
+          "权限点",
+          "允许"
+        ],
+        "fields": [
+          {
+            "id": "toggle-permission-0",
+            "name": "授权编号",
+            "type": "text",
+            "width": 160,
+            "options": [],
+            "formula": ""
+          },
+          {
+            "id": "toggle-permission-1",
+            "name": "角色编码",
+            "type": "text",
+            "width": 160,
+            "options": [],
+            "formula": ""
+          },
+          {
+            "id": "toggle-permission-2",
+            "name": "权限点",
+            "type": "text",
+            "width": 160,
+            "options": [],
+            "formula": ""
+          },
+          {
+            "id": "toggle-permission-3",
+            "name": "允许",
+            "type": "text",
+            "width": 160,
+            "options": [],
+            "formula": ""
+          }
+        ],
+        "rows": []
       }
     }
   ],
@@ -36038,13 +36102,13 @@
                     {
                       "name": "班次名称",
                       "control": "text",
-                      "required": false,
+                      "required": true,
                       "options": []
                     },
                     {
                       "name": "班制类型",
                       "control": "select",
-                      "required": false,
+                      "required": true,
                       "options": [
                         "单班",
                         "双班",
@@ -36055,8 +36119,7 @@
                       "name": "时段一",
                       "control": "timeRange",
                       "required": false,
-                      "options": [],
-                      "defaultValue": "08:00–16:00"
+                      "options": []
                     },
                     {
                       "name": "时段二",
@@ -36082,7 +36145,10 @@
                   "trend": "+6.3%",
                   "progressValue": 50,
                   "progressShowPercent": true,
-                  "filterRules": []
+                  "filterRules": [],
+                  "formTargetTableId": "cscec-widget-116",
+                  "formSaveMode": "append",
+                  "formTargetKeyField": "班次名称"
                 },
                 "data": {
                   "source": "mock",
@@ -36269,19 +36335,19 @@
                     },
                     {
                       "name": "时段一",
-                      "control": "text",
+                      "control": "timeRange",
                       "required": false,
                       "options": []
                     },
                     {
                       "name": "时段二",
-                      "control": "text",
+                      "control": "timeRange",
                       "required": false,
                       "options": []
                     },
                     {
                       "name": "时段三",
-                      "control": "text",
+                      "control": "timeRange",
                       "required": false,
                       "options": []
                     },
@@ -41272,25 +41338,25 @@
                     {
                       "name": "用户名",
                       "control": "text",
-                      "required": false,
+                      "required": true,
                       "options": []
                     },
                     {
                       "name": "真实姓名",
                       "control": "text",
-                      "required": false,
+                      "required": true,
                       "options": []
                     },
                     {
                       "name": "工号",
                       "control": "text",
-                      "required": false,
+                      "required": true,
                       "options": []
                     },
                     {
                       "name": "角色",
                       "control": "select",
-                      "required": false,
+                      "required": true,
                       "options": [],
                       "optionsDatasetId": "table:cscec-widget-112",
                       "optionsValueField": "角色名称",
@@ -41315,7 +41381,10 @@
                   "trend": "+6.3%",
                   "progressValue": 50,
                   "progressShowPercent": true,
-                  "filterRules": []
+                  "filterRules": [],
+                  "formTargetTableId": "cscec-widget-105",
+                  "formSaveMode": "append",
+                  "formTargetKeyField": "工号"
                 },
                 "data": {
                   "source": "mock",
@@ -41472,25 +41541,25 @@
                     {
                       "name": "用户名",
                       "control": "text",
-                      "required": false,
+                      "required": true,
                       "options": []
                     },
                     {
                       "name": "真实姓名",
                       "control": "text",
-                      "required": false,
+                      "required": true,
                       "options": []
                     },
                     {
                       "name": "工号",
                       "control": "text",
-                      "required": false,
+                      "required": true,
                       "options": []
                     },
                     {
                       "name": "角色",
                       "control": "select",
-                      "required": false,
+                      "required": true,
                       "options": [],
                       "optionsDatasetId": "table:cscec-widget-112",
                       "optionsValueField": "角色名称",
@@ -42245,6 +42314,10 @@
                     "label": "编辑",
                     "type": "openSurface",
                     "targetId": "users-edit-user"
+                  },
+                  {
+                    "label": "删除",
+                    "type": "deleteRow"
                   }
                 ]
               },
@@ -42721,7 +42794,7 @@
                 "tableOperationActions": [
                   {
                     "id": "roles-edit",
-                    "label": "编辑权限",
+                    "label": "编辑",
                     "type": "openSurface",
                     "targetId": "settings-edit-role"
                   },
@@ -42781,13 +42854,13 @@
                     "type": "operation",
                     "width": 105,
                     "options": [
-                      "编辑权限",
+                      "编辑",
                       "删除"
                     ],
                     "formula": "",
                     "operationIcons": {
-                      "编辑权限": "setting",
-                      "删除": "delete"
+                      "删除": "delete",
+                      "编辑": "setting"
                     }
                   }
                 ],
@@ -43450,7 +43523,10 @@
                     "control": "select",
                     "fieldId": "f4",
                     "placeholder": "全部状态",
-                    "options": []
+                    "options": [
+                      "成功",
+                      "失败"
+                    ]
                   }
                 ]
               },
@@ -43590,10 +43666,8 @@
                     "type": "status",
                     "width": 110,
                     "options": [
-                      "待生产",
-                      "进行中",
-                      "已完成",
-                      "异常"
+                      "成功",
+                      "失败"
                     ],
                     "formula": ""
                   },

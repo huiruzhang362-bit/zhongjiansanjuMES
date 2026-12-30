@@ -114,3 +114,16 @@
     }
   }
 }
+@layer mesSurfaces {
+/* Keep the flag fixed while the order number ellipsizes within its time span. */
+body .preview-mode [data-container-id="orders-schedule-gantt"] .weekly-schedule-bar {display:flex!important;align-items:center!important;min-width:0!important;overflow:hidden!important;}
+body .preview-mode [data-container-id="orders-schedule-gantt"] .schedule-order-code {display:block;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+
+}
+@layer mesSurfaces {
+ body .preview-mode [data-container-id="orders-schedule-gantt"] .weekly-schedule-main {position:relative!important;}
+ body .preview-mode [data-container-id="orders-schedule-gantt"] .schedule-empty-overlay {position:absolute;left:0;right:0;bottom:12px;display:grid;z-index:7;pointer-events:none;background:#fff;}
+ body .preview-mode [data-container-id="orders-schedule-gantt"] .schedule-empty-pane {display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:16px;box-sizing:border-box;}
+ body .preview-mode [data-container-id="orders-schedule-gantt"] .schedule-empty-left {border-right:1px solid #f0f0f0;}
+ body .preview-mode [data-container-id="orders-schedule-gantt"] .schedule-empty-pane .ant-empty {margin:0!important;max-width:100%;text-align:center;}
+}

@@ -97,3 +97,57 @@
   }
   .preview-mode [data-container-id="production-statistics-dashboard"] .production-demo-filters > .ant-segmented .ant-segmented-thumb {display:none !important;}
 }
+@layer mesSurfaces {
+/* Account for the 8px scrollbar once, preserving the page's visual right inset. */
+body .layout-content:has([data-container-id="production-statistics-dashboard"]) {padding-right:16px!important;}
+body .content-grid-canvas:has(> [data-container-id="production-statistics-dashboard"]) {display:block!important;overflow-x:hidden!important;scrollbar-gutter:auto!important;}
+body .content-grid-canvas:has(> [data-container-id="production-statistics-dashboard"])::-webkit-scrollbar {width:8px;}
+body [data-container-id="production-statistics-dashboard"],body [data-container-id="production-statistics-dashboard"] .production-demo {width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+
+}
+
+@layer mesSurfaces {
+ /* One page gutter, measured from the content viewport. */
+ body .layout-content.layout-content {padding-left:24px!important;padding-right:24px!important;padding-bottom:24px!important;box-sizing:border-box!important;}
+ body .preview-mode [data-container-id="orders-create-page"] {padding-left:24px!important;padding-right:24px!important;padding-bottom:24px!important;}
+ body .ant-modal .mes-orange-date {width:100%!important;box-sizing:border-box!important;}
+ body .ant-modal .production-process-form-body :is(label,.mes-state-field) {min-width:0!important;}
+ body .ant-modal .production-process-form-body .ant-select:not(.production-standard-time .ant-select) {width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}
+ body .mes-pagination-footer {display:flex;justify-content:flex-end;align-items:center;padding-top:16px;flex:none;min-width:0;}
+ body .production-order-data-wrap {max-height:none!important;overflow-x:auto!important;overflow-y:visible!important;}
+ body .ant-pagination {display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap;margin-inline:0!important;}
+ body .ant-pagination :is(.ant-pagination-item,.ant-pagination-prev,.ant-pagination-next) {height:32px!important;min-width:32px!important;line-height:30px!important;box-sizing:border-box!important;border:1px solid #d9d9d9!important;border-radius:2px!important;background:#fff!important;margin:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;}
+ body .ant-pagination .ant-pagination-item a {display:flex!important;align-items:center!important;justify-content:center!important;min-width:30px;height:30px!important;padding:0 6px!important;line-height:30px!important;}
+ body .ant-pagination :is(.ant-pagination-prev,.ant-pagination-next) .ant-pagination-item-link {width:30px!important;height:30px!important;display:flex!important;align-items:center!important;justify-content:center!important;border:0!important;border-radius:0!important;padding:0!important;}
+ body .ant-pagination .anticon {display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;}
+ body .ant-pagination .ant-pagination-item-active {border-color:#EE6402!important;color:#EE6402!important;}
+ body .ant-pagination .ant-pagination-options {margin:0!important;display:flex;align-items:center;gap:8px;}
+ body .ant-pagination .ant-pagination-options-quick-jumper {height:32px!important;line-height:32px!important;}
+ body .ant-pagination .ant-pagination-options-quick-jumper input {height:32px!important;border:1px solid #d9d9d9!important;border-radius:2px!important;box-sizing:border-box!important;}
+ body .ant-pagination .ant-select-selector {border:1px solid #d9d9d9!important;border-radius:2px!important;}
+ body .preview-mode .ant-table .canvas-table-child-actions {display:inline-flex!important;align-items:center!important;gap:8px!important;white-space:nowrap!important;}
+ body .preview-mode .ant-table .canvas-table-child-actions>.ant-btn {margin:0!important;padding-inline:0!important;min-width:0!important;}
+ body .preview-mode .ant-table .mes-new-order-row>td {background:#fff7e6!important;}
+}
+
+@layer mesSurfaces {
+ /* The visible right gutter includes any actual vertical scrollbar. */
+ body .preview-mode .layout-main {scrollbar-gutter:auto!important;}
+ body .layout-content.layout-content {padding-right:calc(24px - var(--mes-main-scrollbar,0px))!important;}
+ /* Pagination owns one native arrow; never combine it with the legacy pseudo arrow. */
+ body .preview-mode .ant-pagination .ant-select .ant-select-suffix::before {content:none!important;display:none!important;}
+ body .preview-mode .ant-pagination .ant-select .ant-select-suffix>.anticon-down {display:inline-flex!important;align-items:center!important;justify-content:center!important;}
+ body .preview-mode .ant-pagination .ant-select {height:32px!important;min-height:32px!important;box-sizing:border-box!important;padding:0 12px!important;display:inline-flex!important;align-items:center!important;gap:8px!important;min-width:96px!important;}
+ body .preview-mode .ant-pagination .ant-select-content {flex:1 1 auto!important;min-width:0!important;line-height:22px!important;padding:0!important;}
+ body .preview-mode .ant-pagination .ant-select-suffix {position:static!important;inset:auto!important;transform:none!important;flex:0 0 12px!important;display:inline-flex!important;width:12px!important;height:12px!important;margin:0!important;align-items:center!important;justify-content:center!important;}
+ body .preview-mode .ant-pagination .ant-pagination-options {display:flex!important;align-items:center!important;gap:8px!important;}
+}
+@layer mesSurfaces {
+ body .preview-mode .layout-main {scrollbar-gutter:stable!important;}
+ body .preview-mode [data-container-id="production-resource-tree"] {height:var(--mes-factory-tree-height,100%)!important;max-height:var(--mes-factory-tree-height,100%)!important;}
+ body .ant-message .ant-message-notice-icon {flex:0 0 14px!important;width:14px!important;height:14px!important;min-width:14px!important;}
+ body .ant-message .ant-message-notice-icon .anticon {width:14px!important;height:14px!important;min-width:14px!important;flex-shrink:0!important;transform:none!important;}
+ body .ant-message .ant-message-loading .anticon {font-size:14px!important;}
+ body .preview-mode [data-container-id="orders-schedule-gantt"] .weekly-schedule-row:last-child {border-bottom:1px solid #f0f0f0!important;}
+ body .preview-mode [data-container-id="orders-schedule-gantt"] .weekly-schedule-row:last-child>:is(.weekly-schedule-task,.weekly-schedule-track) {box-shadow:inset 0 -1px 0 #f0f0f0!important;}
+}

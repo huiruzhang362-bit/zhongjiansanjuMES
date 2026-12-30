@@ -502,7 +502,7 @@
     'body .ant-modal .ant-btn:not(.ant-btn-link):not(.ant-btn-text){height:32px!important;padding:0 24px!important;border-radius:2px!important;font-size:14px!important;line-height:21px!important;}',
     'body .ant-modal .ant-btn-default{border-color:#D9D9D9!important;background:#FFF!important;color:rgba(0,0,0,.85)!important;box-shadow:0 2px 0 rgba(0,0,0,.02)!important;}',
     'body .ant-modal .ant-btn-primary:not(.ant-btn-dangerous){background:#EE6402!important;border-color:#EE6402!important;color:#FFF!important;box-shadow:none!important;}',
-    'body .ant-modal .ant-btn-primary.ant-btn-dangerous{background:#FF4D4F!important;border-color:#FF4D4F!important;color:#FFF!important;box-shadow:none!important;}',
+    'body .ant-modal .ant-btn-primary.ant-btn-dangerous{background:#EE6402!important;border-color:#EE6402!important;color:#FFF!important;box-shadow:none!important;}',
     'body .ant-modal .ant-btn-link,body .ant-modal .ant-btn-text{height:24px!important;min-height:24px!important;padding:0 4px!important;border:none!important;border-radius:2px!important;background:transparent!important;box-shadow:none!important;color:#EE6402!important;font-size:14px!important;line-height:22px!important;}',
     'body .ant-modal .ant-btn-link.ant-btn-dangerous,body .ant-modal .ant-btn-text.ant-btn-dangerous{color:#FF4D4F!important;background:transparent!important;}',
 
@@ -526,25 +526,34 @@
     'body .ant-modal .production-process-form-footer{flex:0 0 auto!important;position:sticky!important;bottom:0!important;z-index:5!important;display:flex!important;justify-content:flex-end!important;gap:12px!important;margin:0!important;padding:16px 24px!important;border-top:1px solid #F0F0F0!important;background:#FFF!important;}',
     /* 路线弹窗：像素画布包裹层还原为普通流式，消除表单下方大面积空白 */
     'body .ant-modal:has(.production-process-form-body) .surface-pixel-scroll,body .ant-modal:has(.production-process-form-body) .surface-pixel-responsive,body .ant-modal:has(.production-process-form-body) .surface-pixel-runtime,body .ant-modal:has(.production-process-form-body) .card-pixel-surface,body .ant-modal:has(.production-process-form-body) .card-pixel-content,body .ant-modal:has(.production-process-form-body) .card-pixel-element,body .ant-modal:has(.production-process-form-body) .card-pixel-element-content{position:static!important;inset:auto!important;width:auto!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;transform:none!important;overflow:visible!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;}',
-    '.ant-message-notice-content{border-radius:8px!important; box-shadow:0 4px 12px rgba(0,0,0,.12)!important;}',
+    '.ant-message-notice-content{border-radius:4px!important; box-shadow:0 4px 8px rgba(0,0,0,.12)!important;}',
   ].join('\n');
   document.head.appendChild(mc);
 
   /* ===== 全局 toast 桥（与 antd message 同风格） ===== */
+  // Explicit state wins. Legacy untyped messages are classified conservatively;
+  // unknown text is informational and must never receive a success checkmark.
+  window.__dajieToastType = function (msg, type) {
+    if (['success','error','warning','info','loading'].indexOf(type) >= 0) return type;
+    var text = String(msg || '');
+    if (/失败|错误|异常|出错|解析失败|校验失败|网络中断|请求超时|无法连接/.test(text)) return 'error';
+    if (/不能|不可|无法|不支持|无操作权限|无权限|权限不足|不存在|未找到|找不到|没有|暂无|尚未|未完成|未下发|未上传|未通过|缺少|缺失|不足|超出|超过|超限|不能为空|需为|须为|重复|已存在|至少|不能晚于|不能早于|请先|请选择|请填写|请勾选|请修改|每条路径都需/.test(text)) return 'warning';
+    if (/成功|已保存|已更新|已新增|已创建|已删除|已启用|已禁用|已停用|已关闭|已撤回|已下发|已批量|已复制|已处理|已核对|已登记|已完成|已推送|已将|已按|已导入|已上传|已下载|校验通过|验收通过|已报工|报工完成/.test(text)) return 'success';
+    return 'info';
+  };
   window.__dajieToast = function (msg, type) {
+    var kind = window.__dajieToastType(msg, type);
+    if(window.__mesMessageApi) return window.__mesMessageApi[kind](String(msg));
     var t = document.createElement('div');
-    t.className = 'dajie-toast';
-    t.setAttribute('role', type === 'error' ? 'alert' : 'status');
-    var dot = document.createElement('span');
-    dot.className = 'dajie-toast-icon';
-    dot.style.backgroundColor = type === 'error' ? '#FF4D4F' : type === 'warning' ? '#FAAD14' : '#52C41A';
-    if(type === 'warning'){dot.classList.add('is-warning');dot.textContent='!';}
-    dot.setAttribute('aria-hidden', 'true');
+    t.className = 'dajie-toast dajie-toast-' + kind;
+    t.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+    var icon = document.createElement('span');
+    icon.className = 'dajie-toast-icon';
+    icon.setAttribute('aria-hidden', 'true');
     var message = document.createElement('span');
     message.className = 'dajie-toast-text';
     message.textContent = msg;
-    t.appendChild(dot);
-    t.appendChild(message);
+    t.appendChild(icon);t.appendChild(message);
     var stack=document.querySelector('.dajie-toast-stack');
     if(!stack){stack=document.createElement('div');stack.className='dajie-toast-stack';document.body.appendChild(stack);}
     function syncToastHeight(){document.documentElement.style.setProperty('--mes-toast-stack-offset',stack.children.length?(stack.getBoundingClientRect().height+8)+'px':'0px');}
