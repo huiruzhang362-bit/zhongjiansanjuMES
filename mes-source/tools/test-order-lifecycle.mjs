@@ -30,3 +30,18 @@ const manySecondary=manyOrders.find(d=>d.id==='mes-secondary-work-orders');
 manySecondary.data.rows=[1,2,3,4,5].map(i=>['REF-'+i,'P','OP20','已下发','L','T','M']);
 assert.equal(rules.edit(manyOrders,'mes-operations',{工序编码:'OP20'}),'被REF-1、REF-2、REF-3等工单引用并已下发/已完成');
 console.log('PASS reference copy shows at most three order numbers');
+
+const tree=[{id:'shop',name:'车间'},{id:'line',name:'L',parentId:'shop'},{id:'fresh',name:'新产线',parentId:'shop'}];
+secondary.data.rows[0][3]='已下发';
+assert.ok(rules.factory(data,tree,'shop'),'referenced descendant locks workshop');
+assert.ok(rules.factory(data,tree,'line'),'referenced line stays locked');
+assert.equal(rules.factory(data,tree,'fresh'),null,'new child does not inherit parent lock');
+assert.equal(context.window.__dajieFactoryDeleteRefs(data,tree,'fresh'),null,'new child can independently delete');
+assert.ok(context.window.__dajieFactoryDeleteRefs(data,tree,'line'),'existing referenced line keeps delete reference guard');
+console.log('PASS new child is editable and deletable under a referenced parent; referenced nodes retain protection');
+
+const nestingTasks=ds('mes-nesting-tasks',['任务编号','任务名称'],[['NM-1','HY-套料-1'],['NM-2','HY-套料-2']]);
+const nestingOrders=ds('mes-secondary-work-orders',['二级工单编号','管材套料','状态'],[['WO-NEST','NM-1','新建']]);
+for(const reference of ['NM-1','HY-套料-1','OTHER|NM-1']){nestingOrders.data.rows[0][1]=reference;assert.ok(context.window.__mesNestingDeleteRefs({datasets:[nestingTasks,nestingOrders]},{任务名称:'HY-套料-1'}),'ID/name/multiple references all block deletion')}
+assert.equal(context.window.__mesNestingDeleteRefs({datasets:[nestingTasks,nestingOrders]},{任务名称:'HY-套料-2'}),null,'unreferenced task keeps original deletion rules');
+console.log('PASS nesting deletion reference guard covers IDs, names and multi-task work orders regardless of new order status');

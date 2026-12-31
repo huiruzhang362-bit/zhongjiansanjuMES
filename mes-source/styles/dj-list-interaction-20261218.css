@@ -43,7 +43,7 @@ body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_
   background:#D9D9D9 !important; border-radius:4px !important;
 }
 body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-port]::-webkit-scrollbar-thumb:hover {
-  background:#BFBFBF !important;
+  background:#D9D9D9 !important;
 }
 body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-port]::-webkit-scrollbar-corner {
   background:transparent;

@@ -127,3 +127,6 @@ body .preview-mode [data-container-id="orders-schedule-gantt"] .schedule-order-c
  body .preview-mode [data-container-id="orders-schedule-gantt"] .schedule-empty-left {border-right:1px solid #f0f0f0;}
  body .preview-mode [data-container-id="orders-schedule-gantt"] .schedule-empty-pane .ant-empty {margin:0!important;max-width:100%;text-align:center;}
 }
+@layer mesSurfaces {
+ body .preview-mode [data-container-id="orders-schedule-gantt"] .weekly-schedule-filters>.schedule-project-select {width:340px!important;min-width:340px!important;max-width:340px!important;flex:0 0 340px!important;box-sizing:border-box!important;}
+}

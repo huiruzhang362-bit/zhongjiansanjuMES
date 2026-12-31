@@ -281,7 +281,7 @@ body.dajie-page-nest .canvas-filter-layout {
   flex-wrap: wrap !important;
 }
 /* 主按钮：导入模型 */
-body.dajie-page-model .dj-v6-proj-bar > button.ant-btn-primary {
+body.dajie-page-model .dj-v6-proj-bar > button.ant-btn-primary:not(:disabled) {
   height: 34px !important;
   padding: 0 15px !important;
   border: 1px solid var(--dj-brand) !important;
@@ -295,7 +295,7 @@ body.dajie-page-model .dj-v6-proj-bar > button.ant-btn-primary {
   align-items: center !important;
   gap: 6px !important;
 }
-body.dajie-page-model .dj-v6-proj-bar > button.ant-btn-primary:hover {
+body.dajie-page-model .dj-v6-proj-bar > button.ant-btn-primary:not(:disabled):hover {
   background: var(--dj-brand-hover) !important;
   border-color: var(--dj-brand-hover) !important;
 }
@@ -2681,11 +2681,11 @@ body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] button.
   font-size: 14px;
   font-weight: 400;
   margin-right: 4px;
-  color: #fff;
+  color: currentColor;
   line-height: 1;
 }
 body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] button.dajie-nest-new svg {
-  color: #fff !important;
+  color: inherit !important;
 }
 
 

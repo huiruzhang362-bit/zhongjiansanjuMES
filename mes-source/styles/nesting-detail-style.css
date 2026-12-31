@@ -24,3 +24,31 @@
 .nd-nesting-tree .nd-thumb{display:block;width:86px;height:48px;margin:0 auto;object-fit:contain}
   .nesting-task-list .ant-drawer .ant-table-cell{white-space:normal;word-break:break-word;overflow-wrap:anywhere}
   .nesting-task-list .nd-note{margin:0 0 12px;padding:9px 12px;background:#faf7f2;border:1px solid #f0e6d8;border-radius:5px;color:#8c8c8c;font-size:12px;line-height:1.6}
+
+@layer mesSurfaces {
+ /* A single scrolling detail pane fills the drawer beneath its fixed tabs. */
+ body .mes-nesting-detail-drawer .ant-drawer-content {height:100%!important;display:flex!important;flex-direction:column!important;}
+ body .mes-nesting-detail-drawer .ant-drawer-body {flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;}
+ body .mes-nesting-detail-drawer :is(.nd-detail-body,.order-nesting-preview) {flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;}
+ body .mes-nesting-detail-drawer .nd-tabs {flex:none!important;}
+ body .mes-nesting-detail-drawer .nd-detail-body>:not(.nd-tabs),body .mes-nesting-detail-drawer .order-nesting-preview>.nd-nesting-tree {flex:1 1 0!important;min-height:0!important;overflow:auto!important;scrollbar-gutter:auto!important;}
+ body .mes-nesting-detail-drawer :is(.ant-table-wrapper,.ant-table,.ant-table-container,.ant-table-content,.ant-table-body) {height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}
+ body .mes-nesting-detail-drawer .ant-table-tbody>tr>td {background:#fff!important;}
+ body .mes-nesting-detail-drawer .ant-table-tbody>tr.ant-table-row:hover>td {background:#f8f9fa!important;}
+ body .mes-nesting-detail-drawer .ant-table-tbody>tr.ant-table-expanded-row>td {background:#fff!important;}
+ body .mes-nesting-detail-drawer .nd-nesting-tree .ant-table-row {cursor:default;}
+}
+@layer mesSurfaces {
+ body .ant-drawer.ant-drawer-right.mes-nesting-detail-drawer .ant-drawer-section,
+ body .ant-drawer.ant-drawer-right.mes-nesting-detail-drawer .ant-drawer-body {overflow:hidden!important;min-height:0!important;}
+ body .ant-drawer.ant-drawer-right.mes-nesting-detail-drawer :is(.ant-table-wrapper,.ant-table,.ant-table-container,.ant-table-body,.ant-table-content) {overflow:visible!important;max-height:none!important;height:auto!important;scrollbar-width:none!important;}
+ body .ant-drawer.ant-drawer-right.mes-nesting-detail-drawer :is(.ant-table-wrapper,.ant-table,.ant-table-container,.ant-table-body,.ant-table-content)::-webkit-scrollbar {display:none!important;width:0!important;height:0!important;}
+ body .ant-drawer.ant-drawer-right.mes-nesting-detail-drawer .nd-detail-scroll {overflow:auto!important;scrollbar-gutter:auto!important;}
+}
+@layer mesSurfaces {
+ /* Drawer tables grow naturally; the drawer body owns scrolling, not each table. */
+ body .ant-drawer.ant-drawer-right :is(.ant-table-wrapper,.ant-table,.ant-table-container,.ant-table-body,.ant-table-content) {overflow:visible!important;height:auto!important;max-height:none!important;scrollbar-width:none!important;}
+ body .ant-drawer.ant-drawer-right :is(.ant-table-wrapper,.ant-table,.ant-table-container,.ant-table-body,.ant-table-content)::-webkit-scrollbar {display:none!important;width:0!important;height:0!important;}
+ body .ant-drawer.ant-drawer-right.mes-order-detail-drawer .ant-drawer-section {overflow:hidden!important;}
+ body .ant-drawer.ant-drawer-right.mes-order-detail-drawer .ant-drawer-body {overflow:auto!important;min-height:0!important;}
+}

@@ -47,3 +47,29 @@
   .mohe-link-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
   .mohe-link-note{font-size:12px;color:#8c8c8c;background:#faf7f2;border:1px solid #f3e4cf;border-radius:5px;padding:8px 10px;line-height:1.6}
   .mohe-dot{width:16px;height:16px;border-radius:50%;background:#52c41a;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+
+/* 魔盒沿用全站 32px 控件、14px 字号、24px 内容边距。 */
+#moheMask .mohe-head{padding:20px 24px} #moheMask .mohe-head strong{font-size:16px}
+#moheMask .mohe-filters{padding:16px 24px;gap:12px}
+#moheMask :is(.mohe-btn,.mohe-filters input){height:32px;border-radius:2px;font-size:14px;padding:0 12px;box-sizing:border-box}
+#moheMask .mohe-btn.primary{background:#EE6402;border-color:#EE6402}
+#moheMask .mohe-body{padding:0 24px;max-height:none;min-height:0}
+#moheMask .mohe-table{font-size:14px} #moheMask .mohe-table th{font-size:14px;color:#262626;font-weight:600}
+#moheMask .mohe-table :is(th,td){padding:12px 16px} #moheMask .mohe-name{font-size:14px}
+#moheMask .mohe-table tr:hover td{background:#f8f9fa}
+#moheMask .mohe-foot{padding:16px 24px;font-size:14px}
+#moheMask .mohe-pager{gap:8px} #moheMask #mohePage{display:flex;gap:8px}
+#moheMask .mohe-pager .mohe-btn{width:32px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#moheMask .mohe-pager .mohe-btn[aria-current=page]{border-color:#EE6402;color:#EE6402}
+#moheMask .mohe-pager .mohe-btn:disabled{opacity:1;color:#bfbfbf;background:#fff;border-color:#d9d9d9}
+#moheMask .mohe-close{width:24px;height:24px;padding:0;display:flex;align-items:center;justify-content:center}
+#moheMask .mohe-close svg{width:16px;height:16px}
+
+#moheMask #moheQuery{min-width:96px;display:inline-flex;gap:8px;align-items:center;justify-content:center;font-weight:400}
+#moheMask .mohe-table td,#moheMask .mohe-name{font-weight:400}
+#moheMask .mohe-pager .mohe-btn{box-shadow:inset 0 -6px 8px rgba(0,0,0,.02)}
+#moheMask #mohePageSize{height:32px;border:1px solid #d9d9d9;border-radius:2px;background:#fff;color:#262626;font-size:14px;padding:0 8px;box-shadow:inset 0 -6px 8px rgba(0,0,0,.02)}
+
+#moheMask #moheReset{min-width:96px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:400} #moheMask #moheReset:disabled{opacity:1;color:#bfbfbf;background:#f5f5f5;border-color:#d9d9d9}
+
+#moheMask .mohe-close svg{width:16px;height:16px;flex:none} #moheMask .mohe-close:hover{color:#EE6402;background:transparent;border-radius:2px}

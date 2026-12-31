@@ -238,8 +238,6 @@
   }
   function showRouteTip(target) {
     if (tipTarget === target) return;
-    // 锁定态的编辑按钮不显示 tooltip，锁定原因由点击后的「不可编辑」弹窗展示，避免重复提示
-    if (target.dataset && target.dataset.editLock) return;
     hideRouteTip();
     tipTarget = target;
     tipTimer = setTimeout(function () {
@@ -248,7 +246,7 @@
       routeTip.id = 'mes-route-action-tooltip';
       routeTip.className = 'mes-route-tooltip';
       routeTip.setAttribute('role', 'tooltip');
-      routeTip.textContent = target.dataset.editLock || (target.classList.contains('plk-trash') ? '删除工艺路线' : '编辑工艺路线');
+      routeTip.textContent = target.classList.contains('plk-trash') ? '删除工艺路线' : '编辑工艺路线';
       document.body.appendChild(routeTip);
       var bounds = target.getBoundingClientRect(), box = routeTip.getBoundingClientRect();
       routeTip.style.left = Math.max(8, Math.min(innerWidth - box.width - 8, bounds.left + bounds.width / 2 - box.width / 2)) + 'px';

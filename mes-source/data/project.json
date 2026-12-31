@@ -29410,7 +29410,7 @@
                   },
                   {
                     "key": "specs",
-                    "label": "规格",
+                    "label": "规格种数",
                     "width": 80,
                     "visible": true
                   },
@@ -29473,7 +29473,7 @@
                   },
                   {
                     "id": "specs",
-                    "name": "规格",
+                    "name": "规格种数",
                     "type": "formula",
                     "width": 80,
                     "options": [],
@@ -30655,7 +30655,7 @@
                   },
                   {
                     "key": "specs",
-                    "label": "规格",
+                    "label": "规格种数",
                     "width": 80,
                     "visible": true
                   },
@@ -30718,7 +30718,7 @@
                   },
                   {
                     "id": "specs",
-                    "name": "规格",
+                    "name": "规格种数",
                     "type": "formula",
                     "width": 80,
                     "options": [],
@@ -31324,7 +31324,7 @@
                   },
                   {
                     "key": "specs",
-                    "label": "规格",
+                    "label": "规格种数",
                     "width": 80,
                     "visible": true
                   },
@@ -31387,7 +31387,7 @@
                   },
                   {
                     "id": "specs",
-                    "name": "规格",
+                    "name": "规格种数",
                     "type": "formula",
                     "width": 80,
                     "options": [],
@@ -43057,7 +43057,7 @@
                 "useRuntimeRecord": false,
                 "textStyle": "title",
                 "title": "系统日志",
-                "text": "按日期、级别、模块与关键字查询",
+                "text": "按关键字与级别查询系统日志",
                 "buttonLabel": "操作按钮",
                 "triggerLabel": "打开内容",
                 "buttonWidthMode": "auto",
@@ -43171,7 +43171,7 @@
                     "id": "keyword",
                     "label": "关键词",
                     "control": "text",
-                    "placeholder": "搜索编号、名称或关键字",
+                    "placeholder": "搜索模块、控制器或详情",
                     "options": []
                   },
                   {
@@ -43514,7 +43514,7 @@
                     "id": "keyword",
                     "label": "关键词",
                     "control": "text",
-                    "placeholder": "搜索编号、名称或关键字",
+                    "placeholder": "搜索用户、模块、请求地址或详情",
                     "options": []
                   },
                   {

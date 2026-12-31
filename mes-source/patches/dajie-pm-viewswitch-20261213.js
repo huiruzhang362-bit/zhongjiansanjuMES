@@ -38,7 +38,7 @@
 
   function buildTable(rows){
     rows=rows||readCards();
-    var html='<div class="pm-table-scroll"><table><thead><tr><th>模型名称</th><th>类型</th><th>编码</th><th>备注</th><th>操作</th></tr></thead><tbody>';
+    var html='<div class="pm-table-scroll"><table style="table-layout:fixed"><colgroup><col><col style="width:120px"><col style="width:144px"><col><col style="width:96px"></colgroup><thead><tr><th>模型名称</th><th>类型</th><th>编码</th><th>备注</th><th>操作</th></tr></thead><tbody>';
     rows.forEach(function(r){
       html+='<tr><td>'+esc(r.name)+'</td><td><span class="production-resource-card-type" style="display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:11px;background:#e8f3ff;color:#1677ff;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;">'+esc(r.type)+'</span></td><td>'+esc(r.code)+'</td><td>'+esc(r.remark)+'</td><td class="pm-ops"></td></tr>';
     });
@@ -66,7 +66,7 @@
         span.textContent=(b.textContent||'').trim();
         span.setAttribute('data-pm-act',(b.textContent||'').trim());
         span.setAttribute('data-pm-row',String(i));
-        span.style.cssText='color:#ee6402;font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-left:8px;';
+        span.style.cssText='color:#ee6402;font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin:0;';
         cell.appendChild(span);
       });
     });

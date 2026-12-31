@@ -218,10 +218,8 @@
  const parentByCode=new Map((primary?.data.rows??[]).map(r=>[val(primary,r,'工单编号'),r]));const hit=(secondary?.data.rows??[]).filter(r=>{const matches=id==='mes-products'?tokens(val(secondary,r,'来源模块')).some(m=>modules.has(m)):codes.has(val(secondary,r,'工序编码'))||id==='factory'&&['车间','产线','生产线','工位'].some(k=>tokens(val(secondary,r,k)).some(n=>names.has(n)));if(!matches)return false;const parent=parentByCode.get(val(secondary,r,'一级工单编号'));return active(val(secondary,r,'状态'))||!!parent&&active(val(primary,parent,'状态'))});const productHits=id==='mes-products'?(primary?.data.rows??[]).filter(r=>active(val(primary,r,'状态'))&&val(primary,r,'产品名称')===record.产品名称&&!!record.产品名称):[];const orderCodes=[...new Set(hit.map(r=>val(secondary,r,'二级工单编号')||val(secondary,r,'工单编号')||r[0]).concat(productHits.map(r=>val(primary,r,'工单编号'))).filter(Boolean))];return orderCodes.length?'被'+orderCodes.slice(0,3).join('、')+(orderCodes.length>3?'等':'')+'工单引用并已下发/已完成':null}
  /* 子树锁定判定：节点及其全部子级的名称被工序绑定、且对应二级工单/一级工单已下发或已完成时返回拦截文案 */
  function subtreeLock(ctx,nodes,id){const ids=new Set([id]);let more=true;while(more){more=false;nodes.forEach(n=>{if(ids.has(n.parentId)&&!ids.has(n.id)){ids.add(n.id);more=true}})}return edit(ctx,'factory',{__names:nodes.filter(n=>ids.has(n.id)).map(n=>n.name).join('|')})}
- /* 父子级编辑权限继承（2026-12-28）：父级不可编辑时子级也不可编辑。
-    节点自身子树未被引用时，继续沿 parentId 向上逐级判定；任一上级被锁定即视为锁定，
-    文案前缀标注锁来源的上级，便于用户理解。仅用于编辑锁，删除校验保持独立。 */
- function factory(ctx,nodes,id){const list=Array.isArray(nodes)?nodes:[],own=subtreeLock(ctx,list,id);if(own)return own;const byId=new Map(list.map(n=>[n.id,n]));let parentId=byId.get(id)?.parentId,guard=0;while(parentId&&guard++<200){const parent=byId.get(parentId);if(!parent)break;const inherited=subtreeLock(ctx,list,parentId);if(inherited)return'上级「'+(parent.name||'父级')+'」'+inherited;parentId=parent.parentId}return null}
+ /* 仅检查当前节点及其下级的引用；新增兄弟/子项不继承父级的引用锁。删除仍使用独立引用校验。 */
+ function factory(ctx,nodes,id){return subtreeLock(ctx,Array.isArray(nodes)?nodes:[],id)}
  function routeNode(ctx,node){const routes=ds(ctx,'mes-routes');const row=(routes?.data.rows??[]).find(r=>{const code=val(routes,r,'路线编号');return code&&(node.id===code||String(node.id).endsWith(code)||String(node.name).includes(code)||node.name===val(routes,r,'路线名称'))});return row?edit(ctx,'mes-routes',{'路线编号':val(routes,row,'路线编号')}):null}
  function tableEdit(ctx,id,record,tableId){const code=tableId==='production-routes-table'?Object.values(record).map(String).map(x=>x.match(/^(OP\d+)\b/)).find(Boolean)?.[1]:null;return code?edit(ctx,'mes-route-operation-steps',{工序编码:code}):edit(ctx,id,record)}
  window.__mesOrderRules={canDelete,canWithdraw,edit,tableEdit,factory,routeNode,LOCK};
@@ -273,3 +271,12 @@
   setInterval(schedule,1500);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
 })();
+
+/* 套料任务的工单引用校验独立于结果文件和任务状态，单条与批量删除共用。 */
+window.__mesNestingDeleteRefs=function(ctx,record){
+ const datasets=ctx?.datasets??[],tasks=datasets.find(d=>d.id==='mes-nesting-tasks'),orders=datasets.find(d=>d.id==='mes-secondary-work-orders');
+ const read=(d,row,key)=>String(row?.[d?.data.columns.indexOf(key)]??''),name=String(record?.任务名称??record?.任务编号??''),aliases=new Set([name].filter(Boolean));
+ for(const row of tasks?.data.rows??[])if([read(tasks,row,'任务名称'),read(tasks,row,'任务编号')].includes(name)){for(const key of ['任务名称','任务编号']){const value=read(tasks,row,key);if(value)aliases.add(value)}}
+ const hits=(orders?.data.rows??[]).filter(row=>read(orders,row,'管材套料').split('|').some(key=>aliases.has(key.trim()))).map(row=>read(orders,row,'二级工单编号'));
+ return hits.length?'该套料任务已被工单 '+[...new Set(hits)].slice(0,3).join('、')+' 引用，请先处理关联工单后再删除':null;
+};

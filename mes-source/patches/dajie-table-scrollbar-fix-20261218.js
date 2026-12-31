@@ -177,6 +177,18 @@
     // For the diagram/table composite, fit the list to its allocated panel rather than the viewport.
     var remaining=Math.max(88,Math.floor((bottom-pRect.top)/scale)-footer-10);
     put(w,'--dj-list-max-h',remaining+'px');
+    // Only the paged work-order list: content that fits its allocated space must
+    // not retain a vertical gutter from Ant/legacy overflow rules. Keep genuine
+    // overflow scrollable when page size or window height changes.
+    if(w.classList.contains('work-order-paged-table')){
+      var tableHeight=Math.ceil(bt.getBoundingClientRect().height/scale);
+      var horizontalRoom=bt.scrollWidth>port.clientWidth+1?8:0;
+      var needsY=tableHeight+horizontalRoom>remaining+1;
+      flag(port,'data-mes-order-y-overflow',needsY?'1':'0');
+      var desiredY=needsY?'auto':'hidden';
+      if(port.style.getPropertyValue('overflow-y')!==desiredY||port.style.getPropertyPriority('overflow-y')!=='important')port.style.setProperty('overflow-y',desiredY,'important');
+    }
+
     put(w,'--mes-empty-height',Math.max(160,remaining-(header?0:headRow.offsetHeight))+'px');
     // Body viewport is the one scrollport. Header width excludes exactly its vertical gutter.
     var available=port.clientWidth||table.clientWidth||w.clientWidth;

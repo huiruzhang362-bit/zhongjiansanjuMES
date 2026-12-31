@@ -59,7 +59,8 @@
     }
     var pages = Math.max(1, Math.ceil(list.length / state.size));
     if (state.page > pages) state.page = pages;
-    el('mohePage').textContent = '第 ' + state.page + ' / ' + pages + ' 页';
+    el('mohePage').innerHTML = Array.from({length:pages},function(_,i){return '<button type="button" class="mohe-btn" aria-label="第 '+(i+1)+' 页" '+(state.page===i+1?'aria-current="page"':'')+' data-page="'+(i+1)+'">'+(i+1)+'</button>'}).join('');
+    el('mohePage').onclick=function(e){var button=e.target.closest('[data-page]');if(button){state.page=+button.dataset.page;render()}};
     el('moheTotal').textContent = '共 ' + list.length + ' 条';
     el('moheUrl').textContent = '';
     el('moheUrl').hidden = true;
@@ -106,10 +107,17 @@
     render();
   };
 
+  ['mohePrev','moheNext','moheClose'].forEach(function(id){var button=el(id),previous=id==='mohePrev',close=id==='moheClose';button.setAttribute('aria-label',close?'关闭':previous?'上一页':'下一页');button.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="'+(close?'M3 3l18 18M21 3L3 21':previous?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'});
+  el('moheQuery').innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>查询</span>';
+  var pageSize=document.createElement('select');pageSize.id='mohePageSize';pageSize.setAttribute('aria-label','每页条数');pageSize.innerHTML=[10,20,50,100].map(function(size){return '<option value="'+size+'">'+size+' 条/页</option>'}).join('');pageSize.onchange=function(){state.size=+pageSize.value;state.page=1;render()};el('moheNext').after(pageSize);
   el('moheClose').onclick = function () { el('moheMask').classList.remove('open'); };
   el('moheMask').onclick = function (e) { if (e.target === el('moheMask')) el('moheMask').classList.remove('open'); };
+  var reset=document.createElement('button');reset.id='moheReset';reset.type='button';reset.className='mohe-btn';reset.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10a8 8 0 1 1 0 5M4 4v6h6"/></svg><span>重置</span>';el('moheQuery').after(reset);
+  function syncReset(){reset.disabled=!el('moheKeyword').value.trim()&&!state.keyword}
+  el('moheKeyword').addEventListener('input',syncReset);
+  reset.onclick=function(){el('moheKeyword').value='';state.keyword='';state.page=1;render();syncReset()};syncReset();
   el('moheQuery').onclick = function () {
-    state.keyword = el('moheKeyword').value.trim();
+    state.keyword = el('moheKeyword').value.trim();syncReset();
     state.page = 1;
     render();
   };

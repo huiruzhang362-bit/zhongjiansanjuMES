@@ -33,3 +33,29 @@
   }
   :is(.preview-mode,.ant-modal,.ant-drawer) .ant-table-placeholder > td > .ant-empty {height:var(--mes-empty-height,180px)!important;}
 }
+
+@layer mesSurfaces {
+ /* A merged table cell must retain table-cell layout to span the full table width. */
+ body :is(.preview-mode,.ant-modal,.ant-drawer) td.mes-empty-table-cell {display:table-cell!important;vertical-align:middle!important;text-align:center!important;height:200px!important;padding:0!important;}
+ body :is(.preview-mode,.ant-modal,.ant-drawer) td.mes-empty-table-cell>.ant-empty {height:200px!important;min-height:200px!important;margin:0!important;}
+ body .preview-mode .directory-list:has(>.tree-search-empty) {display:flex!important;flex-direction:column!important;min-height:0!important;}
+ body .preview-mode .directory-list:has(>.tree-search-empty)>.ant-tree {display:none!important;}
+ body .preview-mode .tree-search-empty {flex:1 1 0!important;min-height:160px!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+ body .preview-mode .tree-search-empty>.ant-empty {width:100%!important;}
+ body .preview-mode .production-chart-empty {height:360px;display:flex;align-items:center;justify-content:center;}
+ body .preview-mode .production-chart-empty>.ant-empty {height:auto!important;min-height:0!important;}
+ body .preview-mode .production-order-data-wrap:has(td.mes-empty-table-cell) {overflow:hidden!important;}
+ body .preview-mode .production-resource-cards-empty,.preview-mode .directory-detail-empty {min-width:0!important;}
+}
+@layer mesSurfaces {
+ /* Factory tree has an allocated panel height; center in its body, not a 160px child. */
+ body .preview-mode [data-container-id="production-resource-tree"]:has(.tree-search-empty) {position:relative!important;}
+ body .preview-mode [data-container-id="production-resource-tree"] .tree-search-empty {position:absolute!important;inset:46px 0 0!important;height:auto!important;min-height:0!important;z-index:2;pointer-events:none;background:#fff;}
+ body .preview-mode [data-container-id="production-resource-tree"] .tree-search-empty>.ant-empty {height:100%!important;}
+}
+@layer mesSurfaces {
+ /* Only empty tree bodies participate in the fill layout; populated trees retain their layout. */
+ body .preview-mode .tree-directory:has(.tree-search-empty) {display:flex!important;flex-direction:column!important;min-height:0!important;}
+ body .preview-mode .tree-directory:has(.tree-search-empty)>.directory-body {display:flex!important;flex:1 1 0!important;min-height:0!important;}
+ body .preview-mode .directory-body:has(>.directory-list>.tree-search-empty)>.directory-list {flex:1 1 0!important;min-height:0!important;}
+}
